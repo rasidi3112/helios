@@ -1,0 +1,17 @@
+[project]
+name = "helios-models"
+version = "0.0.1"
+description = "Model Router (Claude + OpenAI-compatible) and hierarchical Budget Ledger with provenance"
+requires-python = ">=3.12"
+dependencies = ["helios-core", "helios-prov", "pydantic>=2.7", "httpx>=0.27", "anthropic>=2.14"]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/helios_models"]
+
+[tool.uv.sources]
+helios-core = { workspace = true }
+helios-prov = { workspace = true }
