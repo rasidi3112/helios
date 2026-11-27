@@ -1,0 +1,8 @@
+.venv
+.helios
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.git
+deploy/compose/.env
+*.sqlite

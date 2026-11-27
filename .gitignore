@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Helios runtime data: ledger, world store, payloads, caches (local runs)
+.helios/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Secrets and local settings
+.env
+deploy/compose/.env
+.claude/settings.local.json
+
+# Docker
+docker-compose.override.yml
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
