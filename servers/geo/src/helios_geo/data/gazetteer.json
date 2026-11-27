@@ -1,0 +1,28 @@
+{
+  "source": "helios-gazetteer@0.1",
+  "license": "CC0-1.0",
+  "note": "Fixture: hand-entered, approximate points and bounding boxes for first-level admin areas. Good enough to exercise the pipeline; not for analysis.",
+  "areas": [
+    {"id": "iso3166-2:TH-40", "name": "Khon Kaen", "local_name": "ขอนแก่น", "aliases": ["Khon Kaen Province", "Changwat Khon Kaen"], "country": "THA", "admin_level": 1, "point": {"lat": 16.4419, "lon": 102.8360}, "bbox": {"min_lon": 101.73, "min_lat": 15.67, "max_lon": 103.27, "max_lat": 17.10}},
+    {"id": "iso3166-2:TH-10", "name": "Bangkok", "local_name": "กรุงเทพมหานคร", "aliases": ["Krung Thep", "Krung Thep Maha Nakhon"], "country": "THA", "admin_level": 1, "point": {"lat": 13.7563, "lon": 100.5018}, "bbox": {"min_lon": 100.33, "min_lat": 13.49, "max_lon": 100.94, "max_lat": 13.96}},
+    {"id": "iso3166-2:TH-50", "name": "Chiang Mai", "local_name": "เชียงใหม่", "aliases": ["Chiang Mai Province"], "country": "THA", "admin_level": 1, "point": {"lat": 18.7883, "lon": 98.9853}, "bbox": {"min_lon": 97.90, "min_lat": 17.20, "max_lon": 99.60, "max_lat": 20.20}},
+    {"id": "iso3166-2:TH-34", "name": "Ubon Ratchathani", "local_name": "อุบลราชธานี", "aliases": ["Ubon"], "country": "THA", "admin_level": 1, "point": {"lat": 15.2287, "lon": 104.8564}, "bbox": {"min_lon": 104.30, "min_lat": 14.30, "max_lon": 105.70, "max_lat": 16.20}},
+    {"id": "iso3166-2:LA-VT", "name": "Vientiane", "local_name": "ວຽງຈັນ", "aliases": ["Vientiane Capital", "Viangchan", "Vientiane Prefecture"], "country": "LAO", "admin_level": 1, "point": {"lat": 17.9757, "lon": 102.6331}, "bbox": {"min_lon": 102.20, "min_lat": 17.80, "max_lon": 103.10, "max_lat": 18.50}},
+    {"id": "iso3166-2:LA-SV", "name": "Savannakhet", "local_name": "ສະຫວັນນະເຂດ", "aliases": ["Savannakhet Province"], "country": "LAO", "admin_level": 1, "point": {"lat": 16.5703, "lon": 104.7622}, "bbox": {"min_lon": 104.70, "min_lat": 15.80, "max_lon": 106.80, "max_lat": 17.30}},
+    {"id": "iso3166-2:KH-12", "name": "Phnom Penh", "local_name": "ភ្នំពេញ", "aliases": [], "country": "KHM", "admin_level": 1, "point": {"lat": 11.5564, "lon": 104.9282}, "bbox": {"min_lon": 104.70, "min_lat": 11.40, "max_lon": 105.05, "max_lat": 11.75}},
+    {"id": "iso3166-2:VN-HN", "name": "Hanoi", "local_name": "Hà Nội", "aliases": ["Ha Noi"], "country": "VNM", "admin_level": 1, "point": {"lat": 21.0285, "lon": 105.8542}, "bbox": {"min_lon": 105.28, "min_lat": 20.56, "max_lon": 106.02, "max_lat": 21.39}},
+    {"id": "iso3166-2:VN-CT", "name": "Can Tho", "local_name": "Cần Thơ", "aliases": [], "country": "VNM", "admin_level": 1, "point": {"lat": 10.0452, "lon": 105.7469}, "bbox": {"min_lon": 105.22, "min_lat": 9.92, "max_lon": 105.85, "max_lat": 10.33}},
+    {"id": "iso3166-2:ID-YO", "name": "Yogyakarta", "local_name": "Daerah Istimewa Yogyakarta", "aliases": ["Jogja", "Jogjakarta", "DIY"], "country": "IDN", "admin_level": 1, "point": {"lat": -7.7956, "lon": 110.3695}, "bbox": {"min_lon": 110.00, "min_lat": -8.21, "max_lon": 110.84, "max_lat": -7.54}},
+    {"id": "iso3166-2:KE-30", "name": "Nairobi", "local_name": null, "aliases": ["Nairobi City", "Nairobi County"], "country": "KEN", "admin_level": 1, "point": {"lat": -1.2921, "lon": 36.8219}, "bbox": {"min_lon": 36.65, "min_lat": -1.45, "max_lon": 37.10, "max_lat": -1.16}},
+    {"id": "iso3166-2:PE-CUS", "name": "Cusco", "local_name": "Qusqu", "aliases": ["Cuzco", "Qosqo"], "country": "PER", "admin_level": 1, "point": {"lat": -13.5319, "lon": -71.9675}, "bbox": {"min_lon": -73.95, "min_lat": -15.10, "max_lon": -70.35, "max_lat": -11.20}}
+  ],
+  "countries": {
+    "THA": ["TH", "Thailand"],
+    "LAO": ["LA", "Laos", "Lao PDR", "Lao People's Democratic Republic"],
+    "KHM": ["KH", "Cambodia"],
+    "VNM": ["VN", "Vietnam", "Viet Nam"],
+    "IDN": ["ID", "Indonesia"],
+    "KEN": ["KE", "Kenya"],
+    "PER": ["PE", "Peru"]
+  }
+}
