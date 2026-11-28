@@ -1,0 +1,20 @@
+[project]
+name = "helios-world"
+version = "0.1.0"
+description = "World model v1: event-sourced worlds, branches and commits of claims and evidence, served as MCP resources"
+requires-python = ">=3.12"
+dependencies = ["helios-core", "helios-prov", "pydantic>=2.7"]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.2"]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/helios_world"]
+
+[tool.uv.sources]
+helios-core = { workspace = true }
+helios-prov = { workspace = true }
