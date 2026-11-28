@@ -1,0 +1,1616 @@
+{
+ "request": {
+  "path": "/works",
+  "params": {
+   "search": "drought adaptation rice farmers Khon Kaen",
+   "per-page": "5",
+   "select": "id,doi,display_name,publication_year,type,cited_by_count,primary_location,authorships,open_access,topics,language"
+  }
+ },
+ "recorded_at": "2026-11-28",
+ "cost_usd": "0.001",
+ "response": {
+  "meta": {
+   "count": 531,
+   "db_response_time_ms": 514,
+   "page": 1,
+   "per_page": 5,
+   "groups_count": null,
+   "x_query": {
+    "oql": "get works with (drought adaptation rice farmers Khon Kaen) in the title, abstract, or full text",
+    "x_new_oql": "get works with (drought adaptation rice farmers Khon Kaen) in the title, abstract, or full text",
+    "oqo": {
+     "get_rows": "works",
+     "filter_rows": [
+      {
+       "column_id": "fulltext.search",
+       "value": "drought adaptation rice farmers Khon Kaen",
+       "operator": "has"
+      }
+     ]
+    },
+    "url": "/works?filter=fulltext.search:drought adaptation rice farmers Khon Kaen&per_page=5",
+    "order": "best matches first",
+    "order_default": true
+   },
+   "cost_usd": 0.001
+  },
+  "results": [
+   {
+    "id": "https://openalex.org/W2111622128",
+    "doi": null,
+    "display_name": "Impact assessment of climate change on rice production in Khon Kaen province, Thailand.",
+    "publication_year": 2011,
+    "type": "article",
+    "cited_by_count": 64,
+    "primary_location": {
+     "id": "pmh:oai:collections.unu.edu:UNU:1581",
+     "doi": null,
+     "is_oa": true,
+     "landing_page_url": "http://collections.unu.edu/view/UNU:1581",
+     "pdf_url": null,
+     "source": {
+      "id": "https://openalex.org/S4306401912",
+      "display_name": "UNU Collections (United Nations University)",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I4210148429",
+      "host_organization_name": "United Nations University",
+      "host_organization_lineage": [
+       "https://openalex.org/I4210148429"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": "",
+     "raw_type": null
+    },
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5112335954",
+       "display_name": "Jintana Kawasaki",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I4210104502",
+        "display_name": "United Nations University",
+        "ror": "https://ror.org/01cdrde68",
+        "country_code": "JP",
+        "type": "facility",
+        "lineage": [
+         "https://openalex.org/I4210104502"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I4210148429",
+        "display_name": "United Nations University",
+        "ror": "https://ror.org/040aqvh16",
+        "country_code": "DE",
+        "type": "other",
+        "lineage": [
+         "https://openalex.org/I4210104502",
+         "https://openalex.org/I4210148429"
+        ]
+       }
+      ],
+      "countries": [
+       "DE",
+       "JP"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Jintana Kawasaki",
+      "raw_affiliation_strings": [
+       "United Nations University"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "United Nations University",
+        "institution_ids": [
+         "https://openalex.org/I4210104502",
+         "https://openalex.org/I4210148429"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "last",
+      "author": {
+       "id": "https://openalex.org/A5008271817",
+       "display_name": "Srikantha Herath",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-7376-9828",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-7376-9828"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Srikantha Herath",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     }
+    ],
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "green",
+     "oa_url": "http://collections.unu.edu/view/UNU:1581",
+     "any_repository_has_fulltext": true
+    },
+    "topics": [
+     {
+      "id": "https://openalex.org/T10439",
+      "display_name": "Climate change impacts on agriculture",
+      "score": 1.0,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1102",
+       "display_name": "Agronomy and Crop Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12045",
+      "display_name": "Rice Cultivation and Yield Improvement",
+      "score": 0.00019999999494757503,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1110",
+       "display_name": "Plant Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T13530",
+      "display_name": "Climate Change and Environmental Impact",
+      "score": 0.0,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2306",
+       "display_name": "Global and Planetary Change"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/23",
+       "display_name": "Environmental Science"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/3",
+       "display_name": "Physical Sciences"
+      }
+     }
+    ],
+    "language": "en"
+   },
+   {
+    "id": "https://openalex.org/W4414409150",
+    "doi": "https://doi.org/10.24259/fs.v9i2.43675",
+    "display_name": "Adaptive Water Management Strategies for Subsistence Rice Farming Under Projected Rainfall Variability in Drought-Risk Khon Kaen, Thailand",
+    "publication_year": 2025,
+    "type": "article",
+    "cited_by_count": 2,
+    "primary_location": {
+     "id": "doi:10.24259/fs.v9i2.43675",
+     "doi": "https://doi.org/10.24259/fs.v9i2.43675",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.24259/fs.v9i2.43675",
+     "pdf_url": "https://journal.unhas.ac.id/index.php/fs/article/download/43675/13403",
+     "source": {
+      "id": "https://openalex.org/S4210185225",
+      "display_name": "Forest and Society",
+      "issn_l": "2549-4333",
+      "issn": [
+       "2549-4333",
+       "2549-4724"
+      ],
+      "is_oa": true,
+      "is_in_doaj": true,
+      "is_core": false,
+      "listed_in": [
+       "doaj",
+       "dongbi-c",
+       "norway-1",
+       "poland-20",
+       "russia-white-list-2"
+      ],
+      "host_organization": "https://openalex.org/P4310315277",
+      "host_organization_name": "Hasanuddin University",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310315277"
+      ],
+      "host_organization_lineage_names": [
+       "Hasanuddin University"
+      ],
+      "type": "journal"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Forest and Society",
+     "raw_type": "journal-article"
+    },
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5074750747",
+       "display_name": "Phayom Saraphirom",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-5626-7367",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-5626-7367"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I179193067",
+        "display_name": "Khon Kaen University",
+        "ror": "https://ror.org/03cq4gr50",
+        "country_code": "TH",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I179193067"
+        ]
+       }
+      ],
+      "countries": [
+       "TH"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Phayom Saraphirom",
+      "raw_affiliation_strings": [
+       "Department of Agricultural  Engineering, Faculty of  Engineering, Khon Kaen  University, Khon Kaen,  Thailand"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0002-5626-7367",
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Department of Agricultural  Engineering, Faculty of  Engineering, Khon Kaen  University, Khon Kaen,  Thailand",
+        "institution_ids": [
+         "https://openalex.org/I179193067"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5011300398",
+       "display_name": "Sukanlaya Choenkwan",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-9604-5291",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-9604-5291"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I179193067",
+        "display_name": "Khon Kaen University",
+        "ror": "https://ror.org/03cq4gr50",
+        "country_code": "TH",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I179193067"
+        ]
+       }
+      ],
+      "countries": [
+       "TH"
+      ],
+      "is_corresponding": true,
+      "contributor_roles": [],
+      "raw_author_name": "Sukanlaya Choenkwan",
+      "raw_affiliation_strings": [
+       "Department of Agricultural Extension and Development, Faculty of Agriculture, Khon Kaen University, Khon Kaen, Thailand"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0002-9604-5291",
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Department of Agricultural Extension and Development, Faculty of Agriculture, Khon Kaen University, Khon Kaen, Thailand",
+        "institution_ids": [
+         "https://openalex.org/I179193067"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5088599318",
+       "display_name": "Arunee Promkhambut",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-8616-2793",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-8616-2793"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I179193067",
+        "display_name": "Khon Kaen University",
+        "ror": "https://ror.org/03cq4gr50",
+        "country_code": "TH",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I179193067"
+        ]
+       }
+      ],
+      "countries": [
+       "TH"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Arunee Promkhambut",
+      "raw_affiliation_strings": [
+       "Department of Agricultural Extension and Development, Faculty of Agriculture, Khon Kaen University, Khon Kaen, Thailand"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0002-8616-2793",
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Department of Agricultural Extension and Development, Faculty of Agriculture, Khon Kaen University, Khon Kaen, Thailand",
+        "institution_ids": [
+         "https://openalex.org/I179193067"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "last",
+      "author": {
+       "id": "https://openalex.org/A5119696378",
+       "display_name": "Tansuda Jinai",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I179193067",
+        "display_name": "Khon Kaen University",
+        "ror": "https://ror.org/03cq4gr50",
+        "country_code": "TH",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I179193067"
+        ]
+       }
+      ],
+      "countries": [
+       "TH"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Tansuda Jinai",
+      "raw_affiliation_strings": [
+       "Department of Agricultural Extension and Development, Faculty of Agriculture, Khon Kaen University, Khon Kaen, Thailand"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Department of Agricultural Extension and Development, Faculty of Agriculture, Khon Kaen University, Khon Kaen, Thailand",
+        "institution_ids": [
+         "https://openalex.org/I179193067"
+        ]
+       }
+      ]
+     }
+    ],
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "gold",
+     "oa_url": "https://journal.unhas.ac.id/index.php/fs/article/download/43675/13403",
+     "any_repository_has_fulltext": false
+    },
+    "topics": [
+     {
+      "id": "https://openalex.org/T10439",
+      "display_name": "Climate change impacts on agriculture",
+      "score": 0.9951000213623047,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1102",
+       "display_name": "Agronomy and Crop Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12045",
+      "display_name": "Rice Cultivation and Yield Improvement",
+      "score": 0.0032999999821186066,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1110",
+       "display_name": "Plant Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11404",
+      "display_name": "Irrigation Practices and Water Management",
+      "score": 0.0008999999845400453,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1111",
+       "display_name": "Soil Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     }
+    ],
+    "language": "en"
+   },
+   {
+    "id": "https://openalex.org/W4295970064",
+    "doi": "https://doi.org/10.3390/su14169873",
+    "display_name": "Rice Production in Farmer Fields in Soil Salinity Classified Areas in Khon Kaen, Northeast Thailand",
+    "publication_year": 2022,
+    "type": "article",
+    "cited_by_count": 26,
+    "primary_location": {
+     "id": "doi:10.3390/su14169873",
+     "doi": "https://doi.org/10.3390/su14169873",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.3390/su14169873",
+     "pdf_url": "https://www.mdpi.com/2071-1050/14/16/9873/pdf?version=1660127866",
+     "source": {
+      "id": "https://openalex.org/S10134376",
+      "display_name": "Sustainability",
+      "issn_l": "2071-1050",
+      "issn": [
+       "2071-1050"
+      ],
+      "is_oa": true,
+      "is_in_doaj": false,
+      "is_core": true,
+      "listed_in": [
+       "anvur-class-a",
+       "anvur-scientific",
+       "cwts-core",
+       "poland-100",
+       "russia-white-list-1",
+       "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310310987",
+      "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310310987"
+      ],
+      "host_organization_lineage_names": [
+       "Multidisciplinary Digital Publishing Institute"
+      ],
+      "type": "journal"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Sustainability",
+     "raw_type": "journal-article"
+    },
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5086638009",
+       "display_name": "Yang Yi",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0001-5540-9274",
+       "observed_orcids": [
+        "https://orcid.org/0000-0001-5540-9274"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I201537933",
+        "display_name": "Tohoku University",
+        "ror": "https://ror.org/01dq60k83",
+        "country_code": "JP",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I201537933"
+        ]
+       }
+      ],
+      "countries": [
+       "JP"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [
+       {
+        "id": "https://openalex.org/contributor-roles/data-curation",
+        "display_name": "Data curation"
+       },
+       {
+        "id": "https://openalex.org/contributor-roles/formal-analysis",
+        "display_name": "Formal analysis"
+       },
+       {
+        "id": "https://openalex.org/contributor-roles/investigation",
+        "display_name": "Investigation"
+       },
+       {
+        "id": "https://openalex.org/contributor-roles/methodology",
+        "display_name": "Methodology"
+       },
+       {
+        "id": "https://openalex.org/contributor-roles/software",
+        "display_name": "Software"
+       },
+       {
+        "id": "https://openalex.org/contributor-roles/writing-original-draft",
+        "display_name": "Writing – original draft"
+       }
+      ],
+      "raw_author_name": "Yi Yang",
+      "raw_affiliation_strings": [
+       "Graduate School of Agricultural Science, Tohoku University, Sendai 980-8572, Japan"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Graduate School of Agricultural Science, Tohoku University, Sendai 980-8572, Japan",
+        "institution_ids": [
+         "https://openalex.org/I201537933"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5050543575",
+       "display_name": "Rongling Ye",
+       "type": null,
+       "orcid": "https://orcid.org/0009-0000-6454-9228",
+       "observed_orcids": [
+        "https://orcid.org/0009-0000-6454-9228"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I201537933",
+        "display_name": "Tohoku University",
+        "ror": "https://ror.org/01dq60k83",
+        "country_code": "JP",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I201537933"
+        ]
+       }
+      ],
+      "countries": [
+       "JP"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [
+       {
+        "id": "https://openalex.org/contributor-roles/investigation",
+        "display_name": "Investigation"
+       }
+      ],
+      "raw_author_name": "Rongling Ye",
+      "raw_affiliation_strings": [
+       "Graduate School of Agricultural Science, Tohoku University, Sendai 980-8572, Japan"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Graduate School of Agricultural Science, Tohoku University, Sendai 980-8572, Japan",
+        "institution_ids": [
+         "https://openalex.org/I201537933"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5069589442",
+       "display_name": "Mallika Srisutham",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I179193067",
+        "display_name": "Khon Kaen University",
+        "ror": "https://ror.org/03cq4gr50",
+        "country_code": "TH",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I179193067"
+        ]
+       }
+      ],
+      "countries": [
+       "TH"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [
+       {
+        "id": "https://openalex.org/contributor-roles/investigation",
+        "display_name": "Investigation"
+       }
+      ],
+      "raw_author_name": "Mallika Srisutham",
+      "raw_affiliation_strings": [
+       "Faculty of Food and Agricultural, Khon Kaen University, Khon Kaen 40002, Thailand"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Faculty of Food and Agricultural, Khon Kaen University, Khon Kaen 40002, Thailand",
+        "institution_ids": [
+         "https://openalex.org/I179193067"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5050028252",
+       "display_name": "Thanyaluck Nontasri",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [
+       {
+        "id": "https://openalex.org/contributor-roles/investigation",
+        "display_name": "Investigation"
+       }
+      ],
+      "raw_author_name": "Thanyaluck Nontasri",
+      "raw_affiliation_strings": [
+       "Land Development Department Regional 5, Khon Kaen 40000, Thailand"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Land Development Department Regional 5, Khon Kaen 40000, Thailand",
+        "institution_ids": []
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5059121467",
+       "display_name": "Supranee Sritumboon",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [
+       {
+        "id": "https://openalex.org/contributor-roles/investigation",
+        "display_name": "Investigation"
+       }
+      ],
+      "raw_author_name": "Supranee Sritumboon",
+      "raw_affiliation_strings": [
+       "Land Development Department Regional 5, Khon Kaen 40000, Thailand"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Land Development Department Regional 5, Khon Kaen 40000, Thailand",
+        "institution_ids": []
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5041037395",
+       "display_name": "Masayasu Maki",
+       "type": null,
+       "orcid": "https://orcid.org/0009-0003-8539-1900",
+       "observed_orcids": [
+        "https://orcid.org/0009-0003-8539-1900"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I58089638",
+        "display_name": "Fukushima University",
+        "ror": "https://ror.org/03zjb7z20",
+        "country_code": "JP",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I58089638"
+        ]
+       }
+      ],
+      "countries": [
+       "JP"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [
+       {
+        "id": "https://openalex.org/contributor-roles/investigation",
+        "display_name": "Investigation"
+       }
+      ],
+      "raw_author_name": "Masayasu Maki",
+      "raw_affiliation_strings": [
+       "Faculty of Food and Agricultural Sciences, Fukushima University, Fukushima 960-1296, Japan"
+      ],
+      "raw_orcid": "https://orcid.org/0009-0003-8539-1900",
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Faculty of Food and Agricultural Sciences, Fukushima University, Fukushima 960-1296, Japan",
+        "institution_ids": [
+         "https://openalex.org/I58089638"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5111628184",
+       "display_name": "Koshi Yoshida",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0003-2886-0750",
+       "observed_orcids": [
+        "https://orcid.org/0000-0003-2886-0750"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I74801974",
+        "display_name": "The University of Tokyo",
+        "ror": "https://ror.org/057zh3y96",
+        "country_code": "JP",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I74801974"
+        ]
+       }
+      ],
+      "countries": [
+       "JP"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [
+       {
+        "id": "https://openalex.org/contributor-roles/investigation",
+        "display_name": "Investigation"
+       }
+      ],
+      "raw_author_name": "Koshi Yoshida",
+      "raw_affiliation_strings": [
+       "Graduate School of Frontier Sciences, The University of Tokyo, Tokyo 113-8654, Japan"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Graduate School of Frontier Sciences, The University of Tokyo, Tokyo 113-8654, Japan",
+        "institution_ids": [
+         "https://openalex.org/I74801974"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5110513474",
+       "display_name": "Kazuo Oki",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I4405287318",
+        "display_name": "Institute of Industrial Science, The University of Tokyo",
+        "ror": "https://ror.org/04t6zpd80",
+        "country_code": "JP",
+        "type": "facility",
+        "lineage": [
+         "https://openalex.org/I4405287318",
+         "https://openalex.org/I74801974"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I74801974",
+        "display_name": "The University of Tokyo",
+        "ror": "https://ror.org/057zh3y96",
+        "country_code": "JP",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I74801974"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I78928947",
+        "display_name": "Kyoto University of Advanced Science",
+        "ror": "https://ror.org/00qa6r925",
+        "country_code": "JP",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I78928947"
+        ]
+       }
+      ],
+      "countries": [
+       "JP"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [
+       {
+        "id": "https://openalex.org/contributor-roles/investigation",
+        "display_name": "Investigation"
+       }
+      ],
+      "raw_author_name": "Kazuo Oki",
+      "raw_affiliation_strings": [
+       "Faculty of Engineering, Kyoto University of Advanced Science, Kyoto 621-8555, Japan",
+       "Institute of Industrial Science, The University of Tokyo, Tokyo 113-8654, Japan"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Faculty of Engineering, Kyoto University of Advanced Science, Kyoto 621-8555, Japan",
+        "institution_ids": [
+         "https://openalex.org/I78928947"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Institute of Industrial Science, The University of Tokyo, Tokyo 113-8654, Japan",
+        "institution_ids": [
+         "https://openalex.org/I4405287318",
+         "https://openalex.org/I74801974"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "last",
+      "author": {
+       "id": "https://openalex.org/A5003941469",
+       "display_name": "Koki Homma",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-6285-6635",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-6285-6635"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I201537933",
+        "display_name": "Tohoku University",
+        "ror": "https://ror.org/01dq60k83",
+        "country_code": "JP",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I201537933"
+        ]
+       }
+      ],
+      "countries": [
+       "JP"
+      ],
+      "is_corresponding": true,
+      "contributor_roles": [
+       {
+        "id": "https://openalex.org/contributor-roles/conceptualization",
+        "display_name": "Conceptualization"
+       },
+       {
+        "id": "https://openalex.org/contributor-roles/methodology",
+        "display_name": "Methodology"
+       },
+       {
+        "id": "https://openalex.org/contributor-roles/supervision",
+        "display_name": "Supervision"
+       },
+       {
+        "id": "https://openalex.org/contributor-roles/writing-review-editing",
+        "display_name": "Writing – review & editing"
+       }
+      ],
+      "raw_author_name": "Koki Homma",
+      "raw_affiliation_strings": [
+       "Graduate School of Agricultural Science, Tohoku University, Sendai 980-8572, Japan"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0002-6285-6635",
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Graduate School of Agricultural Science, Tohoku University, Sendai 980-8572, Japan",
+        "institution_ids": [
+         "https://openalex.org/I201537933"
+        ]
+       }
+      ]
+     }
+    ],
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "gold",
+     "oa_url": "https://www.mdpi.com/2071-1050/14/16/9873/pdf?version=1660127866",
+     "any_repository_has_fulltext": false
+    },
+    "topics": [
+     {
+      "id": "https://openalex.org/T12045",
+      "display_name": "Rice Cultivation and Yield Improvement",
+      "score": 0.9872999787330627,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1110",
+       "display_name": "Plant Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12710",
+      "display_name": "Engineering and Agricultural Innovations",
+      "score": 0.006300000008195639,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2312",
+       "display_name": "Water Science and Technology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/23",
+       "display_name": "Environmental Science"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/3",
+       "display_name": "Physical Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12294",
+      "display_name": "Agricultural Science and Fertilization",
+      "score": 0.0012000000569969416,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1111",
+       "display_name": "Soil Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     }
+    ],
+    "language": "en"
+   },
+   {
+    "id": "https://openalex.org/W4394564307",
+    "doi": "https://doi.org/10.17707/agricultforest.70.1.10",
+    "display_name": "MORPHOLOGY AND ANATOMY OF INDIGENOUS RICE LANDRACES IN KHON KAEN, THAILAND",
+    "publication_year": 2024,
+    "type": "article",
+    "cited_by_count": 0,
+    "primary_location": {
+     "id": "doi:10.17707/agricultforest.70.1.10",
+     "doi": "https://doi.org/10.17707/agricultforest.70.1.10",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.17707/agricultforest.70.1.10",
+     "pdf_url": "https://www.agricultforest.ac.me/data/20240331-10 Pornpongrungrueng et al.pdf",
+     "source": {
+      "id": "https://openalex.org/S2764498445",
+      "display_name": "The Journal Agriculture and Forestry",
+      "issn_l": "0554-5579",
+      "issn": [
+       "0554-5579",
+       "1800-9492"
+      ],
+      "is_oa": true,
+      "is_in_doaj": true,
+      "is_core": false,
+      "listed_in": [
+       "doaj",
+       "norway-1",
+       "poland-20",
+       "russia-white-list-2"
+      ],
+      "host_organization": "https://openalex.org/P4310314853",
+      "host_organization_name": "University of Montenegro",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310314853"
+      ],
+      "host_organization_lineage_names": [
+       "University of Montenegro"
+      ],
+      "type": "journal"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "The Journal \"Agriculture and Forestry\"",
+     "raw_type": "journal-article"
+    },
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5042497513",
+       "display_name": "Pimwadee Pornpongrungrueng",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-7998-2064",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-7998-2064"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I179193067",
+        "display_name": "Khon Kaen University",
+        "ror": "https://ror.org/03cq4gr50",
+        "country_code": "TH",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I179193067"
+        ]
+       }
+      ],
+      "countries": [
+       "TH"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Pimwadee PORNPONGRUNGRUENG",
+      "raw_affiliation_strings": [
+       "Pimwadee Pornpongrungrueng , Piyada Theerakulpisut , Khon Kaen University , Department of Biology ,",
+       "Faculty of Science, Khon Kaen, 40002, THAILAND;",
+       "Khon Kaen University, Department of Agronomy, Faculty of Agriculture, Khon Kaen, 40002, THAILAND;",
+       "Khon Kaen University, Department of Biology,",
+       "MORPHOLOGY AND ANATOMY OF INDIGENOUS RICE LANDRACES"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Pimwadee Pornpongrungrueng , Piyada Theerakulpisut , Khon Kaen University , Department of Biology ,",
+        "institution_ids": [
+         "https://openalex.org/I179193067"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Faculty of Science, Khon Kaen, 40002, THAILAND;",
+        "institution_ids": [
+         "https://openalex.org/I179193067"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Khon Kaen University, Department of Agronomy, Faculty of Agriculture, Khon Kaen, 40002, THAILAND;",
+        "institution_ids": [
+         "https://openalex.org/I179193067"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Khon Kaen University, Department of Biology,",
+        "institution_ids": [
+         "https://openalex.org/I179193067"
+        ]
+       },
+       {
+        "raw_affiliation_string": "MORPHOLOGY AND ANATOMY OF INDIGENOUS RICE LANDRACES",
+        "institution_ids": []
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5057442558",
+       "display_name": "Payu Pansarakham",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I179193067",
+        "display_name": "Khon Kaen University",
+        "ror": "https://ror.org/03cq4gr50",
+        "country_code": "TH",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I179193067"
+        ]
+       }
+      ],
+      "countries": [
+       "TH"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Payu PANSARAKHAM",
+      "raw_affiliation_strings": [
+       "Payu Pansarakham, Khon Kaen University, Research Center and Central Laboratory, Faculty of Agriculture, Khon Kaen, 40002, THAILAND;"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Payu Pansarakham, Khon Kaen University, Research Center and Central Laboratory, Faculty of Agriculture, Khon Kaen, 40002, THAILAND;",
+        "institution_ids": [
+         "https://openalex.org/I179193067"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5095038751",
+       "display_name": "Weeraporn JIRA-ANUNKUL",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Weeraporn JIRA-ANUNKUL",
+      "raw_affiliation_strings": [
+       "Weeraporn Jira-anankul , Anoma Dongsansuk",
+       "Weeraporn Jira-anankul, Anoma"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Weeraporn Jira-anankul , Anoma Dongsansuk",
+        "institution_ids": []
+       },
+       {
+        "raw_affiliation_string": "Weeraporn Jira-anankul, Anoma",
+        "institution_ids": []
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5024405013",
+       "display_name": "Sumalee Chookhampaeng",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I123096312",
+        "display_name": "Mahasarakham University",
+        "ror": "https://ror.org/0453j3c58",
+        "country_code": "TH",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I123096312"
+        ]
+       }
+      ],
+      "countries": [
+       "TH"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Sumalee CHOOKHAMPAENG",
+      "raw_affiliation_strings": [
+       "Sumalee Chookhampaeng, Mahasarakham University, Department of Biology, Faculty of Science, Mahasarakham, 44150, THAILAND;"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Sumalee Chookhampaeng, Mahasarakham University, Department of Biology, Faculty of Science, Mahasarakham, 44150, THAILAND;",
+        "institution_ids": [
+         "https://openalex.org/I123096312"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5085024280",
+       "display_name": "Piyada Theerakulpisut",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0001-5495-2953",
+       "observed_orcids": [
+        "https://orcid.org/0000-0001-5495-2953"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I179193067",
+        "display_name": "Khon Kaen University",
+        "ror": "https://ror.org/03cq4gr50",
+        "country_code": "TH",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I179193067"
+        ]
+       }
+      ],
+      "countries": [
+       "TH"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Piyada THEERAKULPISUT",
+      "raw_affiliation_strings": [
+       "Pimwadee Pornpongrungrueng , Piyada Theerakulpisut , Khon Kaen University , Department of Biology ,",
+       "Faculty of Science, Khon Kaen, 40002, THAILAND;",
+       "Khon Kaen University, Department of Agronomy, Faculty of Agriculture, Khon Kaen, 40002, THAILAND;",
+       "Khon Kaen University, Department of Biology,",
+       "MORPHOLOGY AND ANATOMY OF INDIGENOUS RICE LANDRACES"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Pimwadee Pornpongrungrueng , Piyada Theerakulpisut , Khon Kaen University , Department of Biology ,",
+        "institution_ids": [
+         "https://openalex.org/I179193067"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Faculty of Science, Khon Kaen, 40002, THAILAND;",
+        "institution_ids": [
+         "https://openalex.org/I179193067"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Khon Kaen University, Department of Agronomy, Faculty of Agriculture, Khon Kaen, 40002, THAILAND;",
+        "institution_ids": [
+         "https://openalex.org/I179193067"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Khon Kaen University, Department of Biology,",
+        "institution_ids": [
+         "https://openalex.org/I179193067"
+        ]
+       },
+       {
+        "raw_affiliation_string": "MORPHOLOGY AND ANATOMY OF INDIGENOUS RICE LANDRACES",
+        "institution_ids": []
+       }
+      ]
+     },
+     {
+      "author_position": "last",
+      "author": {
+       "id": "https://openalex.org/A5067787918",
+       "display_name": "Anoma Dongsansuk",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-0414-092X",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-0414-092X"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Anoma DONGSANSUK",
+      "raw_affiliation_strings": [
+       "Weeraporn Jira-anankul , Anoma Dongsansuk",
+       "Weeraporn Jira-anankul, Anoma"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Weeraporn Jira-anankul , Anoma Dongsansuk",
+        "institution_ids": []
+       },
+       {
+        "raw_affiliation_string": "Weeraporn Jira-anankul, Anoma",
+        "institution_ids": []
+       }
+      ]
+     }
+    ],
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "diamond",
+     "oa_url": "https://www.agricultforest.ac.me/data/20240331-10 Pornpongrungrueng et al.pdf",
+     "any_repository_has_fulltext": true
+    },
+    "topics": [
+     {
+      "id": "https://openalex.org/T12045",
+      "display_name": "Rice Cultivation and Yield Improvement",
+      "score": 0.7689999938011169,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1110",
+       "display_name": "Plant Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12568",
+      "display_name": "Plant Taxonomy and Phylogenetics",
+      "score": 0.14319999516010284,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1105",
+       "display_name": "Ecology, Evolution, Behavior and Systematics"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11468",
+      "display_name": "Genetic Mapping and Diversity in Plants and Animals",
+      "score": 0.01590000092983246,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1311",
+       "display_name": "Genetics"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/13",
+       "display_name": "Biochemistry, Genetics and Molecular Biology"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     }
+    ],
+    "language": "en"
+   },
+   {
+    "id": "https://openalex.org/W2908445854",
+    "doi": "https://doi.org/10.1007/978-3-319-98968-6_3",
+    "display_name": "Water Access and Resilience to Climate-Induced Droughts in the Thai Secondary City of Khon Kaen: Unequal and Unjust Vulnerability",
+    "publication_year": 2019,
+    "type": "book-chapter",
+    "cited_by_count": 12,
+    "primary_location": {
+     "id": "doi:10.1007/978-3-319-98968-6_3",
+     "doi": "https://doi.org/10.1007/978-3-319-98968-6_3",
+     "is_oa": false,
+     "landing_page_url": "https://doi.org/10.1007/978-3-319-98968-6_3",
+     "pdf_url": null,
+     "source": {
+      "id": "https://openalex.org/S4210229280",
+      "display_name": "The urban book series",
+      "issn_l": "2365-7588",
+      "issn": [
+       "2365-7588",
+       "2365-757X"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "listed_in": [
+       "cwts-core",
+       "norway-1"
+      ],
+      "host_organization": "https://openalex.org/P4310319972",
+      "host_organization_name": "Springer International Publishing",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310319972",
+       "https://openalex.org/P4310319965"
+      ],
+      "host_organization_lineage_names": [
+       "Springer International Publishing",
+       "Springer Nature"
+      ],
+      "type": "book series"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "The Urban Book Series",
+     "raw_type": "book-chapter"
+    },
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5086953920",
+       "display_name": "Danny Marks",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0003-0833-880X",
+       "observed_orcids": [
+        "https://orcid.org/0000-0003-0833-880X"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I168719708",
+        "display_name": "City University of Hong Kong",
+        "ror": "https://ror.org/03q8dnn23",
+        "country_code": "HK",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I168719708"
+        ]
+       }
+      ],
+      "countries": [
+       "HK"
+      ],
+      "is_corresponding": true,
+      "contributor_roles": [],
+      "raw_author_name": "Danny Marks",
+      "raw_affiliation_strings": [
+       "City University of Hong Kong, Tat Chee Ave, Kowloon Tong, Hong Kong"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "City University of Hong Kong, Tat Chee Ave, Kowloon Tong, Hong Kong",
+        "institution_ids": [
+         "https://openalex.org/I168719708"
+        ]
+       }
+      ]
+     }
+    ],
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "green",
+     "oa_url": "https://utoronto.scholaris.ca/bitstreams/5b450ca1-1a15-43ae-bc29-c10e9161f3d8/download",
+     "any_repository_has_fulltext": true
+    },
+    "topics": [
+     {
+      "id": "https://openalex.org/T12248",
+      "display_name": "Water Governance and Infrastructure",
+      "score": 0.9731000065803528,
+      "subfield": {
+       "id": "https://openalex.org/subfields/3320",
+       "display_name": "Political Science and International Relations"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/33",
+       "display_name": "Social Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/2",
+       "display_name": "Social Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10747",
+      "display_name": "Disaster Management and Resilience",
+      "score": 0.01590000092983246,
+      "subfield": {
+       "id": "https://openalex.org/subfields/3312",
+       "display_name": "Sociology and Political Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/33",
+       "display_name": "Social Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/2",
+       "display_name": "Social Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10119",
+      "display_name": "Sustainability and Climate Change Governance",
+      "score": 0.00430000014603138,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2306",
+       "display_name": "Global and Planetary Change"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/23",
+       "display_name": "Environmental Science"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/3",
+       "display_name": "Physical Sciences"
+      }
+     }
+    ],
+    "language": "en"
+   }
+  ],
+  "group_by": []
+ }
+}

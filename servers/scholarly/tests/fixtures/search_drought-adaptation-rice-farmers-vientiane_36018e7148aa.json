@@ -1,0 +1,1087 @@
+{
+ "request": {
+  "path": "/works",
+  "params": {
+   "search": "drought adaptation rice farmers Vientiane",
+   "per-page": "5",
+   "select": "id,doi,display_name,publication_year,type,cited_by_count,primary_location,authorships,open_access,topics,language"
+  }
+ },
+ "recorded_at": "2026-11-28",
+ "cost_usd": "0.001",
+ "response": {
+  "meta": {
+   "count": 549,
+   "db_response_time_ms": 429,
+   "page": 1,
+   "per_page": 5,
+   "groups_count": null,
+   "x_query": {
+    "oql": "get works with (drought adaptation rice farmers Vientiane) in the title, abstract, or full text",
+    "x_new_oql": "get works with (drought adaptation rice farmers Vientiane) in the title, abstract, or full text",
+    "oqo": {
+     "get_rows": "works",
+     "filter_rows": [
+      {
+       "column_id": "fulltext.search",
+       "value": "drought adaptation rice farmers Vientiane",
+       "operator": "has"
+      }
+     ]
+    },
+    "url": "/works?filter=fulltext.search:drought adaptation rice farmers Vientiane&per_page=5",
+    "order": "best matches first",
+    "order_default": true
+   },
+   "cost_usd": 0.001
+  },
+  "results": [
+   {
+    "id": "https://openalex.org/W102929939",
+    "doi": null,
+    "display_name": "Farmer participatory varietal selection in Lao lowland rice systems",
+    "publication_year": 2008,
+    "type": "article",
+    "cited_by_count": 2,
+    "primary_location": {
+     "id": "mag:102929939",
+     "doi": null,
+     "is_oa": false,
+     "landing_page_url": "http://lad.nafri.org.la/fulltext/2027-0.pdf",
+     "pdf_url": null,
+     "source": null,
+     "license": null,
+     "license_id": null,
+     "version": null,
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": null,
+     "raw_type": null
+    },
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5025014781",
+       "display_name": "Leigh K. Vial",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Leigh Vial",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5015993528",
+       "display_name": "Sipaseuth",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Sipaseuth",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5023440624",
+       "display_name": "Phoumi Inthapanya",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "P. Inthapanya",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     },
+     {
+      "author_position": "last",
+      "author": {
+       "id": "https://openalex.org/A5084081614",
+       "display_name": "Shu Fukai",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-1015-9395",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-1015-9395"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "S. Fukai",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+     }
+    ],
+    "open_access": {
+     "is_oa": false,
+     "oa_status": "closed",
+     "oa_url": null,
+     "any_repository_has_fulltext": false
+    },
+    "topics": [
+     {
+      "id": "https://openalex.org/T12045",
+      "display_name": "Rice Cultivation and Yield Improvement",
+      "score": 0.9564999938011169,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1110",
+       "display_name": "Plant Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11229",
+      "display_name": "Genetics and Plant Breeding",
+      "score": 0.031599998474121094,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1110",
+       "display_name": "Plant Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10367",
+      "display_name": "Agricultural Innovations and Practices",
+      "score": 0.006200000178068876,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1100",
+       "display_name": "General Agricultural and Biological Sciences"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     }
+    ],
+    "language": "en"
+   },
+   {
+    "id": "https://openalex.org/W2620136333",
+    "doi": null,
+    "display_name": "Adaptation to climate change: the attitude and behaviour of rice farmers in the Mekong Delta, Vietnam.",
+    "publication_year": 2014,
+    "type": "dissertation",
+    "cited_by_count": 12,
+    "primary_location": {
+     "id": "pmh:oai:digital.library.adelaide.edu.au:2440/91786",
+     "doi": null,
+     "is_oa": true,
+     "landing_page_url": "http://hdl.handle.net/2440/91786",
+     "pdf_url": "https://digital.library.adelaide.edu.au/server/api/core/bitstreams/d0846531-8a35-4305-98a8-82f8c8b32323/content",
+     "source": {
+      "id": "https://openalex.org/S4306401835",
+      "display_name": "Adelaide Research & Scholarship (AR&S) (University of Adelaide)",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/I5681781",
+      "host_organization_name": "The University of Adelaide",
+      "host_organization_lineage": [
+       "https://openalex.org/I5681781"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+     },
+     "license": null,
+     "license_id": null,
+     "version": "submittedVersion",
+     "is_accepted": false,
+     "is_published": false,
+     "raw_source_name": "",
+     "raw_type": "Thesis"
+    },
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5011174490",
+       "display_name": "Hoa Le Dang",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-5943-9515",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-5943-9515"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I5681781",
+        "display_name": "The University of Adelaide",
+        "ror": "https://ror.org/00892tw58",
+        "country_code": "AU",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I4405259444",
+         "https://openalex.org/I5681781"
+        ]
+       }
+      ],
+      "countries": [
+       "AU"
+      ],
+      "is_corresponding": true,
+      "contributor_roles": [],
+      "raw_author_name": "Hoa Le Dang",
+      "raw_affiliation_strings": [
+       "School of Agriculture, Food and Wine, Faculty of Sciences, The University of Adelaide"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "School of Agriculture, Food and Wine, Faculty of Sciences, The University of Adelaide",
+        "institution_ids": [
+         "https://openalex.org/I5681781"
+        ]
+       }
+      ]
+     }
+    ],
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "green",
+     "oa_url": "https://digital.library.adelaide.edu.au/server/api/core/bitstreams/d0846531-8a35-4305-98a8-82f8c8b32323/content",
+     "any_repository_has_fulltext": true
+    },
+    "topics": [
+     {
+      "id": "https://openalex.org/T10439",
+      "display_name": "Climate change impacts on agriculture",
+      "score": 0.9839000105857849,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1102",
+       "display_name": "Agronomy and Crop Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11488",
+      "display_name": "Climate Change Communication and Perception",
+      "score": 0.014800000004470348,
+      "subfield": {
+       "id": "https://openalex.org/subfields/3312",
+       "display_name": "Sociology and Political Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/33",
+       "display_name": "Social Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/2",
+       "display_name": "Social Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11886",
+      "display_name": "Agricultural risk and resilience",
+      "score": 0.0005000000237487257,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2002",
+       "display_name": "Economics and Econometrics"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/20",
+       "display_name": "Economics, Econometrics and Finance"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/2",
+       "display_name": "Social Sciences"
+      }
+     }
+    ],
+    "language": "en"
+   },
+   {
+    "id": "https://openalex.org/W3159163914",
+    "doi": "https://doi.org/10.1038/s41598-021-88405-2",
+    "display_name": "Future rice farming threatened by drought in the Lower Mekong Basin",
+    "publication_year": 2021,
+    "type": "article",
+    "cited_by_count": 103,
+    "primary_location": {
+     "id": "doi:10.1038/s41598-021-88405-2",
+     "doi": "https://doi.org/10.1038/s41598-021-88405-2",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.1038/s41598-021-88405-2",
+     "pdf_url": "https://www.nature.com/articles/s41598-021-88405-2.pdf",
+     "source": {
+      "id": "https://openalex.org/S196734849",
+      "display_name": "Scientific Reports",
+      "issn_l": "2045-2322",
+      "issn": [
+       "2045-2322"
+      ],
+      "is_oa": true,
+      "is_in_doaj": true,
+      "is_core": true,
+      "listed_in": [
+       "anvur-class-a",
+       "anvur-scientific",
+       "cwts-core",
+       "doaj",
+       "dongbi-c",
+       "doyens",
+       "jufo-1",
+       "ki-jl-1",
+       "medline",
+       "norway-1",
+       "poland-140",
+       "russia-white-list-1",
+       "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310319908",
+      "host_organization_name": "Nature Portfolio",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310319908",
+       "https://openalex.org/P4310319965"
+      ],
+      "host_organization_lineage_names": [
+       "Nature Portfolio",
+       "Springer Nature"
+      ],
+      "type": "journal"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Scientific Reports",
+     "raw_type": "journal-article"
+    },
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5101721232",
+       "display_name": "Hyunwoo Kang",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0001-5681-4837",
+       "observed_orcids": [
+        "https://orcid.org/0000-0001-5681-4837"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I859038795",
+        "display_name": "Virginia Tech",
+        "ror": "https://ror.org/02smfhw86",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I859038795"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Hyunwoo Kang",
+      "raw_affiliation_strings": [
+       "Department of Biological Systems Engineering, Virginia Tech, Blacksburg, VA, 24061, USA"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Department of Biological Systems Engineering, Virginia Tech, Blacksburg, VA, 24061, USA",
+        "institution_ids": [
+         "https://openalex.org/I859038795"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5024050154",
+       "display_name": "Venkataramana Sridhar",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-1003-2247",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-1003-2247"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I859038795",
+        "display_name": "Virginia Tech",
+        "ror": "https://ror.org/02smfhw86",
+        "country_code": "US",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I859038795"
+        ]
+       }
+      ],
+      "countries": [
+       "US"
+      ],
+      "is_corresponding": true,
+      "contributor_roles": [],
+      "raw_author_name": "Venkataramana Sridhar",
+      "raw_affiliation_strings": [
+       "Department of Biological Systems Engineering, Virginia Tech, Blacksburg, VA, 24061, USA. vsri@vt.edu",
+       "Department of Biological Systems Engineering, Virginia Tech, Blacksburg, VA, 24061, USA"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Department of Biological Systems Engineering, Virginia Tech, Blacksburg, VA, 24061, USA. vsri@vt.edu",
+        "institution_ids": [
+         "https://openalex.org/I859038795"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Department of Biological Systems Engineering, Virginia Tech, Blacksburg, VA, 24061, USA",
+        "institution_ids": [
+         "https://openalex.org/I859038795"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5020470738",
+       "display_name": "Mohammed Mainuddin",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0002-6057-5688",
+       "observed_orcids": [
+        "https://orcid.org/0000-0002-6057-5688"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I1292875679",
+        "display_name": "Commonwealth Scientific and Industrial Research Organisation",
+        "ror": "https://ror.org/03qn8fb07",
+        "country_code": "AU",
+        "type": "government",
+        "lineage": [
+         "https://openalex.org/I1292875679",
+         "https://openalex.org/I2801453606",
+         "https://openalex.org/I4387156119"
+        ]
+       },
+       {
+        "id": "https://openalex.org/I4210161554",
+        "display_name": "CSIRO Land and Water",
+        "ror": "https://ror.org/057xz1h85",
+        "country_code": "AU",
+        "type": "facility",
+        "lineage": [
+         "https://openalex.org/I1292875679",
+         "https://openalex.org/I2801453606",
+         "https://openalex.org/I4210161554",
+         "https://openalex.org/I4387156119",
+         "https://openalex.org/I4405257511"
+        ]
+       }
+      ],
+      "countries": [
+       "AU"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Mohammed Mainuddin",
+      "raw_affiliation_strings": [
+       "Water Security Program|CSIRO Land and Water, Black Mountain Laboratories, GPO Box 1700, Canberra, ACT, 2601, Australia"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Water Security Program|CSIRO Land and Water, Black Mountain Laboratories, GPO Box 1700, Canberra, ACT, 2601, Australia",
+        "institution_ids": [
+         "https://openalex.org/I1292875679",
+         "https://openalex.org/I4210161554"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "last",
+      "author": {
+       "id": "https://openalex.org/A5023660787",
+       "display_name": "Le Duc Trung",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Le Duc Trung",
+      "raw_affiliation_strings": [
+       "Viet Nam National Mekong Committee, 23 Hang Tre, Hanoi, Vietnam"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Viet Nam National Mekong Committee, 23 Hang Tre, Hanoi, Vietnam",
+        "institution_ids": []
+       }
+      ]
+     }
+    ],
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "gold",
+     "oa_url": "https://www.nature.com/articles/s41598-021-88405-2.pdf",
+     "any_repository_has_fulltext": true
+    },
+    "topics": [
+     {
+      "id": "https://openalex.org/T10439",
+      "display_name": "Climate change impacts on agriculture",
+      "score": 1.0,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1102",
+       "display_name": "Agronomy and Crop Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12045",
+      "display_name": "Rice Cultivation and Yield Improvement",
+      "score": 9.999999747378752e-05,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1110",
+       "display_name": "Plant Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11186",
+      "display_name": "Hydrology and Drought Analysis",
+      "score": 0.0,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2306",
+       "display_name": "Global and Planetary Change"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/23",
+       "display_name": "Environmental Science"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/3",
+       "display_name": "Physical Sciences"
+      }
+     }
+    ],
+    "language": "en"
+   },
+   {
+    "id": "https://openalex.org/W2996970456",
+    "doi": "https://doi.org/10.1007/978-981-15-0998-8_8",
+    "display_name": "The Supply of Inputs to Rice Farmers in Savannakhet",
+    "publication_year": 2020,
+    "type": "book-chapter",
+    "cited_by_count": 4,
+    "primary_location": {
+     "id": "doi:10.1007/978-981-15-0998-8_8",
+     "doi": "https://doi.org/10.1007/978-981-15-0998-8_8",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.1007/978-981-15-0998-8_8",
+     "pdf_url": "https://link.springer.com/content/pdf/10.1007%2F978-981-15-0998-8_8.pdf",
+     "source": {
+      "id": "https://openalex.org/S4306463937",
+      "display_name": "Springer eBooks",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": false,
+      "listed_in": [],
+      "host_organization": "https://openalex.org/P4310319965",
+      "host_organization_name": "Springer Nature",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310319965"
+      ],
+      "host_organization_lineage_names": [
+       "Springer Nature"
+      ],
+      "type": "ebook platform"
+     },
+     "license": "cc-by",
+     "license_id": "https://openalex.org/licenses/cc-by",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "White Gold: The Commercialisation of Rice Farming in the Lower Mekong Basin",
+     "raw_type": "book-chapter"
+    },
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5021565336",
+       "display_name": "Chitpasong Kousonsavath",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0001-5245-0298",
+       "observed_orcids": [
+        "https://orcid.org/0000-0001-5245-0298"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I43895496",
+        "display_name": "National University of Laos",
+        "ror": "https://ror.org/031xne895",
+        "country_code": "LA",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I43895496"
+        ]
+       }
+      ],
+      "countries": [
+       "LA"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Chitpasong Kousonsavath",
+      "raw_affiliation_strings": [
+       "Faculty of Agriculture, Department of Rural Economics and Food Technology, National University of Laos, Vientiane, Laos"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Faculty of Agriculture, Department of Rural Economics and Food Technology, National University of Laos, Vientiane, Laos",
+        "institution_ids": [
+         "https://openalex.org/I43895496"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "last",
+      "author": {
+       "id": "https://openalex.org/A5030670391",
+       "display_name": "Silinthone Sacklokham",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I4210130274",
+        "display_name": "Southeast Asian Ministers of Education Organization",
+        "ror": "https://ror.org/03gfhhj78",
+        "country_code": "TH",
+        "type": "government",
+        "lineage": [
+         "https://openalex.org/I4210130274"
+        ]
+       }
+      ],
+      "countries": [
+       "TH"
+      ],
+      "is_corresponding": true,
+      "contributor_roles": [],
+      "raw_author_name": "Silinthone Sacklokham",
+      "raw_affiliation_strings": [
+       "SEAMEO Regional Centre for Community Education Development, Vientiane, Laos"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "SEAMEO Regional Centre for Community Education Development, Vientiane, Laos",
+        "institution_ids": [
+         "https://openalex.org/I4210130274"
+        ]
+       }
+      ]
+     }
+    ],
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "hybrid",
+     "oa_url": "https://link.springer.com/content/pdf/10.1007%2F978-981-15-0998-8_8.pdf",
+     "any_repository_has_fulltext": false
+    },
+    "topics": [
+     {
+      "id": "https://openalex.org/T10367",
+      "display_name": "Agricultural Innovations and Practices",
+      "score": 0.6654999852180481,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1100",
+       "display_name": "General Agricultural and Biological Sciences"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12045",
+      "display_name": "Rice Cultivation and Yield Improvement",
+      "score": 0.18469999730587006,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1110",
+       "display_name": "Plant Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T13508",
+      "display_name": "Agricultural Economics and Practices",
+      "score": 0.11800000071525574,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1100",
+       "display_name": "General Agricultural and Biological Sciences"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     }
+    ],
+    "language": "en"
+   },
+   {
+    "id": "https://openalex.org/W4412186887",
+    "doi": "https://doi.org/10.1186/s40066-025-00536-1",
+    "display_name": "Impact of generational differences on rice farmer’s perception and challenges in Champassak, Laos",
+    "publication_year": 2025,
+    "type": "article",
+    "cited_by_count": 3,
+    "primary_location": {
+     "id": "doi:10.1186/s40066-025-00536-1",
+     "doi": "https://doi.org/10.1186/s40066-025-00536-1",
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.1186/s40066-025-00536-1",
+     "pdf_url": "https://agricultureandfoodsecurity.biomedcentral.com/counter/pdf/10.1186/s40066-025-00536-1",
+     "source": {
+      "id": "https://openalex.org/S4210232739",
+      "display_name": "Agriculture & Food Security",
+      "issn_l": "2048-7010",
+      "issn": [
+       "2048-7010"
+      ],
+      "is_oa": true,
+      "is_in_doaj": true,
+      "is_core": true,
+      "listed_in": [
+       "cwts-core",
+       "doaj",
+       "dongbi-b",
+       "jufo-1",
+       "norway-1",
+       "oarl",
+       "poland-100",
+       "russia-white-list-1",
+       "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310320256",
+      "host_organization_name": "BioMed Central",
+      "host_organization_lineage": [
+       "https://openalex.org/P4310320256",
+       "https://openalex.org/P4310319965"
+      ],
+      "host_organization_lineage_names": [
+       "BioMed Central",
+       "Springer Nature"
+      ],
+      "type": "journal"
+     },
+     "license": "cc-by-nc-nd",
+     "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+     "version": "publishedVersion",
+     "is_accepted": true,
+     "is_published": true,
+     "raw_source_name": "Agriculture &amp; Food Security",
+     "raw_type": "journal-article"
+    },
+    "authorships": [
+     {
+      "author_position": "first",
+      "author": {
+       "id": "https://openalex.org/A5082000709",
+       "display_name": "Pei Yee Woh",
+       "type": null,
+       "orcid": "https://orcid.org/0000-0001-5950-7883",
+       "observed_orcids": [
+        "https://orcid.org/0000-0001-5950-7883"
+       ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I14243506",
+        "display_name": "Hong Kong Polytechnic University",
+        "ror": "https://ror.org/0030zas98",
+        "country_code": "HK",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I14243506"
+        ]
+       }
+      ],
+      "countries": [
+       "HK"
+      ],
+      "is_corresponding": true,
+      "contributor_roles": [],
+      "raw_author_name": "Pei Yee Woh",
+      "raw_affiliation_strings": [
+       "Department of Food Science and Nutrition, The Hong Kong Polytechnic University, Hong Kong Special Administrative Region, China",
+       "Research Institute for Future Food (RiFood), The Hong Kong Polytechnic University, Hong Kong Special Administrative Region, China"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0001-5950-7883",
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Department of Food Science and Nutrition, The Hong Kong Polytechnic University, Hong Kong Special Administrative Region, China",
+        "institution_ids": [
+         "https://openalex.org/I14243506"
+        ]
+       },
+       {
+        "raw_affiliation_string": "Research Institute for Future Food (RiFood), The Hong Kong Polytechnic University, Hong Kong Special Administrative Region, China",
+        "institution_ids": [
+         "https://openalex.org/I14243506"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "middle",
+      "author": {
+       "id": "https://openalex.org/A5118907086",
+       "display_name": "Phoutnapha Sengxayalath",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I4405277226",
+        "display_name": "Champasack University",
+        "ror": "https://ror.org/01xxqpk06",
+        "country_code": "LA",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I4405277226"
+        ]
+       }
+      ],
+      "countries": [
+       "LA"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Phoutnapha Sengxayalath",
+      "raw_affiliation_strings": [
+       "Faculty of Agriculture and Forestry, Champassak University, Champassak, Laos"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Faculty of Agriculture and Forestry, Champassak University, Champassak, Laos",
+        "institution_ids": [
+         "https://openalex.org/I4405277226"
+        ]
+       }
+      ]
+     },
+     {
+      "author_position": "last",
+      "author": {
+       "id": "https://openalex.org/A5118907087",
+       "display_name": "Khanh Van Pham Thi",
+       "type": null,
+       "orcid": null,
+       "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+       {
+        "id": "https://openalex.org/I47265099",
+        "display_name": "Ho Chi Minh City University of Technology",
+        "ror": "https://ror.org/04qva2324",
+        "country_code": "VN",
+        "type": "education",
+        "lineage": [
+         "https://openalex.org/I123565023",
+         "https://openalex.org/I47265099"
+        ]
+       }
+      ],
+      "countries": [
+       "VN"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Khanh Van Pham Thi",
+      "raw_affiliation_strings": [
+       "Food Technology, Vietnam National University Ho Chi Minh City University of Technology, Ho Chi Minh City, Vietnam"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+       {
+        "raw_affiliation_string": "Food Technology, Vietnam National University Ho Chi Minh City University of Technology, Ho Chi Minh City, Vietnam",
+        "institution_ids": [
+         "https://openalex.org/I47265099"
+        ]
+       }
+      ]
+     }
+    ],
+    "open_access": {
+     "is_oa": true,
+     "oa_status": "gold",
+     "oa_url": "https://agricultureandfoodsecurity.biomedcentral.com/counter/pdf/10.1186/s40066-025-00536-1",
+     "any_repository_has_fulltext": false
+    },
+    "topics": [
+     {
+      "id": "https://openalex.org/T10367",
+      "display_name": "Agricultural Innovations and Practices",
+      "score": 0.4336000084877014,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1100",
+       "display_name": "General Agricultural and Biological Sciences"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12045",
+      "display_name": "Rice Cultivation and Yield Improvement",
+      "score": 0.364300012588501,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1110",
+       "display_name": "Plant Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T13478",
+      "display_name": "Agricultural Extension and Farmer Empowerment",
+      "score": 0.1429000049829483,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1100",
+       "display_name": "General Agricultural and Biological Sciences"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     }
+    ],
+    "language": "en"
+   }
+  ],
+  "group_by": []
+ }
+}

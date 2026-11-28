@@ -1,0 +1,785 @@
+{
+ "request": {
+  "path": "/works/doi:10.1038/s41598-021-88405-2",
+  "params": {
+   "select": "id,doi,display_name,publication_year,type,cited_by_count,primary_location,authorships,open_access,topics,language,abstract_inverted_index"
+  }
+ },
+ "recorded_at": "2026-11-28",
+ "cost_usd": "0",
+ "response": {
+  "id": "https://openalex.org/W3159163914",
+  "doi": "https://doi.org/10.1038/s41598-021-88405-2",
+  "display_name": "Future rice farming threatened by drought in the Lower Mekong Basin",
+  "publication_year": 2021,
+  "type": "article",
+  "cited_by_count": 103,
+  "primary_location": {
+   "id": "doi:10.1038/s41598-021-88405-2",
+   "doi": "https://doi.org/10.1038/s41598-021-88405-2",
+   "is_oa": true,
+   "landing_page_url": "https://doi.org/10.1038/s41598-021-88405-2",
+   "pdf_url": "https://www.nature.com/articles/s41598-021-88405-2.pdf",
+   "source": {
+    "id": "https://openalex.org/S196734849",
+    "display_name": "Scientific Reports",
+    "issn_l": "2045-2322",
+    "issn": [
+     "2045-2322"
+    ],
+    "is_oa": true,
+    "is_in_doaj": true,
+    "is_core": true,
+    "listed_in": [
+     "anvur-class-a",
+     "anvur-scientific",
+     "cwts-core",
+     "doaj",
+     "dongbi-c",
+     "doyens",
+     "jufo-1",
+     "ki-jl-1",
+     "medline",
+     "norway-1",
+     "poland-140",
+     "russia-white-list-1",
+     "vabb-shw"
+    ],
+    "host_organization": "https://openalex.org/P4310319908",
+    "host_organization_name": "Nature Portfolio",
+    "host_organization_lineage": [
+     "https://openalex.org/P4310319908",
+     "https://openalex.org/P4310319965"
+    ],
+    "host_organization_lineage_names": [
+     "Nature Portfolio",
+     "Springer Nature"
+    ],
+    "type": "journal"
+   },
+   "license": "cc-by",
+   "license_id": "https://openalex.org/licenses/cc-by",
+   "version": "publishedVersion",
+   "is_accepted": true,
+   "is_published": true,
+   "raw_source_name": "Scientific Reports",
+   "raw_type": "journal-article"
+  },
+  "authorships": [
+   {
+    "author_position": "first",
+    "author": {
+     "id": "https://openalex.org/A5101721232",
+     "display_name": "Hyunwoo Kang",
+     "type": null,
+     "orcid": "https://orcid.org/0000-0001-5681-4837",
+     "observed_orcids": [
+      "https://orcid.org/0000-0001-5681-4837"
+     ]
+    },
+    "acted_on_behalf_of": [],
+    "institutions": [
+     {
+      "id": "https://openalex.org/I859038795",
+      "display_name": "Virginia Tech",
+      "ror": "https://ror.org/02smfhw86",
+      "country_code": "US",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I859038795"
+      ]
+     }
+    ],
+    "countries": [
+     "US"
+    ],
+    "is_corresponding": false,
+    "contributor_roles": [],
+    "raw_author_name": "Hyunwoo Kang",
+    "raw_affiliation_strings": [
+     "Department of Biological Systems Engineering, Virginia Tech, Blacksburg, VA, 24061, USA"
+    ],
+    "raw_orcid": null,
+    "affiliations": [
+     {
+      "raw_affiliation_string": "Department of Biological Systems Engineering, Virginia Tech, Blacksburg, VA, 24061, USA",
+      "institution_ids": [
+       "https://openalex.org/I859038795"
+      ]
+     }
+    ]
+   },
+   {
+    "author_position": "middle",
+    "author": {
+     "id": "https://openalex.org/A5024050154",
+     "display_name": "Venkataramana Sridhar",
+     "type": null,
+     "orcid": "https://orcid.org/0000-0002-1003-2247",
+     "observed_orcids": [
+      "https://orcid.org/0000-0002-1003-2247"
+     ]
+    },
+    "acted_on_behalf_of": [],
+    "institutions": [
+     {
+      "id": "https://openalex.org/I859038795",
+      "display_name": "Virginia Tech",
+      "ror": "https://ror.org/02smfhw86",
+      "country_code": "US",
+      "type": "education",
+      "lineage": [
+       "https://openalex.org/I859038795"
+      ]
+     }
+    ],
+    "countries": [
+     "US"
+    ],
+    "is_corresponding": true,
+    "contributor_roles": [],
+    "raw_author_name": "Venkataramana Sridhar",
+    "raw_affiliation_strings": [
+     "Department of Biological Systems Engineering, Virginia Tech, Blacksburg, VA, 24061, USA. vsri@vt.edu",
+     "Department of Biological Systems Engineering, Virginia Tech, Blacksburg, VA, 24061, USA"
+    ],
+    "raw_orcid": null,
+    "affiliations": [
+     {
+      "raw_affiliation_string": "Department of Biological Systems Engineering, Virginia Tech, Blacksburg, VA, 24061, USA. vsri@vt.edu",
+      "institution_ids": [
+       "https://openalex.org/I859038795"
+      ]
+     },
+     {
+      "raw_affiliation_string": "Department of Biological Systems Engineering, Virginia Tech, Blacksburg, VA, 24061, USA",
+      "institution_ids": [
+       "https://openalex.org/I859038795"
+      ]
+     }
+    ]
+   },
+   {
+    "author_position": "middle",
+    "author": {
+     "id": "https://openalex.org/A5020470738",
+     "display_name": "Mohammed Mainuddin",
+     "type": null,
+     "orcid": "https://orcid.org/0000-0002-6057-5688",
+     "observed_orcids": [
+      "https://orcid.org/0000-0002-6057-5688"
+     ]
+    },
+    "acted_on_behalf_of": [],
+    "institutions": [
+     {
+      "id": "https://openalex.org/I1292875679",
+      "display_name": "Commonwealth Scientific and Industrial Research Organisation",
+      "ror": "https://ror.org/03qn8fb07",
+      "country_code": "AU",
+      "type": "government",
+      "lineage": [
+       "https://openalex.org/I1292875679",
+       "https://openalex.org/I2801453606",
+       "https://openalex.org/I4387156119"
+      ]
+     },
+     {
+      "id": "https://openalex.org/I4210161554",
+      "display_name": "CSIRO Land and Water",
+      "ror": "https://ror.org/057xz1h85",
+      "country_code": "AU",
+      "type": "facility",
+      "lineage": [
+       "https://openalex.org/I1292875679",
+       "https://openalex.org/I2801453606",
+       "https://openalex.org/I4210161554",
+       "https://openalex.org/I4387156119",
+       "https://openalex.org/I4405257511"
+      ]
+     }
+    ],
+    "countries": [
+     "AU"
+    ],
+    "is_corresponding": false,
+    "contributor_roles": [],
+    "raw_author_name": "Mohammed Mainuddin",
+    "raw_affiliation_strings": [
+     "Water Security Program|CSIRO Land and Water, Black Mountain Laboratories, GPO Box 1700, Canberra, ACT, 2601, Australia"
+    ],
+    "raw_orcid": null,
+    "affiliations": [
+     {
+      "raw_affiliation_string": "Water Security Program|CSIRO Land and Water, Black Mountain Laboratories, GPO Box 1700, Canberra, ACT, 2601, Australia",
+      "institution_ids": [
+       "https://openalex.org/I1292875679",
+       "https://openalex.org/I4210161554"
+      ]
+     }
+    ]
+   },
+   {
+    "author_position": "last",
+    "author": {
+     "id": "https://openalex.org/A5023660787",
+     "display_name": "Le Duc Trung",
+     "type": null,
+     "orcid": null,
+     "observed_orcids": []
+    },
+    "acted_on_behalf_of": [],
+    "institutions": [],
+    "countries": [],
+    "is_corresponding": false,
+    "contributor_roles": [],
+    "raw_author_name": "Le Duc Trung",
+    "raw_affiliation_strings": [
+     "Viet Nam National Mekong Committee, 23 Hang Tre, Hanoi, Vietnam"
+    ],
+    "raw_orcid": null,
+    "affiliations": [
+     {
+      "raw_affiliation_string": "Viet Nam National Mekong Committee, 23 Hang Tre, Hanoi, Vietnam",
+      "institution_ids": []
+     }
+    ]
+   }
+  ],
+  "open_access": {
+   "is_oa": true,
+   "oa_status": "gold",
+   "oa_url": "https://www.nature.com/articles/s41598-021-88405-2.pdf",
+   "any_repository_has_fulltext": true
+  },
+  "topics": [
+   {
+    "id": "https://openalex.org/T10439",
+    "display_name": "Climate change impacts on agriculture",
+    "score": 1.0,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1102",
+     "display_name": "Agronomy and Crop Science"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/11",
+     "display_name": "Agricultural and Biological Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/1",
+     "display_name": "Life Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T12045",
+    "display_name": "Rice Cultivation and Yield Improvement",
+    "score": 9.999999747378752e-05,
+    "subfield": {
+     "id": "https://openalex.org/subfields/1110",
+     "display_name": "Plant Science"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/11",
+     "display_name": "Agricultural and Biological Sciences"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/1",
+     "display_name": "Life Sciences"
+    }
+   },
+   {
+    "id": "https://openalex.org/T11186",
+    "display_name": "Hydrology and Drought Analysis",
+    "score": 0.0,
+    "subfield": {
+     "id": "https://openalex.org/subfields/2306",
+     "display_name": "Global and Planetary Change"
+    },
+    "field": {
+     "id": "https://openalex.org/fields/23",
+     "display_name": "Environmental Science"
+    },
+    "domain": {
+     "id": "https://openalex.org/domains/3",
+     "display_name": "Physical Sciences"
+    }
+   }
+  ],
+  "language": "en",
+  "abstract_inverted_index": {
+   "The": [
+    0,
+    37
+   ],
+   "Lower": [
+    1
+   ],
+   "Mekong": [
+    2
+   ],
+   "River": [
+    3
+   ],
+   "basin": [
+    4
+   ],
+   "(LMB)": [
+    5
+   ],
+   "has": [
+    6
+   ],
+   "experienced": [
+    7
+   ],
+   "droughts": [
+    8
+   ],
+   "in": [
+    9,
+    34,
+    110,
+    115,
+    122,
+    163,
+    190
+   ],
+   "recent": [
+    10
+   ],
+   "decades,": [
+    11
+   ],
+   "causing": [
+    12
+   ],
+   "detrimental": [
+    13
+   ],
+   "economic": [
+    14
+   ],
+   "losses": [
+    15
+   ],
+   "and": [
+    16,
+    30,
+    39,
+    44,
+    54,
+    60,
+    69,
+    75,
+    108,
+    173
+   ],
+   "food": [
+    17,
+    147,
+    182
+   ],
+   "security": [
+    18
+   ],
+   "conundrums.": [
+    19
+   ],
+   "This": [
+    20
+   ],
+   "study": [
+    21
+   ],
+   "quantified": [
+    22
+   ],
+   "the": [
+    23,
+    35,
+    78,
+    96,
+    123,
+    160,
+    191
+   ],
+   "impact": [
+    24
+   ],
+   "of": [
+    25,
+    99,
+    151
+   ],
+   "climate": [
+    26,
+    62,
+    67,
+    178
+   ],
+   "change": [
+    27,
+    179
+   ],
+   "on": [
+    28,
+    181
+   ],
+   "drought,": [
+    29
+   ],
+   "rainfed": [
+    31,
+    55
+   ],
+   "rice": [
+    32,
+    56,
+    89,
+    116,
+    164
+   ],
+   "production": [
+    33,
+    183
+   ],
+   "LMB.": [
+    36
+   ],
+   "Soil": [
+    38
+   ],
+   "Water": [
+    40
+   ],
+   "Assessment": [
+    41
+   ],
+   "Tool": [
+    42
+   ],
+   "(SWAT)": [
+    43
+   ],
+   "AquaCrop": [
+    45
+   ],
+   "models": [
+    46,
+    68,
+    175
+   ],
+   "were": [
+    47
+   ],
+   "used": [
+    48
+   ],
+   "to": [
+    49,
+    95,
+    105,
+    119,
+    157,
+    176,
+    186
+   ],
+   "evaluate": [
+    50
+   ],
+   "long-term": [
+    51
+   ],
+   "drought": [
+    52,
+    141
+   ],
+   "indices": [
+    53
+   ],
+   "yields": [
+    57
+   ],
+   "under": [
+    58
+   ],
+   "historical": [
+    59
+   ],
+   "future": [
+    61
+   ],
+   "conditions": [
+    63
+   ],
+   "(1954-2099)": [
+    64
+   ],
+   "with": [
+    65
+   ],
+   "four": [
+    66
+   ],
+   "two": [
+    70
+   ],
+   "emission": [
+    71
+   ],
+   "scenarios": [
+    72
+   ],
+   "(RCP": [
+    73
+   ],
+   "4.5": [
+    74
+   ],
+   "RCP8.5)": [
+    76
+   ],
+   "from": [
+    77,
+    134
+   ],
+   "Coupled": [
+    79
+   ],
+   "Model": [
+    80
+   ],
+   "Intercomparison": [
+    81
+   ],
+   "Project": [
+    82
+   ],
+   "Phase": [
+    83
+   ],
+   "5": [
+    84
+   ],
+   "(CMIP5).": [
+    85
+   ],
+   "We": [
+    86,
+    166
+   ],
+   "found": [
+    87
+   ],
+   "that": [
+    88,
+    168
+   ],
+   "yield": [
+    90,
+    117
+   ],
+   "might": [
+    91
+   ],
+   "increase": [
+    92
+   ],
+   "(24-43%)": [
+    93
+   ],
+   "due": [
+    94
+   ],
+   "elevated": [
+    97
+   ],
+   "levels": [
+    98
+   ],
+   "atmospheric": [
+    100
+   ],
+   "CO2": [
+    101
+   ],
+   "concentration": [
+    102
+   ],
+   "(+": [
+    103
+   ],
+   "34.3": [
+    104
+   ],
+   "+": [
+    106
+   ],
+   "121.9%)": [
+    107
+   ],
+   "increases": [
+    109
+   ],
+   "precipitation.": [
+    111
+   ],
+   "Contrastingly,": [
+    112
+   ],
+   "considerable": [
+    113
+   ],
+   "decreases": [
+    114
+   ],
+   "up": [
+    118
+   ],
+   "1.5": [
+    120
+   ],
+   "ton/ha": [
+    121
+   ],
+   "Vietnam": [
+    124
+   ],
+   "Central": [
+    125
+   ],
+   "High": [
+    126
+   ],
+   "Plain": [
+    127
+   ],
+   "(VCHP)": [
+    128
+   ],
+   "region": [
+    129
+   ],
+   "could": [
+    130,
+    154
+   ],
+   "be": [
+    131,
+    155
+   ],
+   "expected": [
+    132,
+    161
+   ],
+   "resulting": [
+    133
+   ],
+   "reduced": [
+    135
+   ],
+   "precipitation": [
+    136
+   ],
+   "by": [
+    137
+   ],
+   "about": [
+    138
+   ],
+   "34%": [
+    139
+   ],
+   "during": [
+    140
+   ],
+   "years.": [
+    142
+   ],
+   "To": [
+    143
+   ],
+   "avert": [
+    144
+   ],
+   "any": [
+    145
+   ],
+   "major": [
+    146
+   ],
+   "crisis,": [
+    148
+   ],
+   "an": [
+    149
+   ],
+   "expansion": [
+    150
+   ],
+   "irrigation": [
+    152
+   ],
+   "areas": [
+    153
+   ],
+   "required": [
+    156
+   ],
+   "compensate": [
+    158
+   ],
+   "for": [
+    159
+   ],
+   "reduction": [
+    162
+   ],
+   "yields.": [
+    165
+   ],
+   "conclude": [
+    167
+   ],
+   "a": [
+    169
+   ],
+   "framework": [
+    170
+   ],
+   "combining": [
+    171
+   ],
+   "hydrology": [
+    172
+   ],
+   "crop": [
+    174
+   ],
+   "assess": [
+    177
+   ],
+   "impacts": [
+    180
+   ],
+   "is": [
+    184
+   ],
+   "key": [
+    185
+   ],
+   "develop": [
+    187
+   ],
+   "adaptation": [
+    188
+   ],
+   "strategies": [
+    189
+   ],
+   "future.": [
+    192
+   ]
+  }
+ }
+}

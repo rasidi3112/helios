@@ -1,0 +1,19 @@
+[project]
+name = "helios-verifier"
+version = "0.1.0"
+description = "Citation Verifier: checks that a claim's cited evidence supports its statement"
+requires-python = ">=3.12"
+dependencies = ["helios-core", "helios-prov", "helios-world", "helios-models", "jsonschema>=4.21"]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/helios_verifier"]
+
+[tool.uv.sources]
+helios-core = { workspace = true }
+helios-prov = { workspace = true }
+helios-world = { workspace = true }
+helios-models = { workspace = true }
