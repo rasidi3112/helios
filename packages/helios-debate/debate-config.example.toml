@@ -1,0 +1,25 @@
+# Debate settings (helios_debate.config.DebateConfig). These are the defaults; copy this file, change what
+# you need, and pass it with --debate-config FILE. Every debate record carries the hash of the settings it
+# was decided under, and each run stores the settings themselves.
+
+[debate]
+# When the data counts as fragile: judgment calls for one reanalysis product at single points.
+season_band = 0.2          # a season is fragile if a wet-month threshold 20% lower or higher changes it
+rain_gap = 0.15            # annual totals closer than 15% of the smaller one are a small gap
+temperature_gap_c = 1.0    # annual means closer than 1 °C are a small gap
+
+# Round sizes.
+max_supports = 2           # template supports per claim
+max_attacks = 2            # template attacks per claim
+max_model_arguments = 2    # model-written arguments per side (with --debate-with-model)
+
+# How attacks are weighed. No scores: each counted attack gets one strength.
+strong_rules = ["citations_do_not_check_out", "season_edges_near_threshold", "small_gap", "place_not_named"]
+caveat_rules = ["model_estimates_not_measurements", "one_point_not_area", "record_not_findings",
+                "matches_not_studies", "approximate_boundary"]
+disputing_types = ["citation_mismatch", "contrary_evidence", "numeric_error"]
+weak_attacks_contest = false   # true: an attack that states no fact its evidence holds still contests
+redundancy_overlap = 0.6       # attacks of one type sharing this share of content words make the same point
+
+# Refinement.
+refine = true              # refine contested claims into new versions that state their conditions
