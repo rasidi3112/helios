@@ -124,7 +124,7 @@ requires-dist = [
 
 [[package]]
 name = "helios-collective"
-version = "0.0.1"
+version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "helios-climate" },
@@ -167,7 +167,7 @@ dev = [{ name = "pytest", specifier = ">=8" }]
 
 [[package]]
 name = "helios-core"
-version = "0.0.1"
+version = "0.1.0"
 source = { editable = "packages/helios-core" }
 dependencies = [
     { name = "jsonschema" },
@@ -203,7 +203,7 @@ requires-dist = [
 
 [[package]]
 name = "helios-gateway"
-version = "0.0.1"
+version = "0.1.0"
 source = { editable = "packages/helios-gateway" }
 dependencies = [
     { name = "helios-core" },
@@ -224,7 +224,7 @@ requires-dist = [
 
 [[package]]
 name = "helios-geo"
-version = "0.0.1"
+version = "0.1.0"
 source = { editable = "servers/geo" }
 dependencies = [
     { name = "helios-core" },
@@ -260,7 +260,7 @@ requires-dist = [
 
 [[package]]
 name = "helios-models"
-version = "0.0.1"
+version = "0.1.0"
 source = { editable = "packages/helios-models" }
 dependencies = [
     { name = "anthropic" },
@@ -281,7 +281,7 @@ requires-dist = [
 
 [[package]]
 name = "helios-orchestrator"
-version = "0.0.1"
+version = "0.1.0"
 source = { editable = "packages/helios-orchestrator" }
 dependencies = [
     { name = "helios-climate" },
@@ -314,7 +314,7 @@ requires-dist = [
 
 [[package]]
 name = "helios-prov"
-version = "0.0.1"
+version = "0.1.0"
 source = { editable = "packages/helios-prov" }
 dependencies = [
     { name = "helios-core" },

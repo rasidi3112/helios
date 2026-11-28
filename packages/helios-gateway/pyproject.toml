@@ -1,6 +1,6 @@
 [project]
 name = "helios-gateway"
-version = "0.0.1"
+version = "0.1.0"
 description = "MCP gateway skeleton: discovery, descriptor pinning, tool grants, schema validation, provenance"
 requires-python = ">=3.12"
 dependencies = ["helios-core", "helios-prov", "pydantic>=2.7", "httpx>=0.27", "jsonschema>=4.21"]

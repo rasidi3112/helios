@@ -1,6 +1,6 @@
 [project]
 name = "helios-orchestrator"
-version = "0.0.1"
+version = "0.1.0"
 description = "Orchestrator: place lookup and inquiries, fully recorded in provenance"
 requires-python = ">=3.12"
 dependencies = ["helios-core", "helios-prov", "helios-models", "helios-gateway", "helios-world", "helios-verifier", "helios-debate", "helios-l10n",

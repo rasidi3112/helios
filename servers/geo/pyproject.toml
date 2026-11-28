@@ -1,6 +1,6 @@
 [project]
 name = "helios-geo"
-version = "0.0.1"
+version = "0.1.0"
 description = "Geo MCP server: resolve_place, admin_to_bbox over a small fixture gazetteer"
 requires-python = ">=3.12"
 dependencies = ["helios-core", "jsonschema>=4.21"]
