@@ -1,0 +1,64 @@
+# Labels for the codes Helios records: verdicts, debate challenges, gap topics and months.
+# Verdict labels are short: they go into each claim's tag in the brief.
+
+[citation]   # helios-verifier verdicts
+verified = "ตรวจสอบแล้ว"
+partial = "ตรวจสอบได้บางส่วน"
+unsupported = "ไม่พบในหลักฐาน"
+unverifiable = "ตรวจด้วยกฎไม่ได้"
+unchecked = "ยังไม่ได้ตรวจ"
+
+[debate]     # helios-debate verdicts
+accepted = "ผ่านการโต้แย้ง"
+contested = "ยังมีข้อโต้แย้ง"
+needs_review = "ต้องให้ผู้เชี่ยวชาญทบทวน"
+refined = "ปรับถ้อยคำแล้ว"
+
+[challenges] # debate rules, named when a challenge is open
+season_edges_near_threshold = "ช่วงต้นและปลายฤดูขึ้นกับเกณฑ์ปริมาณฝน"
+small_gap = "ส่วนต่างระหว่างพื้นที่มีน้อย"
+place_not_named = "ชื่อเรื่องไม่ได้ระบุพื้นที่"
+model_estimates_not_measurements = "เป็นค่าประมาณจากแบบจำลอง ไม่ใช่ค่าที่วัดได้จริง"
+one_point_not_area = "เป็นค่าที่จุดเดียว ไม่ใช่ค่าเฉลี่ยทั้งพื้นที่"
+record_not_findings = "ระเบียนบรรณานุกรมไม่ได้บอกผลการศึกษา"
+matches_not_studies = "จำนวนที่ค้นพบไม่ใช่จำนวนงานที่เกี่ยวข้อง"
+approximate_boundary = "ขอบเขตพื้นที่เป็นค่าโดยประมาณ"
+citations_do_not_check_out = "การตรวจสอบการอ้างอิงไม่ผ่าน"
+
+[gaps]       # capability-gap topics
+flooding = "น้ำท่วม: ยังไม่มีแหล่งข้อมูลความเสี่ยงน้ำท่วม"
+crop_yields = "ผลผลิตพืช: ยังไม่มีแหล่งข้อมูลสถิติการเกษตร"
+markets = "ตลาดและราคา: ยังไม่มีแหล่งข้อมูลตลาด"
+soils = "ดิน: ยังไม่มีแหล่งข้อมูลดิน (มีแผนจะใช้ SoilGrids)"
+literature = "งานวิจัย: ยังไม่มีเซิร์ฟเวอร์ค้นหางานวิชาการที่ใช้งานได้"
+
+[status]     # research-question outcomes
+answered = "ตอบแล้ว"
+partial = "ตอบได้บางส่วน"
+failed = "ตอบไม่ได้"
+
+[match]      # how a place name matched the gazetteer
+exact = "ตรงชื่อ"
+alias = "ตรงชื่อเรียกอื่น"
+accent_insensitive = "ตรงชื่อเมื่อไม่นับวรรณยุกต์"
+prefix = "ตรงส่วนต้นของชื่อ"
+
+[months]
+January = "มกราคม"
+February = "กุมภาพันธ์"
+March = "มีนาคม"
+April = "เมษายน"
+May = "พฤษภาคม"
+June = "มิถุนายน"
+July = "กรกฎาคม"
+August = "สิงหาคม"
+September = "กันยายน"
+October = "ตุลาคม"
+November = "พฤศจิกายน"
+December = "ธันวาคม"
+
+[hedges]     # how the invariant checker finds approximation, possibility and negation in Thai text
+approximation = ["ประมาณ", "ราว"]
+approximation_not = ["ค่าประมาณ"]   # "an estimate": contains ประมาณ, but is not a hedge
+possibility = ["อาจ"]
+negation = ["ไม่", "มิได้", "มิใช่"]

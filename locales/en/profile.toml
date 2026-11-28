@@ -1,0 +1,7 @@
+# English is the source language: claims are written in it, so this profile needs no assets.
+locale = "en"
+language = "English"
+native_name = "English"
+calendar = "gregorian"
+audience = "general"
+review_policy = "none"

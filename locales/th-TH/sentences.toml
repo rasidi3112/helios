@@ -1,0 +1,167 @@
+# Sentence templates: each English sentence the inquiry's claim templates (and debate refinements) write,
+# and how it reads in Thai. Syntax:
+#   {g} copies group g as is (numbers, ids, codes, quoted titles); {g|filter} localizes it (place, month,
+#   span, period, items:<list>, rain_per_rai, area); [[ … ]] is optional; {?g} only tests that g matched.
+# Thai sentences end without a full stop. Templates must not add digits of their own.
+
+[filters]
+span = "{start}ถึง{end}"
+period = "{start_month} {start_year} - {end_month} {end_year}"
+buddhist_years = " หรือ พ.ศ. {start_year} - {end_year}"
+buddhist_year_note = "พ.ศ. {be} คือ ค.ศ. {ce}"
+rain_per_rai = " หรือคิดเป็นน้ำฝนราว {value} ลูกบาศก์เมตรต่อไร่"
+rain_per_rai_note = "น้ำฝน {value} ลูกบาศก์เมตรต่อไร่ คำนวณจากฝน {mm} มม. บนพื้นที่หนึ่งไร่ (หนึ่งพันหกร้อยตารางเมตร)"
+area = "{rai} ไร่ ({original})"
+area_note = "{rai} ไร่ คำนวณจาก {original} (หนึ่งไร่เท่ากับหนึ่งพันหกร้อยตารางเมตร)"
+
+# ── claims ───────────────────────────────────────────────────────────────────────────────────
+
+[[sentence]]
+id = "location"
+en = '''^(?P<place>.+?) \((?P<id>iso3166-2:[A-Z]{2}-[A-Z0-9]{1,3}), (?P<country>[A-Z]{3})\) is a first-level administrative area whose approximate bounding box spans longitude (?P<lon1>-?[\d.]+) to (?P<lon2>-?[\d.]+) and latitude (?P<lat1>-?[\d.]+) to (?P<lat2>-?[\d.]+) \(WGS 84\)\.$'''
+to = '''{place|place} ({id}, {country}) เป็นเขตการปกครองระดับที่หนึ่ง มีกรอบพิกัดโดยประมาณครอบคลุมลองจิจูด {lon1} ถึง {lon2} และละติจูด {lat1} ถึง {lat2} (WGS 84)'''
+
+[[sentence]]
+id = "rain_normal"
+en = '''^Long-term mean annual precipitation at the representative point of (?P<place>.+?) is about (?P<mm>[\d,]+) mm \((?P<period>[A-Z][a-z]+ \d{4} - [A-Z][a-z]+ \d{4}), (?P<source>NASA POWER/MERRA-2)\)\.$'''
+to = '''ปริมาณฝนเฉลี่ยรายปีระยะยาว ณ จุดตัวแทนของ{place|place} อยู่ที่ประมาณ {mm} มม.{mm|rain_per_rai} ({period|period}, {source})'''
+
+[[sentence]]
+id = "temperature_normal"
+en = '''^Mean (?P<h>\d+) m air temperature at the representative point of (?P<place>.+?) is about (?P<t>-?[\d.]+) °C over the year, from (?P<tmin>-?[\d.]+) °C in (?P<mmin>[A-Z][a-z]+) to (?P<tmax>-?[\d.]+) °C in (?P<mmax>[A-Z][a-z]+) \((?P<period>[A-Z][a-z]+ \d{4} - [A-Z][a-z]+ \d{4}), (?P<source>NASA POWER/MERRA-2)\)\.$'''
+to = '''อุณหภูมิอากาศเฉลี่ยที่ความสูง {h} เมตร ณ จุดตัวแทนของ{place|place} อยู่ที่ประมาณ {t} °C ตลอดปี ตั้งแต่ {tmin} °C ในเดือน{mmin|month} ถึง {tmax} °C ในเดือน{mmax|month} ({period|period}, {source})'''
+
+[[sentence]]
+id = "rainy_season"
+en = '''^At the representative point of (?P<place>.+?), the rainy season runs from (?P<start>[A-Z][a-z]+) to (?P<end>[A-Z][a-z]+) \((?P<months>\d+) months with more than (?P<threshold>[\d.]+) mm each\) and brings about (?P<share>\d+)% of the year's rain; (?P<wet>[A-Z][a-z]+) is the wettest month \(about (?P<wet_mm>[\d,]+) mm\) and (?P<dry>[A-Z][a-z]+) the driest \(about (?P<dry_mm>[\d,]+) mm\) \((?P<period>[A-Z][a-z]+ \d{4} - [A-Z][a-z]+ \d{4}), (?P<source>NASA POWER/MERRA-2)\)\.$'''
+to = '''ณ จุดตัวแทนของ{place|place} ฤดูฝนอยู่ในช่วงเดือน{start|month}ถึงเดือน{end|month} ({months} เดือนที่มีฝนเดือนละมากกว่า {threshold} มม.) และให้ฝนประมาณ {share}% ของฝนทั้งปี เดือน{wet|month}มีฝนมากที่สุด (ประมาณ {wet_mm} มม.) และเดือน{dry|month}มีฝนน้อยที่สุด (ประมาณ {dry_mm} มม.) ({period|period}, {source})'''
+
+[[sentence]]
+id = "no_rainy_season"
+en = '''^At the representative point of (?P<place>.+?), no month averages more than (?P<threshold>[\d.]+) mm of rain; (?P<wet>[A-Z][a-z]+) is the wettest month \(about (?P<wet_mm>[\d,]+) mm\) and (?P<dry>[A-Z][a-z]+) the driest \(about (?P<dry_mm>[\d,]+) mm\) \((?P<period>[A-Z][a-z]+ \d{4} - [A-Z][a-z]+ \d{4}), (?P<source>NASA POWER/MERRA-2)\)\.$'''
+to = '''ณ จุดตัวแทนของ{place|place} ไม่มีเดือนใดที่มีฝนเฉลี่ยมากกว่า {threshold} มม. เดือน{wet|month}มีฝนมากที่สุด (ประมาณ {wet_mm} มม.) และเดือน{dry|month}มีฝนน้อยที่สุด (ประมาณ {dry_mm} มม.) ({period|period}, {source})'''
+
+[[sentence]]
+id = "rain_comparison"
+en = '''^(?P<place>.+?) receives the most rain on average of the places compared \((?P<values>.+) a year at each area's representative point, (?P<period>[A-Z][a-z]+ \d{4} - [A-Z][a-z]+ \d{4}), (?P<source>NASA POWER/MERRA-2)\)\.$'''
+to = '''{place|place}มีฝนเฉลี่ยมากที่สุดในบรรดาพื้นที่ที่เปรียบเทียบ ({values|items:rain_values} ต่อปี ณ จุดตัวแทนของแต่ละพื้นที่, {period|period}, {source})'''
+
+[[sentence]]
+id = "temperature_comparison"
+en = '''^Annual mean (?P<h>\d+) m air temperatures compared: (?P<values>.+) \((?P<period>[A-Z][a-z]+ \d{4} - [A-Z][a-z]+ \d{4}), (?P<source>NASA POWER/MERRA-2)\)\.$'''
+to = '''อุณหภูมิอากาศเฉลี่ยรายปีที่ความสูง {h} เมตรเมื่อเปรียบเทียบกัน: {values|items:temperature_values} ({period|period}, {source})'''
+
+[[sentence]]
+id = "season_comparison"
+en = '''^Rainy seasons compared: (?P<values>.+) \((?P<period>[A-Z][a-z]+ \d{4} - [A-Z][a-z]+ \d{4}), (?P<source>NASA POWER/MERRA-2)\)\.$'''
+to = '''ฤดูฝนเมื่อเปรียบเทียบกัน: {values|items:season_values} ({period|period}, {source})'''
+
+[[sentence]]
+id = "search_count"
+en = '''^A search of OpenAlex for “(?P<query>[^”]+)” matched (?P<n>[\d,]+) works?\.$'''
+to = '''การค้นหาใน OpenAlex ด้วยคำค้น “{query}” พบงานที่ตรงคำค้น {n} รายการ'''
+
+[[sentence]]
+id = "work_record"
+en = '''^(?:“(?P<title>[^”]+)”(?P<cut>…)?|OpenAlex work (?P<wid>W\d+))(?: by (?P<author>.+?)(?P<others> and others)?)?(?: \((?P<year>\d{4})\))?(?:, published in (?P<venue>.+?),)? has been cited (?P<n>[\d,]+) times? according to OpenAlex(?: \(doi:(?P<doi>.+)\))?\.$'''
+to = '''[[“{title}”]][[{cut}]][[งาน OpenAlex {wid}]][[ โดย {author}[[ และคณะ{?others}]]]][[ ({year})]][[ ตีพิมพ์ใน {venue}]] ได้รับการอ้างอิง {n} ครั้งตามข้อมูลของ OpenAlex[[ (doi:{doi})]]'''
+
+# ── conditions a debate refinement adds ─────────────────────────────────────────────────────
+
+[[sentence]]
+id = "season_edges"
+en = '''^Its start and end depend on the (?P<t>[\d.]+) mm threshold: (?P<parts>.+)\.$'''
+to = '''ช่วงต้นและปลายฤดูฝนขึ้นกับเกณฑ์ {t} มม.: {parts|items:threshold_seasons}'''
+
+[[sentence]]
+id = "comparison_edges"
+en = '''^The comparison depends on the (?P<t>[\d.]+) mm threshold: (?P<parts>.+)\.$'''
+to = '''ผลการเปรียบเทียบขึ้นกับเกณฑ์ {t} มม.: {parts|items:threshold_comparisons}'''
+
+[[sentence]]
+id = "small_rain_gap"
+en = '''^The gap, about (?P<gap>[\d,]+) mm \((?P<share>\d+)% of the smaller value\), is small for model estimates at single points and may not hold for area averages or another data set\.$'''
+to = '''ส่วนต่างราว {gap} มม. ({share}% ของค่าที่น้อยกว่า) ถือว่าน้อยสำหรับค่าประมาณจากแบบจำลองที่จุดเดียว และอาจไม่คงอยู่เมื่อใช้ค่าเฉลี่ยทั้งพื้นที่หรือชุดข้อมูลอื่น'''
+
+[[sentence]]
+id = "small_temperature_gap"
+en = '''^A difference of (?P<gap>[\d.]+) °C is small for model estimates at single points and may not hold for area averages or another data set\.$'''
+to = '''ส่วนต่าง {gap} °C ถือว่าน้อยสำหรับค่าประมาณจากแบบจำลองที่จุดเดียว และอาจไม่คงอยู่เมื่อใช้ค่าเฉลี่ยทั้งพื้นที่หรือชุดข้อมูลอื่น'''
+
+[[sentence]]
+id = "place_not_named"
+en = '''^Its title does not name (?P<place>.+?), so it is a search match, not a study known to be about (?P<place2>.+)\.$'''
+to = '''ชื่อเรื่องไม่ได้ระบุ{place|place} จึงเป็นเพียงผลการค้นหาที่ตรงคำค้น ไม่ใช่งานที่ทราบว่าศึกษา{place2|place}'''
+
+[[sentence]]
+id = "model_estimates"
+en = '''^These are model estimates \((?P<source>.+)\), not measurements\.$'''
+to = '''ค่าเหล่านี้เป็นค่าประมาณจากแบบจำลอง ({source}) ไม่ใช่ค่าที่วัดได้จริง'''
+
+[[sentence]]
+id = "one_point"
+en = '''^The figures are for the representative point \((?P<lat>-?[\d.]+), (?P<lon>-?[\d.]+)\), not an average over (?P<place>.+)\.$'''
+to = '''ค่าเหล่านี้เป็นค่าที่จุดตัวแทน ({lat}, {lon}) ไม่ใช่ค่าเฉลี่ยทั้ง{place|place}'''
+
+[[sentence]]
+id = "record_not_findings"
+en = '''^That is what the record says according to OpenAlex, not what the work found\.$'''
+to = '''ข้างต้นคือสิ่งที่ระเบียนบรรณานุกรมระบุตามข้อมูลของ OpenAlex ไม่ใช่ผลที่งานนั้นค้นพบ'''
+
+[[sentence]]
+id = "matches_not_studies"
+en = '''^That is how many works the search matched, not how many are relevant\.$'''
+to = '''ตัวเลขนี้คือจำนวนงานที่ตรงคำค้น ไม่ใช่จำนวนงานที่เกี่ยวข้องจริง'''
+
+[[sentence]]
+id = "approximate_boundary"
+en = '''^The boundary is approximate\.$'''
+to = '''ขอบเขตนี้เป็นค่าโดยประมาณ'''
+
+# ── lists inside sentences ───────────────────────────────────────────────────────────────────
+
+[items.rain_values]
+split = ", "
+join = ", "
+en = ['''^(?P<place>.+?) about (?P<mm>[\d,]+) mm$''']
+to = ['''{place|place} ประมาณ {mm} มม.''']
+
+[items.temperature_values]
+split = ", "
+join = ", "
+en = ['''^(?P<place>.+?) (?P<t>-?[\d.]+) °C$''']
+to = ['''{place|place} {t} °C''']
+
+[items.season_values]
+split = "; "
+join = "; "
+en = ['''^(?P<place>.+?) (?P<span>[A-Z][a-z]+ to [A-Z][a-z]+) \((?P<n>\d+) months\)$''']
+to = ['''{place|place} {span|span} ({n} เดือน)''']
+
+[items.threshold_seasons]
+split = ", and "
+join = " และ"
+en = ['''^with (?P<th>[\d.]+) mm the season would run (?P<span>[A-Z][a-z]+ to [A-Z][a-z]+)$''',
+      '''^with (?P<th>[\d.]+) mm (?P<span>[A-Z][a-z]+ to [A-Z][a-z]+)$''',
+      '''^with (?P<th>[\d.]+) mm no month would qualify$''']
+to = ['''หากใช้เกณฑ์ {th} มม. ฤดูฝนจะเป็นช่วง{span|span}''',
+      '''หากใช้เกณฑ์ {th} มม. จะเป็นช่วง{span|span}''',
+      '''หากใช้เกณฑ์ {th} มม. จะไม่มีเดือนใดเข้าเกณฑ์''']
+
+[items.threshold_comparisons]
+split = "; "
+join = "; "
+en = ['''^with (?P<th>[\d.]+) mm both run (?P<span>[A-Z][a-z]+ to [A-Z][a-z]+)$''',
+      '''^with (?P<th>[\d.]+) mm all run (?P<span>[A-Z][a-z]+ to [A-Z][a-z]+)$''',
+      '''^with (?P<th>[\d.]+) mm (?P<runs>.+)$''']
+to = ['''หากใช้เกณฑ์ {th} มม. ทั้งสองพื้นที่จะมีฤดูฝนช่วง{span|span}''',
+      '''หากใช้เกณฑ์ {th} มม. ทุกพื้นที่จะมีฤดูฝนช่วง{span|span}''',
+      '''หากใช้เกณฑ์ {th} มม. {runs|items:place_runs}''']
+
+[items.place_runs]
+split = " and "
+join = " และ"
+en = ['''^(?P<place>.+?)'s runs (?P<span>[A-Z][a-z]+ to [A-Z][a-z]+) \((?P<n>\d+) months\)$''',
+      '''^(?P<place>.+?)'s runs no month at all$''']
+to = ['''ฤดูฝนของ{place|place}จะเป็นช่วง{span|span} ({n} เดือน)''',
+      '''{place|place}จะไม่มีเดือนใดเข้าเกณฑ์''']

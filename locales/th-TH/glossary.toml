@@ -1,0 +1,40 @@
+# Names and preferred terms for Thai output. Thai provinces use their Thai names (the gazetteer's local
+# names); other places use common Thai exonyms. Reviewers' corrections go here.
+
+[places]
+"Khon Kaen" = "ขอนแก่น"
+"Bangkok" = "กรุงเทพมหานคร"
+"Chiang Mai" = "เชียงใหม่"
+"Ubon Ratchathani" = "อุบลราชธานี"
+"Vientiane" = "เวียงจันทน์"
+"Savannakhet" = "สะหวันนะเขต"
+"Phnom Penh" = "พนมเปญ"
+"Hanoi" = "ฮานอย"
+"Can Tho" = "เกิ่นเทอ"
+"Yogyakarta" = "ยอกยาการ์ตา"
+"Nairobi" = "ไนโรบี"
+"Cusco" = "กุสโก"
+
+[countries]   # ISO 3166-1 alpha-3, as the gazetteer records them
+THA = "ไทย"
+LAO = "ลาว"
+KHM = "กัมพูชา"
+VNM = "เวียดนาม"
+IDN = "อินโดนีเซีย"
+KEN = "เคนยา"
+PER = "เปรู"
+
+[terms]   # preferred Thai terms; given to a model when one translates a sentence no template covers
+"rainy season" = "ฤดูฝน"
+"wet month" = "เดือนที่ฝนตกชุก"
+"wet-month threshold" = "เกณฑ์เดือนฝนชุก"
+"representative point" = "จุดตัวแทน"
+"model estimates" = "ค่าประมาณจากแบบจำลอง"
+"measurements" = "ค่าที่วัดได้จริง"
+"claim" = "ข้ออ้าง"
+"evidence" = "หลักฐาน"
+"citation check" = "การตรวจสอบการอ้างอิง"
+"debate" = "การโต้แย้ง"
+"bounding box" = "กรอบพิกัด"
+"first-level administrative area" = "เขตการปกครองระดับที่หนึ่ง"
+"search match" = "ผลการค้นหาที่ตรงคำค้น"

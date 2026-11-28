@@ -1,0 +1,25 @@
+# Thai (Thailand). Fields: see helios_l10n.profile.LocaleProfile.
+locale = "th-TH"
+language = "Thai"
+native_name = "ภาษาไทย"
+script = "Thai"
+calendar = "buddhist"
+calendar_display = "alongside"   # พ.ศ. years next to the CE years of a data period; publication years stay CE
+numbering = "latn"               # Arabic digits, as in most Thai technical writing, so numbers stay checkable
+audience = "general"
+expertise = "practitioner"
+channel = "web"
+review_policy = "spot_check"
+
+[units]
+land_area = "rai"                # 1 rai = 1,600 m² = 0.16 ha
+land_area_secondary = "ha"
+precipitation = "มม."
+temperature = "°C"
+rain_volume_per_land_unit_for = ["farmer", "extension_worker"]   # also show rainfall as m³ of water per rai
+
+[assets]
+glossary = "glossary.toml"
+lexicon = "lexicon.toml"
+labels = "labels.toml"
+sentences = "sentences.toml"

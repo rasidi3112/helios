@@ -1,0 +1,46 @@
+# Fixed text of the Thai brief. {placeholders} are filled by helios_l10n; keep them as they are.
+# Labels must not add digits of their own: every number in the brief comes from the source.
+
+[headings]
+places = "พื้นที่"
+findings = "ข้อค้นพบ"
+citations = "การตรวจสอบการอ้างอิง"
+debate = "ผลการโต้แย้ง"
+gaps = "ประเด็นที่ยังไม่ครอบคลุม"
+sources = "แหล่งข้อมูล"
+localization = "การตรวจสอบการแปล"
+check = "ตรวจสอบย้อนหลัง"
+
+[questions]  # research questions by kind; {places} is a Thai list of place names
+location = "{places}อยู่ที่ใด"
+climate_normals = "ปริมาณฝนและอุณหภูมิเฉลี่ยรายเดือนระยะยาวของ{places}เป็นอย่างไร"
+rainfall_seasonality = "ฤดูฝนของ{places}อยู่ในช่วงใด และเดือนใดแล้งที่สุด"
+comparison = "{places}ต่างกันอย่างไรในด้านปริมาณฝนและอุณหภูมิ"
+literature = "มีงานตีพิมพ์อะไรบ้างเกี่ยวกับ “{terms}” สำหรับ{places}"
+literature_places_only = "มีงานตีพิมพ์อะไรบ้างเกี่ยวกับ{places}"
+
+[phrases]
+and = "และ"
+summary = "สรุปภาษาไทย · คำถาม {inquiry} · การรัน {run} · world `{world}` ที่คอมมิต `{commit}`"
+place = "{name}{english}, {country} · `{id}` (จาก “{query}”, {match})"
+status = "_{status}: {notes}_"
+citations = "ตรวจสอบข้ออ้าง {n} รายการด้วย {verifier}: {tally}"
+count = "{label} {n} รายการ"
+debate = "โต้แย้งข้ออ้าง {n} รายการ ({debater}): {tally}"
+debate_refined = " โดย {n} รายการปรับถ้อยคำก่อน"
+refined = "**{label}** · {rq} · {id}: ฉบับที่ {first} {first_verdict} ({challenges}) ฉบับที่ {final} เพิ่มว่า “{added}” และ{final_verdict}"
+open = "**{label}** · {rq} · {id}: ข้อโต้แย้งที่ยังค้างอยู่: {challenges}"
+noted = "**ผ่านการโต้แย้งพร้อมหมายเหตุ** · {rq} · {id}: มีหมายเหตุ {n} ข้อในตารางข้ออ้าง"
+debate_detail = "ข้อโต้แย้งและคำตอบทั้งหมด (ภาษาอังกฤษ) อยู่ในตารางข้ออ้าง และที่ทรัพยากร `helios://…` ของแต่ละข้ออ้าง"
+source_nasa = "ข้อมูลภูมิอากาศรายเดือนจาก NASA POWER (MERRA-2) ข้อความแสดงที่มาตามที่ผู้ให้ข้อมูลกำหนด: “{attribution}”"
+source_openalex = "ข้อมูลบรรณานุกรมจาก OpenAlex (https://openalex.org) เผยแพร่ภายใต้ CC0 การค้นหาจับคู่จากข้อความ งานที่ตรงคำค้นจึงอาจไม่ได้ศึกษาพื้นที่นั้นโดยตรง และข้ออ้างระบุเฉพาะสิ่งที่ระเบียนบรรณานุกรมบอก"
+source_gazetteer = "{publisher}: ขอบเขตเขตการปกครองโดยประมาณที่บันทึกด้วยมือ ไม่เหมาะสำหรับการวิเคราะห์"
+source_computation = "{publisher}: ค่าที่คำนวณจากหลักฐานข้างต้นระหว่างการโต้แย้ง เก็บไว้เป็นหลักฐานประเภทการคำนวณ"
+gap_other = "**{topic}**: {detail}"
+check_claims = "ข้ออ้าง ณ คอมมิตนี้: `{uri}`"
+l10n_segments = "ข้อความ {n} ส่วน: แปลด้วยแม่แบบ {template} ส่วน แปลด้วยแบบจำลอง {model} ส่วน และคงภาษาอังกฤษ {kept} ส่วน"
+l10n_invariants = "ตัวเลข {numbers} ค่า รหัส {ids} รหัส ข้อความในเครื่องหมายคำพูด {quotes} ข้อความ และชื่อเดือน {months} ชื่อ ตรงกับต้นฉบับทุกส่วนที่แปล"
+l10n_added = "ค่าที่เพิ่มให้ผู้อ่านไทย (คำนวณจากต้นฉบับและตรวจสอบแล้ว): {items}"
+l10n_kept = "ส่วนที่มีเครื่องหมาย [EN] คงข้อความภาษาอังกฤษไว้ เพราะคำแปลไม่ผ่านการตรวจสอบ หรือยังไม่มีแม่แบบ"
+l10n_source = "ต้นฉบับภาษาอังกฤษอยู่ใน deliverable `context_brief` ข้ออ้างใน world model ไม่ได้ถูกแก้ไขจากการแปล"
+fallback = "คำแปลภาษาไทยไม่ผ่านการตรวจสอบความครบถ้วน จึงแสดงต้นฉบับภาษาอังกฤษด้านล่างแทน (รายละเอียดอยู่ในบันทึกที่มาของการรัน)"
