@@ -1,0 +1,27 @@
+[project]
+name = "helios-orchestrator"
+version = "0.0.1"
+description = "Orchestrator: place lookup and inquiries, fully recorded in provenance"
+requires-python = ">=3.12"
+dependencies = ["helios-core", "helios-prov", "helios-models", "helios-gateway", "helios-world", "helios-verifier", "helios-debate", "helios-l10n",
+                "helios-geo", "helios-climate", "helios-scholarly"]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/helios_orchestrator"]
+
+[tool.uv.sources]
+helios-core = { workspace = true }
+helios-prov = { workspace = true }
+helios-models = { workspace = true }
+helios-gateway = { workspace = true }
+helios-world = { workspace = true }
+helios-verifier = { workspace = true }
+helios-debate = { workspace = true }
+helios-l10n = { workspace = true }
+helios-geo = { workspace = true }
+helios-climate = { workspace = true }
+helios-scholarly = { workspace = true }

@@ -1,0 +1,61 @@
+[project]
+name = "helios-collective"
+version = "0.0.1"
+description = "Helios Collective monorepo"
+requires-python = ">=3.12"
+dependencies = [
+    "helios-core",
+    "helios-prov",
+    "helios-models",
+    "helios-gateway",
+    "helios-world",
+    "helios-verifier",
+    "helios-debate",
+    "helios-l10n",
+    "helios-orchestrator",
+    "helios-geo",
+    "helios-climate",
+    "helios-scholarly",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*", "servers/*"]
+
+[tool.uv.sources]
+helios-core = { workspace = true }
+helios-prov = { workspace = true }
+helios-models = { workspace = true }
+helios-gateway = { workspace = true }
+helios-world = { workspace = true }
+helios-verifier = { workspace = true }
+helios-debate = { workspace = true }
+helios-l10n = { workspace = true }
+helios-orchestrator = { workspace = true }
+helios-geo = { workspace = true }
+helios-climate = { workspace = true }
+helios-scholarly = { workspace = true }
+
+[tool.pytest.ini_options]
+# Lets `pytest` run from the repo root without installing the packages.
+pythonpath = [
+    "packages/helios-core/src",
+    "packages/helios-prov/src",
+    "packages/helios-models/src",
+    "packages/helios-gateway/src",
+    "packages/helios-world/src",
+    "packages/helios-verifier/src",
+    "packages/helios-debate/src",
+    "packages/helios-l10n/src",
+    "packages/helios-orchestrator/src",
+    "servers/geo/src",
+    "servers/climate/src",
+    "servers/scholarly/src",
+]
+testpaths = ["packages", "servers"]
+addopts = "--import-mode=importlib -q"

@@ -1,0 +1,24 @@
+# Common commands. Demos run offline from recorded NASA POWER and OpenAlex responses; runs go to .helios/.
+FIXTURES = --climate-fixtures servers/climate/tests/fixtures --scholarly-fixtures servers/scholarly/tests/fixtures
+
+.PHONY: sync test lint demo demo-lookup demo-debate demo-thai
+
+sync:
+	uv sync
+
+test:
+	uv run pytest
+
+lint:
+	uv run --with ruff ruff check packages servers
+
+demo: demo-lookup demo-debate demo-thai
+
+demo-lookup:
+	uv run python -m helios_orchestrator "Khon Kaen"
+
+demo-debate:
+	uv run python -m helios_orchestrator inquiry "Compare the rainy seasons in Khon Kaen and Vientiane." --debate $(FIXTURES)
+
+demo-thai:
+	uv run python -m helios_orchestrator inquiry "When is the rainy season in Khon Kaen?" --debate --locale th-TH --audience farmer $(FIXTURES)
