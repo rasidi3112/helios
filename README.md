@@ -1,3 +1,20 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/helios-logo-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/helios-logo-light.svg">
+  <img alt="Helios Collective" src="docs/assets/helios-logo-light.svg" width="560">
+</picture>
+
+<p>
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg"></a>
+  <a href="pyproject.toml"><img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB.svg?logo=python&amp;logoColor=white"></a>
+  <a href="https://modelcontextprotocol.io/specification"><img alt="MCP 2026-07-28" src="https://img.shields.io/badge/MCP-2026--07--28-FB8500.svg"></a>
+  <a href="https://docs.astral.sh/uv/"><img alt="Built with uv" src="https://img.shields.io/badge/built%20with-uv-DE5FE9.svg"></a>
+</p>
+
+</div>
+
 # Helios Collective
 
 An MCP-based platform for auditable, localized, cross-domain knowledge synthesis.
@@ -197,3 +214,9 @@ The repository is a uv workspace: `packages/*` and `servers/*` are its members, 
   - [refinement and verdicts](docs/refinement.md);
   - [localization](docs/localization.md).
 - **[docs/adr](docs/adr):** architecture decision records.
+
+## License
+
+Helios Collective is licensed under the [Apache License 2.0](LICENSE).
+
+Recorded data used by the tests and offline demos comes from NASA POWER and OpenAlex and keeps their terms. See [servers/climate/tests/fixtures/README.md](servers/climate/tests/fixtures/README.md) and [servers/scholarly/tests/fixtures/README.md](servers/scholarly/tests/fixtures/README.md).

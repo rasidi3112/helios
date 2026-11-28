@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" viewBox="0 0 720 200" role="img" aria-labelledby="title desc">
+  <title id="title">Helios Collective</title>
+  <desc id="desc">A stylised sun beside the words Helios Collective</desc>
+  <defs>
+    <radialGradient id="core" cx="40%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#FFD166"/>
+      <stop offset="60%" stop-color="#FFB703"/>
+      <stop offset="100%" stop-color="#FB8500"/>
+    </radialGradient>
+  </defs>
+  <g>
+    <circle cx="100" cy="100" r="82" fill="none" stroke="#D0D7DE" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+    <g stroke-width="7" stroke-linecap="round">
+      <line stroke="#FB8500" x1="100.0" y1="50.0" x2="100.0" y2="30.0"/>
+      <line stroke="#FFB703" x1="126.0" y1="55.0" x2="131.0" y2="46.3"/>
+      <line stroke="#FB8500" x1="143.3" y1="75.0" x2="160.6" y2="65.0"/>
+      <line stroke="#FFB703" x1="152.0" y1="100.0" x2="162.0" y2="100.0"/>
+      <line stroke="#FB8500" x1="143.3" y1="125.0" x2="160.6" y2="135.0"/>
+      <line stroke="#FFB703" x1="126.0" y1="145.0" x2="131.0" y2="153.7"/>
+      <line stroke="#FB8500" x1="100.0" y1="150.0" x2="100.0" y2="170.0"/>
+      <line stroke="#FFB703" x1="74.0" y1="145.0" x2="69.0" y2="153.7"/>
+      <line stroke="#FB8500" x1="56.7" y1="125.0" x2="39.4" y2="135.0"/>
+      <line stroke="#FFB703" x1="48.0" y1="100.0" x2="38.0" y2="100.0"/>
+      <line stroke="#FB8500" x1="56.7" y1="75.0" x2="39.4" y2="65.0"/>
+      <line stroke="#FFB703" x1="74.0" y1="55.0" x2="69.0" y2="46.3"/>
+    </g>
+    <circle cx="100" cy="100" r="36" fill="url(#core)"/>
+    <circle cx="100" cy="18" r="5" fill="#FB8500"/>
+    <circle cx="171" cy="141" r="5" fill="#FFB703"/>
+    <circle cx="29" cy="141" r="5" fill="#FFB703"/>
+  </g>
+  <g font-family="Inter, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="214" y="104" font-size="58" font-weight="700" letter-spacing="-1" fill="#1F2328">Helios <tspan font-weight="400">Collective</tspan></text>
+    <text x="216" y="142" font-size="19" fill="#59636E" letter-spacing="0.3">Auditable, localized knowledge synthesis over MCP</text>
+  </g>
+</svg>
