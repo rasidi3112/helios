@@ -1,0 +1,131 @@
+# Helios stack: PostgreSQL (provenance ledger + world model), the geo, climate and scholarly MCP servers,
+# and two one-shot runs: the place lookup (demo) and an inquiry (inquiry).
+#
+#   docker compose -f deploy/compose/docker-compose.yml up --build          # starts everything, runs both demos once
+#   docker compose -f deploy/compose/docker-compose.yml run --rm demo "Vientiane, Laos"
+#   docker compose -f deploy/compose/docker-compose.yml run --rm inquiry "Compare the rainy seasons in Khon Kaen and Vientiane"
+#   docker compose -f deploy/compose/docker-compose.yml run --rm inquiry "What does research say about drought adaptation by rice farmers in Khon Kaen?"
+#   docker compose -f deploy/compose/docker-compose.yml run --rm inquiry "Compare the rainy seasons in Khon Kaen and Vientiane" --debate
+#   docker compose -f deploy/compose/docker-compose.yml --profile test run --rm tests
+#
+# Optional settings go in deploy/compose/.env (see .env.example).
+name: helios
+
+x-helios-image: &helios-image
+  build:
+    context: ../..
+    dockerfile: deploy/compose/Dockerfile
+  image: helios:dev
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: helios
+      POSTGRES_PASSWORD: ${HELIOS_PG_PASSWORD:-helios-dev-only}
+      POSTGRES_DB: helios
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U helios -d helios"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  geo:
+    <<: *helios-image
+    command: ["python", "-m", "helios_geo", "--transport", "http", "--host", "0.0.0.0", "--port", "8081"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/healthz', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  demo:
+    <<: *helios-image
+    depends_on:
+      postgres:
+        condition: service_healthy
+      geo:
+        condition: service_healthy
+    environment:
+      HELIOS_DATABASE_URL: postgresql://helios:${HELIOS_PG_PASSWORD:-helios-dev-only}@postgres:5432/helios
+      HELIOS_GEO_URL: http://geo:8081/mcp
+      HELIOS_PAYLOAD_DIR: /data/payloads
+      HELIOS_GRANT_SECRET: ${HELIOS_GRANT_SECRET:-}
+      HELIOS_MODEL: ${HELIOS_MODEL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      - payloads:/data
+    entrypoint: ["python", "-m", "helios_orchestrator"]
+    command: ["Khon Kaen"]
+
+  climate:
+    <<: *helios-image
+    # Calls the public NASA POWER API (outbound internet needed) and caches responses in a volume.
+    command: ["python", "-m", "helios_climate", "--transport", "http", "--host", "0.0.0.0", "--port", "8083",
+              "--cache-dir", "/data/power-cache"]
+    volumes:
+      - climate-cache:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8083/healthz', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  scholarly:
+    <<: *helios-image
+    # Calls the public OpenAlex API (outbound internet needed) and caches responses in a volume. Searches are
+    # metered by OpenAlex ($0.001 each at the time of writing); set OPENALEX_API_KEY in .env for your own allowance.
+    command: ["python", "-m", "helios_scholarly", "--transport", "http", "--host", "0.0.0.0", "--port", "8084",
+              "--cache-dir", "/data/openalex-cache"]
+    environment:
+      OPENALEX_API_KEY: ${OPENALEX_API_KEY:-}
+    volumes:
+      - scholarly-cache:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8084/healthz', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  inquiry:
+    <<: *helios-image
+    depends_on:
+      postgres:
+        condition: service_healthy
+      geo:
+        condition: service_healthy
+      climate:
+        condition: service_healthy
+      scholarly:
+        condition: service_healthy
+    environment:
+      HELIOS_DATABASE_URL: postgresql://helios:${HELIOS_PG_PASSWORD:-helios-dev-only}@postgres:5432/helios
+      HELIOS_GEO_URL: http://geo:8081/mcp
+      HELIOS_CLIMATE_URL: http://climate:8083/mcp
+      HELIOS_SCHOLARLY_URL: http://scholarly:8084/mcp
+      HELIOS_PAYLOAD_DIR: /data/payloads
+      HELIOS_GRANT_SECRET: ${HELIOS_GRANT_SECRET:-}
+      HELIOS_MODEL: ${HELIOS_MODEL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      - payloads:/data
+    entrypoint: ["python", "-m", "helios_orchestrator", "inquiry"]
+    command: ["When is the rainy season in Khon Kaen?", "--deliverable", "context_brief"]
+
+  tests:
+    <<: *helios-image
+    profiles: ["test"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      HELIOS_TEST_DATABASE_URL: postgresql://helios:${HELIOS_PG_PASSWORD:-helios-dev-only}@postgres:5432/helios
+    command: ["python", "-m", "pytest", "-p", "no:cacheprovider"]
+
+volumes:
+  pgdata: {}
+  payloads: {}
+  climate-cache: {}
+  scholarly-cache: {}
