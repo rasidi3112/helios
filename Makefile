@@ -10,7 +10,7 @@ test:
 	uv run pytest
 
 lint:
-	uv run --with ruff ruff check packages servers
+	uv run --with ruff==0.15.1 ruff check packages servers
 
 demo: demo-lookup demo-debate demo-thai
 
