@@ -7,6 +7,7 @@
 </picture>
 
 <p>
+  <a href="https://github.com/rasidi3112/helios/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/rasidi3112/helios/actions/workflows/tests.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue.svg"></a>
   <a href="pyproject.toml"><img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB.svg?logo=python&amp;logoColor=white"></a>
   <a href="https://modelcontextprotocol.io/specification"><img alt="MCP 2026-07-28" src="https://img.shields.io/badge/MCP-2026--07--28-FB8500.svg"></a>
@@ -20,6 +21,26 @@
 An MCP-based platform for auditable, localized, cross-domain knowledge synthesis.
 
 Ask a question about a place, for example "When is the rainy season in Khon Kaen?". Helios plans research questions, calls MCP tool servers through a gateway, and records every finding as a cited claim in a versioned world model. Every step lands in a hash-chained provenance ledger, so any answer can be audited back to the tool results it rests on.
+
+```mermaid
+flowchart TD
+    Q(["Question"]) --> O["Orchestrator<br/>planner · inquiry"]
+    O <-->|tool calls| G["MCP gateway<br/>grants · pinning · budgets"]
+    G <--> S["MCP servers<br/>geo · climate · scholarly"]
+    O -->|cited claims| W[("World model<br/>versioned · helios://")]
+    W --> V["Citation verifier"]
+    V --> D["Debate<br/>proponent · critic"]
+    D -->|verdicts · refined claims| W
+    W --> L["Localization<br/>en · th-TH"]
+    L --> B(["Brief"])
+    O & G & W & V & D & L -.-> P[("Provenance ledger<br/>hash-chained")]
+```
+
+<p align="center">
+  <img alt="Terminal recording of the three make demo targets: a place lookup, an inquiry with debate, and a Thai brief" src="docs/assets/helios-demo.gif" width="820">
+  <br>
+  <sub>The three <code>make demo</code> targets, run offline: a place lookup, an inquiry with debate and refinement, and the same kind of inquiry with a Thai brief.</sub>
+</p>
 
 ## Features
 
