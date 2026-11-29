@@ -12,6 +12,7 @@
   <a href="pyproject.toml"><img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-3776AB.svg?logo=python&amp;logoColor=white"></a>
   <a href="https://modelcontextprotocol.io/specification"><img alt="MCP 2026-07-28" src="https://img.shields.io/badge/MCP-2026--07--28-FB8500.svg"></a>
   <a href="https://docs.astral.sh/uv/"><img alt="Built with uv" src="https://img.shields.io/badge/built%20with-uv-DE5FE9.svg"></a>
+  <a href="https://glama.ai/mcp/servers/rasidi3112/helios"><img alt="Helios Collective MCP server on Glama" src="https://glama.ai/mcp/servers/rasidi3112/helios/badges/score.svg"></a>
 </p>
 
 </div>
