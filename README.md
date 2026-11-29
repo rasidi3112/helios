@@ -30,7 +30,7 @@ flowchart TD
     O -->|cited claims| W[("World model<br/>versioned · helios://")]
     W --> V["Citation verifier"]
     V --> D["Debate<br/>proponent · critic"]
-    D -->|verdicts · refined claims| W
+    D -->|"verdicts, refined claims"| W
     W --> L["Localization<br/>en · th-TH"]
     L --> B(["Brief"])
     O & G & W & V & D & L -.-> P[("Provenance ledger<br/>hash-chained")]
