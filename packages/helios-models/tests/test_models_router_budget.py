@@ -116,7 +116,7 @@ def test_anthropic_adapter_through_the_real_sdk():
             "usage": {"input_tokens": 200, "output_tokens": 50, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0},
         })
 
-    client = anthropic.Anthropic(api_key="test-key", max_retries=0,
+    client = anthropic.Anthropic(api_key="example-anthropic-key", max_retries=0,
                                  http_client=anthropic.DefaultHttpxClient(transport=httpx2.MockTransport(handler)))
     resp = AnthropicAdapter(client).complete(
         ModelBinding("anthropic", "claude-opus-5-5", effort="low", max_tokens=2000),

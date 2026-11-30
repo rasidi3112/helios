@@ -101,19 +101,19 @@ def test_live_calls_report_openalex_cost_and_keep_the_key_out_of_results_and_cac
         body = {**recorded_body, "meta": {**recorded_body["meta"], "notice": "An AI agent can get a key for its user..."}}
         return httpx.Response(200, json=body, headers={"x-ratelimit-cost-usd": "0.001"})
 
-    client = OpenAlexClient(cache_dir=tmp_path, api_key="test-key-not-real",
+    client = OpenAlexClient(cache_dir=tmp_path, api_key="example-openalex-key",
                             client=httpx.Client(transport=httpx.MockTransport(handler)))
     server = build_server(client)
     first = call(server, "search_works", {"query": VIENTIANE})
     assert first["_meta"][HELIOS_COST] == {"usd": "0.001", "basis": "live"}
     assert first["structuredContent"]["origin"] == "live" and first["structuredContent"]["total"] == 549
-    assert seen[0].url.params["api_key"] == "test-key-not-real"
+    assert seen[0].url.params["api_key"] == "example-openalex-key"
     assert seen[0].headers["user-agent"].startswith("helios-collective/")
     second = call(server, "search_works", {"query": VIENTIANE})
     assert second["_meta"][HELIOS_COST] == {"usd": "0", "basis": "cache"} and len(seen) == 1
 
     everything = json.dumps([first, second]) + "".join(p.read_text(encoding="utf-8") for p in tmp_path.iterdir())
-    assert "test-key-not-real" not in everything
+    assert "example-openalex-key" not in everything
     assert "An AI agent" not in everything
 
 
