@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 from decimal import Decimal
 
@@ -13,6 +14,7 @@ from helios_prov import FilesystemPayloadStore, open_ledger
 ENV = os.environ
 DEFAULT_DB = ENV.get("HELIOS_DATABASE_URL", "sqlite:///.helios/ledger.sqlite")
 DEFAULT_PAYLOADS = ENV.get("HELIOS_PAYLOAD_DIR", ".helios/payloads")
+RUN_ID = re.compile(r"run_[0-9A-HJKMNP-TV-Z]{26}")
 
 
 def _common(parser: argparse.ArgumentParser) -> None:
@@ -124,8 +126,12 @@ def inquiry_main(argv: list[str]) -> int:
                         help="add --model's own arguments to the debate (each is citation-checked before it counts)")
     parser.add_argument("--verify-with-model", action="store_true",
                         help="ask --model for a second opinion on claims the citation rules cannot fully verify")
+    parser.add_argument("--run-id", default=None, help="use this run id (run_<26-char ULID>) instead of a new one; "
+                        "lets a caller such as the web API know the id before the run ends")
     _common(parser)
     args = parser.parse_args(argv)
+    if args.run_id is not None and not RUN_ID.fullmatch(args.run_id):
+        parser.error("--run-id must look like run_<26-char ULID>, e.g. run_01M8WX45RYSW4H98S515W9W1A2")
     world_db = args.world_db or args.db
 
     ledger = open_ledger(args.db)
@@ -159,7 +165,7 @@ def inquiry_main(argv: list[str]) -> int:
                        world=args.world, budget_usd=args.budget)
     try:
         result = run_inquiry(spec, ledger=ledger, payloads=payloads, gateway=gateway, world_store=world_store,
-                             tenant_id=args.tenant, budget=budget, router=router, model=binding,
+                             tenant_id=args.tenant, budget=budget, router=router, model=binding, run_id=args.run_id,
                              verify_with_model=args.verify_with_model, debate=args.debate,
                              debate_with_model=args.debate_with_model, refine=False if args.no_refine else None,
                              debate_config=DebateConfig.load(args.debate_config) if args.debate_config else None,

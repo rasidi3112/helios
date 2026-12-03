@@ -424,3 +424,10 @@ def test_cli_thai_brief_for_farmers_offline(tmp_path):
     unknown = subprocess.run([sys.executable, "-m", "helios_orchestrator", "inquiry", "Rain in Khon Kaen?", "--locale",
                               "xx-XX", *common], capture_output=True, text=True, env=env, timeout=60)
     assert unknown.returncode == 2 and "unknown locale 'xx-XX'; available: en, th-TH" in unknown.stderr
+
+
+def test_cli_rejects_a_malformed_run_id():
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(map(str, SRC_DIRS))}
+    run = subprocess.run([sys.executable, "-m", "helios_orchestrator", "inquiry", "Rain in Khon Kaen?", "--run-id",
+                          "run_1; rm -rf", "--db", "memory://"], capture_output=True, text=True, env=env, timeout=60)
+    assert run.returncode == 2 and "--run-id must look like run_<26-char ULID>" in run.stderr
