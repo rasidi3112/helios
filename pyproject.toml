@@ -16,6 +16,7 @@ dependencies = [
     "helios-geo",
     "helios-climate",
     "helios-scholarly",
+    "helios-api",
 ]
 
 [dependency-groups]
@@ -40,6 +41,7 @@ helios-orchestrator = { workspace = true }
 helios-geo = { workspace = true }
 helios-climate = { workspace = true }
 helios-scholarly = { workspace = true }
+helios-api = { workspace = true }
 
 [tool.pytest.ini_options]
 # Lets `pytest` run from the repo root without installing the packages.
@@ -56,6 +58,7 @@ pythonpath = [
     "servers/geo/src",
     "servers/climate/src",
     "servers/scholarly/src",
+    "packages/helios-api/src",
 ]
 testpaths = ["packages", "servers"]
 addopts = "--import-mode=importlib -q"

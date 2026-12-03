@@ -1,0 +1,105 @@
+import os
+import time
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from helios_api import Settings, create_app
+from helios_api.app import Job, command
+
+REPO = Path(__file__).resolve().parents[3]
+CLIMATE_FIXTURES = REPO / "servers/climate/tests/fixtures"
+SCHOLARLY_FIXTURES = REPO / "servers/scholarly/tests/fixtures"
+SRC_DIRS = sorted(str(p) for p in (*REPO.glob("packages/*/src"), *REPO.glob("servers/*/src")))
+
+
+@pytest.fixture
+def client(tmp_path, monkeypatch):
+    # The API runs the CLI in a child process; give it the sources like the CLI tests do.
+    monkeypatch.setenv("PYTHONPATH", os.pathsep.join(SRC_DIRS))
+    settings = Settings(climate_fixtures=str(CLIMATE_FIXTURES), scholarly_fixtures=str(SCHOLARLY_FIXTURES),
+                        db=f"sqlite:///{tmp_path / 'helios.sqlite'}", payloads=str(tmp_path / "payloads"),
+                        web_dir=REPO / "web", timeout_s=120)
+    with TestClient(create_app(settings)) as c:
+        yield c
+
+
+def wait(client, run_id, timeout=120):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        job = client.get(f"/inquiry/{run_id}").json()
+        if job["status"] in ("completed", "failed"):
+            return job
+        time.sleep(0.2)
+    raise AssertionError(f"{run_id} did not finish in {timeout} s")
+
+
+def test_health_reports_offline_fixtures_and_locales(client):
+    body = client.get("/health").json()
+    assert body["status"] == "ok" and body["service"] == "helios-api"
+    assert body["offline_fixtures"] == {"climate": True, "scholarly": True}
+    assert "th-TH" in body["locales"]
+
+
+def test_an_offline_inquiry_with_debate_and_thai_brief(client):
+    posted = client.post("/inquiry", json={"question": "When is the rainy season in Khon Kaen?", "debate": True,
+                                           "locale": "th-TH"})
+    assert posted.status_code == 202
+    run_id = posted.json()["run_id"]
+    assert posted.json()["status"] in ("queued", "running") and posted.json()["options"] == {"debate": "material",
+                                                                                              "locale": "th-TH"}
+
+    job = wait(client, run_id)
+    assert job["status"] == "completed", job["error"]
+    r = job["result"]
+    assert r["outcome"] == "completed" and r["ok"] is True
+    assert f"run {run_id}" in r["brief"]  # the CLI used the API's run id
+    assert r["localized_brief"]["locale"] == "th-TH" and "ขอนแก่น" in r["localized_brief"]["text"]
+    assert [p["name"] for p in r["places"]] == ["Khon Kaen"]
+    assert r["claims"]["total"] == 4 and r["claims"]["verification"]["verified"] == 4
+    assert r["debate"]["mode"] == "material" and r["debate"]["verdicts"]["accepted"] >= 1
+    assert r["provenance"]["verified"] is True and r["provenance"]["events"] > 0
+    assert r["provenance"]["branch"] == f"runs/{run_id}"
+
+
+def test_without_options_there_is_no_debate_and_no_localized_brief(client):
+    run_id = client.post("/inquiry", json={"question": "When is the rainy season in Khon Kaen?"}).json()["run_id"]
+    r = wait(client, run_id)["result"]
+    assert r["ok"] is True and r["debate"]["mode"] == "off" and r["localized_brief"] is None
+    assert r["debate"]["verdicts"]["not_debated"] == r["claims"]["total"]
+
+
+def test_a_question_without_a_known_place_is_reported_not_crashed(client):
+    run_id = client.post("/inquiry", json={"question": "When is the rainy season on Atlantis?"}).json()["run_id"]
+    job = wait(client, run_id)
+    assert job["status"] == "completed" and job["exit_code"] == 2
+    assert job["result"]["outcome"] == "no_places" and job["result"]["ok"] is False
+
+
+@pytest.mark.parametrize("body", [
+    {"question": "hi"},
+    {"question": "When is the rainy season in Khon Kaen?", "locale": "xx-XX"},
+    {"question": "When is the rainy season in Khon Kaen?", "debate": "loud"},
+    {"question": "When is the rainy season in Khon Kaen?", "model": "claude-opus-5-5"},
+])
+def test_bad_requests_are_rejected_before_a_run_starts(client, body):
+    assert client.post("/inquiry", json=body).status_code == 422
+
+
+def test_unknown_run_is_404(client):
+    assert client.get("/inquiry/run_01M8WX45RYSW4H98S515W9W1A2").status_code == 404
+
+
+def test_the_web_ui_is_served(client):
+    page = client.get("/")
+    assert page.status_code == 200 and "Helios Collective" in page.text
+    assert client.get("/app.js").status_code == 200 and client.get("/style.css").status_code == 200
+
+
+def test_the_question_cannot_be_read_as_a_cli_option():
+    job = Job(run_id="run_01M8WX45RYSW4H98S515W9W1A2", question="--model claude-opus-5-5 Khon Kaen", debate="off",
+              locale=None)
+    cmd = command(Settings(), job)
+    assert cmd[-2:] == ["--", "--model claude-opus-5-5 Khon Kaen"]
+    assert "--debate=off" in cmd and "--locale=en" in cmd
