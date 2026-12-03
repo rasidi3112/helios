@@ -256,6 +256,94 @@ The repository is a uv workspace: `packages/*` and `servers/*` are its members, 
 | `web/` | Web UI: plain HTML, CSS and JavaScript |
 | `deploy/compose` | Dockerfile and Compose stack |
 
+## Roadmap
+
+The long-term direction comes from [DESIGN.md](DESIGN.md). [STATUS.md](STATUS.md) tracks in detail what is implemented and its known limitations. Items under *Current status* are released. Everything after that is planned and not yet started. None of it has a date, and the later stages depend on contributors and partners.
+
+### Current status (v0.2.1)
+
+Released and covered by the test suite:
+- a hash-chained provenance ledger, a payload store, and audit CLIs;
+- an MCP gateway with signed grants, descriptor pinning, schema validation and budgets;
+- three first-party MCP servers:
+  - geo;
+  - climate (NASA POWER);
+  - scholarly (OpenAlex);
+- a versioned world model served as `helios://` resources;
+- a keyword research planner and the inquiry path;
+- a citation verifier, a template-based debate with refinement, and rule-based verdicts;
+- Thai briefs (`th-TH`) with sentence-level invariant checks;
+- a minimal web UI and HTTP API (`make web`).
+
+Not yet verified:
+- **Docker:** the Compose stack, including the `web` service, has not been run end to end.
+- **Models:** the model-backed options have been tested only with scripted stand-ins.
+- **Thai wording:** it has not been reviewed by native speakers.
+
+### Near term (next releases)
+
+Small, concrete work, mostly from the known limitations and from hands-on testing of the web UI:
+- **Web UI:**
+  - plain error messages, with no CLI flags or raw validation text;
+  - the page scrolls to the result, and the previous result clears when a new run starts;
+  - a health badge that keeps checking;
+  - readable names for uncovered topics instead of internal ids;
+  - DOIs as links;
+  - Ctrl/Cmd+Enter to submit;
+  - a hint that names the places the offline data covers.
+- **Run links after a restart:** look up finished runs in the ledger, so a run link still works after the API restarts.
+- **Docker and self-hosting:** run the Compose stack, including `web`, end to end and fix what breaks; run the PostgreSQL-backed tests in CI.
+- **Documentation and contributors:**
+  - a contributing guide;
+  - a guide to writing and registering a new MCP server;
+  - issue templates.
+- **Release hygiene:** package versions that match the release tags, and a changelog.
+
+### Mid term
+
+Larger parts of the design that are not built yet. Their scope may change as they are built:
+- **More MCP servers**, from the list in DESIGN.md §5.2:
+  - statistics (World Bank, FAOSTAT);
+  - knowledge graphs (Wikidata, AGROVOC);
+  - open-data portals (CKAN);
+  - document ingestion;
+  - a sandboxed `compute` server.
+
+  Also more recorded data for offline use: a larger gazetteer, and climate data beyond Khon Kaen and Vientiane.
+- **Stronger debate:** the Evidence-Grounded Argumentation Protocol (EGAP) from DESIGN.md, with DF-QuAD argument scoring, several specialised critics and a judge. It replaces the current rule-based verdicts only if it measurably does better.
+- **Planning:**
+  - a planner that composes tools from their capability descriptors, beyond today's keyword planner;
+  - durable runs that survive restarts.
+- **Localization:**
+  - a native-speaker review of the Thai wording;
+  - more locales (the design names `vi-VN`, `id-ID` and `es` first);
+  - a review workflow for translations.
+- **Web UI:** a fuller research workspace, built to WCAG 2.2 AA, with:
+  - plan review;
+  - a run monitor;
+  - an evidence map;
+  - a debate viewer.
+- **Evaluation:** a benchmark of seed tasks with simple baselines, so changes to planning and debate are measured, not assumed.
+- **World model:** reviewed merges into `main`, and contradiction detection.
+
+### Long-term vision
+
+These directions from DESIGN.md depend on the stages above and on outside partners. They are goals, not commitments:
+- **Multi-tenancy and policy:**
+  - Cedar policies;
+  - single sign-on;
+  - per-tenant isolation;
+  - a Helm chart for cluster deployments.
+- **Federation:** Helios instances share public world models through signed commits, under trust policies.
+- **Capability expansion:** Helios detects recurring gaps and drafts new MCP servers for human review. Drafts are never published automatically.
+- **Domain packs and channels:**
+  - public health, water and education data, developed with partners;
+  - SMS and IVR delivery formats;
+  - more locales.
+- **Interoperability:** agent-to-agent (A2A) support for external specialist agents.
+
+Some things are deliberately out of scope, for example tools that act on external systems without human approval, and automatic merges into public worlds. See DESIGN.md §8.4.
+
 ## Documentation
 
 - **[DESIGN.md](DESIGN.md):** the full architecture.
