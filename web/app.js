@@ -100,8 +100,19 @@ function renderResult(job) {
   meta.replaceChildren();
   $("result").hidden = false;
 
-  const outcomeKind = r.ok ? "ok" : (r.outcome === "completed" ? "warn" : "bad");
-  addMeta(meta, "Outcome", pill(r.outcome.replace(/_/g, " "), outcomeKind));
+  // Green only when the run finished, its records verify and every research question was answered.
+  const q = r.questions || { total: 0, answered: 0, items: [] };
+  let outcome = [r.outcome.replace(/_/g, " "), "bad"];
+  if (r.outcome === "completed" && r.ok) {
+    if (r.complete) outcome = ["answered", "ok"];
+    else if (q.answered > 0) outcome = ["partly answered", "warn"];
+    else outcome = ["not answered", "bad"];
+  }
+  addMeta(meta, "Outcome", pill(outcome[0], outcome[1]));
+  if (q.total) {
+    const open = q.items.filter((i) => i.status !== "answered").map((i) => `${i.id} ${i.status}`);
+    addMeta(meta, "Research questions", `${q.answered} of ${q.total} answered${open.length ? ` (${open.join(", ")})` : ""}`);
+  }
   addMeta(meta, "Run", code(job.run_id));
   addMeta(meta, "Places", r.places.length
     ? r.places.map((p) => (p.local_name ? `${p.name} (${p.local_name})` : p.name) + `, ${p.country}`).join("; ")
@@ -171,7 +182,14 @@ function errorText(body, fallback) {
   return fallback;
 }
 
-async function poll(runId, startedAt) {
+// Show the question and options of the run in the form, so a run opened from a link matches what is on screen.
+function fillForm(job) {
+  $("question").value = job.question;
+  $("debate").checked = job.options.debate !== "off";
+  $("thai").checked = job.options.locale === "th-TH";
+}
+
+async function poll(runId, startedAt, fromLink = false) {
   clearTimeout(pollTimer);
   let job;
   try {
@@ -184,6 +202,7 @@ async function poll(runId, startedAt) {
     submitBtn.disabled = false;
     return;
   }
+  if (fromLink) fillForm(job);
   const seconds = Math.round((Date.now() - startedAt) / 1000);
   if (job.status === "queued" || job.status === "running") {
     setStatus(`${job.status === "queued" ? "Queued" : "Running"} · ${runId} · ${seconds}s`);
@@ -243,5 +262,5 @@ checkHealth();
 const fromHash = location.hash.slice(1);
 if (RUN_ID.test(fromHash)) {
   submitBtn.disabled = true;
-  poll(fromHash, Date.now());
+  poll(fromHash, Date.now(), true);
 }

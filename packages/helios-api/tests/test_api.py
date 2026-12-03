@@ -61,6 +61,19 @@ def test_an_offline_inquiry_with_debate_and_thai_brief(client):
     assert r["debate"]["mode"] == "material" and r["debate"]["verdicts"]["accepted"] >= 1
     assert r["provenance"]["verified"] is True and r["provenance"]["events"] > 0
     assert r["provenance"]["branch"] == f"runs/{run_id}"
+    assert r["complete"] is True and r["questions"]["answered"] == r["questions"]["total"] == 3
+
+
+def test_a_place_without_recorded_climate_data_is_partly_answered_not_complete(client):
+    # Bangkok is in the gazetteer, but the offline fixtures hold no NASA POWER response for it.
+    run_id = client.post("/inquiry", json={"question": "When is the rainy season in Bangkok?"}).json()["run_id"]
+    r = wait(client, run_id)["result"]
+    assert r["outcome"] == "completed" and r["ok"] is True  # the run itself finished and verifies
+    assert r["complete"] is False
+    statuses = {q["id"]: q["status"] for q in r["questions"]["items"]}
+    assert statuses == {"RQ1": "answered", "RQ2": "failed", "RQ3": "failed"}
+    assert (r["questions"]["total"], r["questions"]["answered"]) == (3, 1)
+    assert any("no recorded NASA POWER response" in n for n in r["questions"]["items"][1]["notes"])
 
 
 def test_without_options_there_is_no_debate_and_no_localized_brief(client):

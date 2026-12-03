@@ -40,6 +40,9 @@
 
 * { box-sizing: border-box; }
 
+/* Keep the hidden attribute working on elements that set their own display, such as .tabs. */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   background: var(--bg);

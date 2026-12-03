@@ -1,6 +1,6 @@
 # Project status
 
-The test suite has **210 tests**. Two of them need a live PostgreSQL (`HELIOS_TEST_DATABASE_URL`) and are skipped otherwise.
+The test suite has **211 tests**. Two of them need a live PostgreSQL (`HELIOS_TEST_DATABASE_URL`) and are skipped otherwise.
 
 ## Implemented
 

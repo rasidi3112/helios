@@ -169,14 +169,14 @@ A small web page and HTTP API for inquiries. It runs offline from the recorded r
 make web
 ```
 
-Then open http://127.0.0.1:8000, type a question, tick **Enable debate** or **Thai locale** if you want them, and press **Run inquiry**. The page shows the brief (English, and Thai when asked), the places, the claims with their verification and debate verdicts, and whether the provenance chain verified.
+Then open http://127.0.0.1:8000, type a question, tick **Enable debate** or **Thai locale** if you want them, and press **Run inquiry**. The page shows whether every research question was answered, the brief (English, and Thai when asked), the places, the claims with their verification and debate verdicts, and whether the provenance chain verified.
 
 The API (`packages/helios-api`) runs each inquiry as `python -m helios_orchestrator inquiry --json`, the same path as the CLI, one at a time:
 
 | Endpoint | What it does |
 |---|---|
 | `POST /inquiry` | Starts a run. Body: `{"question": "…", "debate": true, "locale": "th-TH"}`; `debate` and `locale` are optional. Returns `202` with the `run_id`. |
-| `GET /inquiry/{run_id}` | Status (`queued`, `running`, `completed`, `failed`) and, when done, the brief, claims summary, debate verdicts and provenance check. |
+| `GET /inquiry/{run_id}` | Status (`queued`, `running`, `completed`, `failed`) and, when done, the brief, which research questions were answered, the claims summary, debate verdicts and provenance check. |
 | `GET /health` | Liveness, whether offline fixtures are on, and the available locales. |
 
 Runs are stored in the ledger and world store as usual (`.helios/`, or `HELIOS_DATABASE_URL` and `HELIOS_PAYLOAD_DIR`). The API keeps run status in memory only, so `GET /inquiry/{run_id}` forgets runs after a restart; audit them with `helios_prov verify`. The API has no authentication and listens on 127.0.0.1 by default. For live data, start it without fixtures:

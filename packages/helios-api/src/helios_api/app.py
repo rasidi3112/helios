@@ -114,10 +114,18 @@ def summarize(data: dict[str, Any]) -> dict[str, Any]:
     locale = data.get("locale")
     localized = deliverables.get(f"context_brief@{locale}") if locale else None
     claims = data.get("claims") or []
+    questions = data.get("questions") or []
+    answered = sum(1 for q in questions if q.get("status") == "answered")
     chain_ok, world_ok = bool(data.get("chain_ok")), bool(data.get("world_ok"))
     return {
         "outcome": data.get("status"),
         "ok": data.get("status") == "completed" and chain_ok and world_ok,
+        # ok says the run finished and its records verify; complete also needs every research question answered.
+        "complete": data.get("status") == "completed" and bool(questions) and answered == len(questions),
+        "questions": {
+            "total": len(questions), "answered": answered,
+            "items": [{k: q.get(k) for k in ("id", "kind", "question", "status", "notes")} for q in questions],
+        },
         "inquiry_id": data.get("inquiry_id"),
         "brief": deliverables.get("context_brief"),
         "localized_brief": {"locale": locale, "text": localized,
