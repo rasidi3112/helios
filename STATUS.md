@@ -1,6 +1,6 @@
 # Project status
 
-The test suite has **198 tests**. Two of them need a live PostgreSQL (`HELIOS_TEST_DATABASE_URL`) and are skipped otherwise.
+The test suite has **210 tests**. Two of them need a live PostgreSQL (`HELIOS_TEST_DATABASE_URL`) and are skipped otherwise.
 
 ## Implemented
 
@@ -15,7 +15,7 @@ The test suite has **198 tests**. Two of them need a live PostgreSQL (`HELIOS_TE
 
 ## Known limitations
 
-- **Docker Compose is untested.** The Dockerfile and Compose stack, and the PostgreSQL-backed tests, have not been run end to end.
+- **Docker Compose is untested.** The Dockerfile and Compose stack (including the `web` service), and the PostgreSQL-backed tests, have not been run end to end.
 - **Model paths are tested with stand-ins only.** Every model-backed option is covered by tests with scripted models, not live calls: the model-written brief, the citation second opinion, the model debater and model translation.
 - **The Thai wording needs review** by native-speaking practitioners before real use. Corrections go in `locales/th-TH/`.
 - **Live data is metered.** OpenAlex searches without a key share a small daily allowance and can be rate-limited (HTTP 429); the run then records a gap. The tests use recorded responses only.
@@ -31,4 +31,4 @@ From [DESIGN.md](DESIGN.md), not yet built:
 - **The world model at scale:** reviewed merges into `main`, contention detection, and projector tables.
 - **Policy and tenancy:** Cedar policies and multi-tenancy.
 - **More localization:** more locales, PDF, SMS and IVR channels, and reviewer workflows.
-- **Interfaces:** a web UI.
+- **Interfaces:** a fuller web UI. A minimal one exists (`make web`, see the README): runs one inquiry at a time, keeps run status in memory, no authentication.

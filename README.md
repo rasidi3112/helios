@@ -161,6 +161,30 @@ uv run python -m helios_world verify helios-demo --ref runs/<run_id>
 uv run python -m helios_world show helios-demo --ref runs/<run_id> --debates
 ```
 
+## Web UI
+
+A small web page and HTTP API for inquiries. It runs offline from the recorded responses, like `make demo`:
+
+```bash
+make web
+```
+
+Then open http://127.0.0.1:8000, type a question, tick **Enable debate** or **Thai locale** if you want them, and press **Run inquiry**. The page shows the brief (English, and Thai when asked), the places, the claims with their verification and debate verdicts, and whether the provenance chain verified.
+
+The API (`packages/helios-api`) runs each inquiry as `python -m helios_orchestrator inquiry --json`, the same path as the CLI, one at a time:
+
+| Endpoint | What it does |
+|---|---|
+| `POST /inquiry` | Starts a run. Body: `{"question": "…", "debate": true, "locale": "th-TH"}`; `debate` and `locale` are optional. Returns `202` with the `run_id`. |
+| `GET /inquiry/{run_id}` | Status (`queued`, `running`, `completed`, `failed`) and, when done, the brief, claims summary, debate verdicts and provenance check. |
+| `GET /health` | Liveness, whether offline fixtures are on, and the available locales. |
+
+Runs are stored in the ledger and world store as usual (`.helios/`, or `HELIOS_DATABASE_URL` and `HELIOS_PAYLOAD_DIR`). The API keeps run status in memory only, so `GET /inquiry/{run_id}` forgets runs after a restart; audit them with `helios_prov verify`. The API has no authentication and listens on 127.0.0.1 by default. For live data, start it without fixtures:
+
+```bash
+uv run python -m helios_api
+```
+
 ## Configuration
 
 | Variable | Purpose |
@@ -185,6 +209,12 @@ docker compose -f deploy/compose/docker-compose.yml run --rm inquiry "Compare th
 
 ```bash
 docker compose -f deploy/compose/docker-compose.yml --profile test run --rm tests
+```
+
+The `web` service serves the web UI and API at http://127.0.0.1:8000 with live data; it has not been run in Docker yet:
+
+```bash
+docker compose -f deploy/compose/docker-compose.yml up --build web
 ```
 
 Optional settings go in `deploy/compose/.env` (copy `.env.example`).
@@ -220,8 +250,10 @@ The repository is a uv workspace: `packages/*` and `servers/*` are its members, 
 | `packages/helios-debate` | Debate engine |
 | `packages/helios-l10n` | Localization engine |
 | `packages/helios-orchestrator` | Place lookup, research planner, inquiry path, CLI |
+| `packages/helios-api` | HTTP API for inquiries (FastAPI); serves the web UI |
 | `servers/geo`, `servers/climate`, `servers/scholarly` | First-party MCP servers |
 | `locales/` | Locale profiles and assets |
+| `web/` | Web UI: plain HTML, CSS and JavaScript |
 | `deploy/compose` | Dockerfile and Compose stack |
 
 ## Documentation
