@@ -1,0 +1,53 @@
+name: Bug report
+description: Something does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. For a security problem, do not open an issue: use a private [security advisory](https://github.com/rasidi3112/helios/security/advisories/new) instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The exact command or web UI steps. Offline commands (with --climate-fixtures and --scholarly-fixtures, or make demo / make web) are the easiest to reproduce.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The error or the relevant part of the output. Remove API keys and other secrets first.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The release (e.g. v0.3.0) or commit you ran.
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How you ran it
+      options:
+        - CLI (uv run python -m helios_orchestrator)
+        - Web UI or HTTP API
+        - Docker Compose
+        - Tests
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system and Python version, e.g. macOS 15, Python 3.13.

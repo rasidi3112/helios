@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Fixes land on `main`. This project has no versioned releases yet.
+Only the latest release is supported. Fixes land on `main` and ship in the next release.
 
 ## Reporting a vulnerability
 
