@@ -1,0 +1,24 @@
+# Offline override: the climate and scholarly servers answer from the recorded NASA POWER and OpenAlex responses
+# that ship in the image, so the stack needs no outbound internet and spends nothing. The web API is told too, so
+# /health and the page report offline mode and name the places with recorded climate data.
+#
+#   docker compose -f deploy/compose/docker-compose.yml -f deploy/compose/docker-compose.offline.yml up --build web
+#
+# deploy/compose/smoke-test.sh uses it to check the whole stack end to end.
+
+x-climate-fixtures: &climate-fixtures /app/servers/climate/tests/fixtures
+x-scholarly-fixtures: &scholarly-fixtures /app/servers/scholarly/tests/fixtures
+
+services:
+  climate:
+    environment:
+      HELIOS_CLIMATE_FIXTURES: *climate-fixtures
+
+  scholarly:
+    environment:
+      HELIOS_SCHOLARLY_FIXTURES: *scholarly-fixtures
+
+  web:
+    environment:
+      HELIOS_CLIMATE_FIXTURES: *climate-fixtures
+      HELIOS_SCHOLARLY_FIXTURES: *scholarly-fixtures
