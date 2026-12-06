@@ -67,6 +67,8 @@ main { padding-top: 24px; padding-bottom: 24px; }
 .card h2 { font-size: 1.05rem; margin: 0 0 8px; }
 
 .hint { color: var(--muted); margin: 0 0 16px; font-size: 0.93rem; }
+#coverage { margin-top: -8px; }
+#coverage:empty { display: none; }
 .label { display: block; font-weight: 600; margin-bottom: 6px; }
 
 textarea {
@@ -112,6 +114,18 @@ textarea:focus-visible, button:focus-visible, input:focus-visible, .tab:focus-vi
   cursor: pointer;
 }
 .primary:disabled { opacity: 0.6; cursor: progress; }
+.keys { margin-left: 10px; color: var(--muted); font-size: 0.85rem; }
+kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+a { color: var(--accent); text-underline-offset: 2px; }
+#result { scroll-margin-top: 16px; }
 
 .status { min-height: 1.5em; color: var(--muted); margin: 0 0 16px; }
 .status.error { color: var(--bad); white-space: pre-wrap; }
@@ -173,6 +187,10 @@ code {
 .claims .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 
 .foot { color: var(--muted); font-size: 0.85rem; padding-bottom: 32px; }
+
+@media (hover: none) {
+  .keys { display: none; }
+}
 
 @media (max-width: 520px) {
   .card { padding: 16px; }

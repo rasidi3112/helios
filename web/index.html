@@ -18,8 +18,9 @@
   <main class="wrap">
     <section class="card" aria-labelledby="ask-title">
       <h2 id="ask-title">Ask a question</h2>
-      <p class="hint">Questions about places in Thailand and Laos work best, e.g. rainy seasons, rainfall and
-        temperature normals, or research on a topic in a place. Every step is recorded in the provenance ledger.</p>
+      <p class="hint">Ask about a place: its rainy season, rainfall and temperature normals, or research on a topic
+        there. Every step is recorded in the provenance ledger.</p>
+      <p id="coverage" class="hint"></p>
       <form id="ask">
         <label for="question" class="label">Question</label>
         <textarea id="question" name="question" rows="3" minlength="5" maxlength="1000" required
@@ -34,6 +35,7 @@
           <label class="check"><input type="checkbox" id="thai" name="thai"> Thai locale (th-TH)</label>
         </div>
         <button type="submit" id="submit" class="primary">Run inquiry</button>
+        <span class="keys">or press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd></span>
       </form>
     </section>
 

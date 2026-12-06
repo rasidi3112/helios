@@ -6,13 +6,60 @@ const form = $("ask");
 const statusEl = $("status");
 const submitBtn = $("submit");
 const RUN_ID = /^run_[0-9A-HJKMNP-TV-Z]{26}$/;
+const HEALTH_EVERY_MS = 15000;
 let pollTimer = null;
+let health = null; // the last /health answer: known places, offline coverage
+
+// Readable names for the "Not covered" topics. The brief keeps the full detail for each.
+const GAP_LABELS = {
+  "tool:monthly_climatology": "Climate normals",
+  "tool:rainfall_seasonality": "Rainfall seasonality",
+  "tool:search_works": "Literature search",
+  "tool:get_work": "Literature lookup",
+  "tool:resolve_place": "Place lookup",
+  "tool:find_places": "Place lookup",
+  "tool:admin_to_bbox": "Place boundaries",
+  literature: "Literature",
+  flooding: "Flood hazard",
+  crop_yields: "Crop yields",
+  markets: "Market prices",
+  soils: "Soils",
+};
+
+function gapLabel(topic) {
+  if (GAP_LABELS[topic]) return GAP_LABELS[topic];
+  if (topic.startsWith("server:")) return `${topic.slice(7)} server unavailable`;
+  const words = topic.replace(/^tool:/, "").replace(/_/g, " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+function listNames(names) {
+  if (names.length < 2) return names.join("");
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}
 
 function escapeHtml(text) {
   return String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
-// Inline markdown for the subset the briefs use: `code`, **bold**, and a segment wrapped in _…_.
+// Web addresses and DOIs (written doi:10.…) become links. Trailing punctuation stays outside the link.
+const LINK = /(https?:\/\/[^\s<>"'`]+|doi:10\.\d{4,9}\/[^\s<>"'`]+)/;
+
+function link(target) {
+  const trimmed = target.replace(/[.,;:!?)\]]+$/, "");
+  const rest = target.slice(trimmed.length);
+  const href = trimmed.startsWith("doi:") ? `https://doi.org/${trimmed.slice(4)}` : trimmed;
+  return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(trimmed)}</a>`
+    + escapeHtml(rest);
+}
+
+function prose(text) {
+  return text.split(LINK).map((part, i) => (i % 2 === 1
+    ? link(part)
+    : escapeHtml(part).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>"))).join("");
+}
+
+// Inline markdown for the subset the briefs use: `code`, **bold**, links, and a segment wrapped in _…_.
 function inline(text) {
   let s = text;
   let italic = false;
@@ -24,7 +71,7 @@ function inline(text) {
     if (part.startsWith("`") && part.endsWith("`") && part.length > 1) {
       return `<code>${escapeHtml(part.slice(1, -1))}</code>`;
     }
-    return escapeHtml(part).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    return prose(part);
   }).join("");
   return italic ? `<em>${html}</em>` : html;
 }
@@ -94,6 +141,13 @@ function showBrief(text) {
   $("brief").innerHTML = renderMarkdown(text || "_No brief was produced._");
 }
 
+function clearResult() {
+  $("result").hidden = true;
+  $("meta").replaceChildren();
+  $("brief").replaceChildren();
+  $("claims").replaceChildren();
+}
+
 function renderResult(job) {
   const r = job.result;
   const meta = $("meta");
@@ -129,8 +183,15 @@ function renderResult(job) {
     : `not verified (chain ${prov.chain_ok ? "ok" : "broken"}, world ${prov.world_ok ? "ok" : "broken"})`,
   prov.verified ? "ok" : "bad"));
   addMeta(meta, "Tool calls · cost", `${r.cost.tool_calls} · $${r.cost.total_usd} of $${r.cost.budget_usd}`);
-  if (r.gaps.length) addMeta(meta, "Not covered", r.gaps.map((g) => g.topic).join(", "));
-  if (r.errors.length) addMeta(meta, "Errors", r.errors.join("; "));
+  if (r.gaps.length) {
+    const labels = [...new Set(r.gaps.map((g) => gapLabel(g.topic)))];
+    const dd = document.createElement("span");
+    dd.textContent = labels.join(", ");
+    dd.title = r.gaps.map((g) => `${gapLabel(g.topic)}: ${g.detail}`).join("\n");
+    addMeta(meta, "Not covered", dd);
+  }
+  if (r.outcome === "no_places") addMeta(meta, "Why", noPlaceText());
+  else if (r.errors.length) addMeta(meta, "Errors", r.errors.join("; "));
 
   const tabs = $("tabs");
   tabs.replaceChildren();
@@ -163,7 +224,7 @@ function renderResult(job) {
   for (const c of r.claims.items) {
     const li = document.createElement("li");
     const text = document.createElement("div");
-    text.textContent = c.statement;
+    text.innerHTML = prose(c.statement);
     const tags = document.createElement("div");
     tags.className = "tags";
     tags.append(code(c.id));
@@ -173,6 +234,21 @@ function renderResult(job) {
     li.append(text, tags);
     list.append(li);
   }
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("result").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+}
+
+function noPlaceText() {
+  const places = health && health.places && health.places.length ? health.places : null;
+  return "Helios did not recognise a place in the question. Name a place it knows"
+    + (places ? `, such as ${listNames(places)}.` : ".");
+}
+
+// fetch() rejects with a TypeError when the server cannot be reached at all.
+function reachText(err) {
+  return err instanceof TypeError
+    ? "Could not reach the Helios API. Check that the server is still running (make web)."
+    : err.message;
 }
 
 function errorText(body, fallback) {
@@ -198,7 +274,7 @@ async function poll(runId, startedAt, fromLink = false) {
     if (!res.ok) throw new Error(errorText(body, `HTTP ${res.status}`));
     job = body;
   } catch (err) {
-    setStatus(`Could not read run ${runId}: ${err.message}`, true);
+    setStatus(`Could not read run ${runId}: ${reachText(err)}`, true);
     submitBtn.disabled = false;
     return;
   }
@@ -214,7 +290,9 @@ async function poll(runId, startedAt, fromLink = false) {
     setStatus(`The inquiry failed: ${job.error || "unknown error"}`, true);
     return;
   }
-  setStatus(`Finished ${runId}${job.finished_at ? ` at ${new Date(job.finished_at).toLocaleTimeString()}` : ""}.`);
+  const when = job.finished_at ? ` at ${new Date(job.finished_at).toLocaleTimeString()}` : "";
+  if (job.result.outcome === "no_places") setStatus(`Finished ${runId}${when}. ${noPlaceText()}`, true);
+  else setStatus(`Finished ${runId}${when}.`);
   renderResult(job);
 }
 
@@ -223,6 +301,7 @@ form.addEventListener("submit", async (event) => {
   const question = $("question").value.trim();
   const payload = { question, debate: $("debate").checked, locale: $("thai").checked ? "th-TH" : null };
   submitBtn.disabled = true;
+  clearResult();
   setStatus("Submitting…");
   try {
     const res = await fetch("inquiry", {
@@ -235,8 +314,16 @@ form.addEventListener("submit", async (event) => {
     history.replaceState(null, "", `#${body.run_id}`);
     poll(body.run_id, Date.now());
   } catch (err) {
-    setStatus(`Could not submit: ${err.message}`, true);
+    setStatus(`Could not submit: ${reachText(err)}`, true);
     submitBtn.disabled = false;
+  }
+});
+
+// Ctrl+Enter or Cmd+Enter in the question box submits the form.
+$("question").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !submitBtn.disabled) {
+    event.preventDefault();
+    form.requestSubmit();
   }
 });
 
@@ -244,14 +331,37 @@ document.querySelectorAll(".chip").forEach((chip) => {
   chip.addEventListener("click", () => { $("question").value = chip.dataset.q; $("question").focus(); });
 });
 
+// Names the places the data covers, so the hint matches the server's mode.
+function showCoverage(h) {
+  const el = $("coverage");
+  const climate = h.offline_climate_places;
+  if (Array.isArray(climate)) {
+    const others = (h.places || []).filter((p) => !climate.includes(p));
+    const n = others.length;
+    el.textContent = climate.length
+      ? `Offline mode: recorded climate data covers only ${listNames(climate)}.`
+        + (n ? ` For the ${n} other known place${n === 1 ? "" : "s"}, Helios finds the place but cannot answer climate questions.` : "")
+      : "Offline mode: no recorded climate data was found.";
+    el.title = n ? `Other known places: ${listNames(others)}` : "";
+  } else if (h.places && h.places.length) {
+    el.textContent = `Known places: ${listNames(h.places)}.`;
+  } else {
+    el.textContent = "";
+  }
+}
+
+// Checked at load and then every 15 s, so the badge turns red when the server stops.
 async function checkHealth() {
   const el = $("health");
   try {
-    const res = await fetch("health");
+    const res = await fetch("health", { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const h = await res.json();
+    health = h;
     const offline = h.offline_fixtures.climate && h.offline_fixtures.scholarly;
     el.textContent = `API ${h.status} · ${offline ? "offline fixtures" : "live or mixed data"}`;
     el.className = "pill ok";
+    showCoverage(h);
   } catch {
     el.textContent = "API unreachable";
     el.className = "pill bad";
@@ -259,8 +369,15 @@ async function checkHealth() {
 }
 
 checkHealth();
-const fromHash = location.hash.slice(1);
-if (RUN_ID.test(fromHash)) {
+setInterval(checkHealth, HEALTH_EVERY_MS);
+// Open the run named in the address (#run_…), at load and when a pasted link changes only the hash.
+function openFromHash() {
+  const fromHash = location.hash.slice(1);
+  if (!RUN_ID.test(fromHash)) return;
   submitBtn.disabled = true;
+  clearResult();
   poll(fromHash, Date.now(), true);
 }
+
+openFromHash();
+window.addEventListener("hashchange", openFromHash);
