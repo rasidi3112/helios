@@ -35,7 +35,7 @@ from helios_core.mcp_server import ToolError
 from helios_geo import Gazetteer
 from helios_l10n import available_locales
 
-__version__ = "0.1.0"
+__version__ = "0.3.0"
 DEFAULT_WEB_DIR = Path(os.environ.get("HELIOS_WEB_DIR") or Path(__file__).resolve().parents[4] / "web")
 DebateMode = Literal["off", "material", "all"]
 RUN_ID = re.compile(r"run_[0-9A-HJKMNP-TV-Z]{26}")

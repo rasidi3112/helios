@@ -1,11 +1,12 @@
 import os
 import time
+import tomllib
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
-from helios_api import Settings, create_app
+from helios_api import Settings, __version__, create_app
 from helios_api.app import Job, command
 
 REPO = Path(__file__).resolve().parents[3]
@@ -161,3 +162,10 @@ def test_the_question_cannot_be_read_as_a_cli_option():
     cmd = command(Settings(), job)
     assert cmd[-2:] == ["--", "--model claude-opus-5-5 Khon Kaen"]
     assert "--debate=off" in cmd and "--locale=en" in cmd
+
+
+def test_every_package_carries_the_release_version():
+    # Release tags are v<version>; the root project and every workspace package share that one version.
+    files = [REPO / "pyproject.toml", *REPO.glob("packages/*/pyproject.toml"), *REPO.glob("servers/*/pyproject.toml")]
+    versions = {f.parent.name: tomllib.loads(f.read_text(encoding="utf-8"))["project"]["version"] for f in files}
+    assert len(versions) == 14 and set(versions.values()) == {__version__}, versions
