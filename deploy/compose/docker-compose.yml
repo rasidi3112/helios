@@ -8,6 +8,8 @@
 #   docker compose -f deploy/compose/docker-compose.yml run --rm inquiry "What does research say about drought adaptation by rice farmers in Khon Kaen?"
 #   docker compose -f deploy/compose/docker-compose.yml run --rm inquiry "Compare the rainy seasons in Khon Kaen and Vientiane" --debate
 #   docker compose -f deploy/compose/docker-compose.yml --profile test run --rm tests
+#   docker compose -f deploy/compose/docker-compose.yml -f deploy/compose/docker-compose.offline.yml up --build web   # offline
+#   bash deploy/compose/smoke-test.sh                                                     # offline end-to-end check (CI)
 #
 # Optional settings go in deploy/compose/.env (see .env.example).
 name: helios

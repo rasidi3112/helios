@@ -1,0 +1,92 @@
+# Changelog
+
+Notable changes to Helios Collective. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor version may change behaviour.
+
+## [Unreleased]
+
+## [0.3.0] - 2026-12-07
+
+### Added
+
+- **Web UI:**
+  - plain error messages for unknown places, rejected questions and an unreachable server;
+  - the result scrolls into view, and the previous result clears when a new run starts;
+  - the health badge rechecks every 15 seconds;
+  - readable names for uncovered topics, with the details on hover;
+  - DOIs and web addresses in briefs and claims are links;
+  - Ctrl+Enter or Cmd+Enter submits;
+  - in offline mode, the hint names the places with recorded climate data;
+  - a pasted run link opens without a reload.
+- **HTTP API:**
+  - rejected requests get one readable sentence per field instead of raw validation output;
+  - `GET /health` lists the places the gazetteer knows (`places`) and, in offline mode, those with recorded climate data (`offline_climate_places`);
+  - finished runs are saved as JSON, in `api-runs/` next to the payload directory or in `--runs-dir` / `HELIOS_API_RUNS_DIR`, so `GET /inquiry/{run_id}` still answers after a restart.
+- **Docker Compose:**
+  - `deploy/compose/docker-compose.offline.yml` runs the stack from the recorded responses, with no outbound internet;
+  - `deploy/compose/smoke-test.sh` checks the stack end to end.
+- **CI:**
+  - a job that runs the PostgreSQL tests against PostgreSQL 17, where a skipped test fails the job;
+  - a job that runs the Compose smoke test: the test suite in the image against PostgreSQL, a place lookup and an inquiry over HTTP MCP, an inquiry through the web API with a provenance check, and a restart of the web API.
+- **Docs:**
+  - a contributing guide (`CONTRIBUTING.md`);
+  - a guide to writing and registering an MCP server (`docs/mcp-servers.md`);
+  - issue templates and a pull request template;
+  - this changelog.
+
+### Changed
+
+- Every workspace package now carries the release version. They all said 0.1.0 through v0.2.1; a test now keeps them in step.
+- `SECURITY.md` says which versions are supported.
+
+### Fixed
+
+- The lookup and inquiry CLI tests built their own `PYTHONPATH` and left out `helios-l10n` (and, for the lookup test, `helios-debate`). Installed packages hid this locally, but 8 tests failed in the Compose `tests` service.
+
+## [0.2.1] - 2026-12-03
+
+### Fixed
+
+- **Honest result labels:** the web UI says *answered* only when every research question was answered, *partly answered* when some were, and *not answered* when none were. Before, it showed a green "completed" whenever the run finished and its records verified.
+- **Per-question summary:** the API result gains `complete` and `questions` (each research question's id, kind, status and notes), and the page shows how many were answered.
+- **Language tabs:** a lone "English" tab no longer appears when there is no translation.
+- **Run links:** opening `/#run_…` fills the question box and the options from that run.
+
+## [0.2.0] - 2026-12-03
+
+### Added
+
+- **Web UI and HTTP API** (`packages/helios-api`, `web/`), with `make web` to serve both offline:
+  - `POST /inquiry` starts a run;
+  - `GET /inquiry/{run_id}` returns its status and result;
+  - `GET /health` checks the service.
+
+  Each inquiry runs `python -m helios_orchestrator inquiry --json`, the same path as the CLI, one at a time. The page supports debate and Thai briefs, in light and dark mode.
+- A `--run-id` option for the inquiry CLI.
+- A `web` service in the Compose stack. It was not run in Docker in this release.
+- CI on GitHub Actions: lint and tests on Python 3.12 and 3.13, with actions pinned to commit SHAs and Dependabot updates.
+- An architecture diagram, a demo recording and badges in the README; `glama.json`; `SECURITY.md`.
+
+## [0.1.0] - 2026-11-29
+
+First public release.
+
+### Added
+
+- **Provenance:** a hash-chained provenance ledger (SQLite, PostgreSQL), a content-addressed payload store, and the `helios_prov` audit CLI.
+- **MCP gateway:** server discovery, descriptor pinning, signed per-run grants, JSON Schema validation and budget accounting, over stdio, Streamable HTTP or in-process.
+- **MCP servers:**
+  - geo (fixture gazetteer);
+  - climate (NASA POWER);
+  - scholarly (OpenAlex).
+- **World model:** a versioned, event-sourced world model served as `helios://` MCP resources, with the `helios_world` audit CLI.
+- **Inquiries:** a keyword research planner and the inquiry path, with briefs and claims tables.
+- **Citation verifier:** a rule-based checker with an optional model second opinion.
+- **Debate:** a template proponent and critic, refinement of contested claims, and configurable verdicts.
+- **Localization:** Thai briefs (`th-TH`) with sentence-level invariant checks.
+- **Packaging:** a Dockerfile and Compose stack, untested in this release.
+
+[Unreleased]: https://github.com/rasidi3112/helios/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/rasidi3112/helios/compare/v0.2.1...v0.3.0
+[0.2.1]: https://github.com/rasidi3112/helios/compare/v0.2.0...v0.2.1
+[0.2.0]: https://github.com/rasidi3112/helios/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/rasidi3112/helios/releases/tag/v0.1.0

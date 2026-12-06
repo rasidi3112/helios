@@ -1,6 +1,6 @@
 # Project status
 
-The test suite has **211 tests**. Two of them need a live PostgreSQL (`HELIOS_TEST_DATABASE_URL`) and are skipped otherwise.
+The test suite has **219 tests**. Two of them need a live PostgreSQL (`HELIOS_TEST_DATABASE_URL`) and are skipped otherwise; CI runs them against PostgreSQL 17.
 
 ## Implemented
 
@@ -12,10 +12,12 @@ The test suite has **211 tests**. Two of them need a live PostgreSQL (`HELIOS_TE
 | Debate | Template proponent and critic, citation-checked arguments, rule-based verdicts | [debate](docs/debate.md), [ADR-006](docs/adr/ADR-006-debate.md) |
 | Refinement | Contested claims refined into new versions, one provenance event per debate, weighed verdicts, one debate configuration | [refinement](docs/refinement.md), [ADR-007](docs/adr/ADR-007-refinement-provenance-verdicts.md) |
 | Localization | Thai briefs (`--locale th-TH`) from the same claims, with rai and Buddhist Era equivalents and an invariant check | [localization](docs/localization.md), [ADR-008](docs/adr/ADR-008-localization.md) |
+| Web UI and API | `make web`: inquiries from a browser or over HTTP, one at a time, with plain error messages and results saved as JSON so they survive a restart | [README](README.md#web-ui) |
+| Packaging and CI | Lint and tests on Python 3.12 and 3.13, the PostgreSQL tests, and an offline end-to-end check of the Docker Compose stack (`deploy/compose/smoke-test.sh`) | [README](README.md#docker-compose), [CONTRIBUTING](CONTRIBUTING.md) |
 
 ## Known limitations
 
-- **Docker Compose is untested.** The Dockerfile and Compose stack (including the `web` service), and the PostgreSQL-backed tests, have not been run end to end.
+- **Docker Compose is checked offline only.** CI builds the image and runs the stack, the web service included, from the recorded responses. The live NASA POWER and OpenAlex path has not been run in Docker.
 - **Model paths are tested with stand-ins only.** Every model-backed option is covered by tests with scripted models, not live calls: the model-written brief, the citation second opinion, the model debater and model translation.
 - **The Thai wording needs review** by native-speaking practitioners before real use. Corrections go in `locales/th-TH/`.
 - **Live data is metered.** OpenAlex searches without a key share a small daily allowance and can be rate-limited (HTTP 429); the run then records a gap. The tests use recorded responses only.
@@ -31,4 +33,4 @@ From [DESIGN.md](DESIGN.md), not yet built:
 - **The world model at scale:** reviewed merges into `main`, contention detection, and projector tables.
 - **Policy and tenancy:** Cedar policies and multi-tenancy.
 - **More localization:** more locales, PDF, SMS and IVR channels, and reviewer workflows.
-- **Interfaces:** a fuller web UI. A minimal one exists (`make web`, see the README): runs one inquiry at a time, keeps run status in memory, no authentication.
+- **Interfaces:** a fuller web UI. A small one exists (`make web`, see the README): it runs one inquiry at a time and has no authentication.

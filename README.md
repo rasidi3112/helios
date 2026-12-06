@@ -177,9 +177,13 @@ The API (`packages/helios-api`) runs each inquiry as `python -m helios_orchestra
 |---|---|
 | `POST /inquiry` | Starts a run. Body: `{"question": "…", "debate": true, "locale": "th-TH"}`; `debate` and `locale` are optional. Returns `202` with the `run_id`. |
 | `GET /inquiry/{run_id}` | Status (`queued`, `running`, `completed`, `failed`) and, when done, the brief, which research questions were answered, the claims summary, debate verdicts and provenance check. |
-| `GET /health` | Liveness, whether offline fixtures are on, and the available locales. |
+| `GET /health` | Liveness, whether offline fixtures are on, the available locales, the places Helios knows, and (offline) the places with recorded climate data. |
 
-Runs are stored in the ledger and world store as usual (`.helios/`, or `HELIOS_DATABASE_URL` and `HELIOS_PAYLOAD_DIR`). The API keeps run status in memory only, so `GET /inquiry/{run_id}` forgets runs after a restart; audit them with `helios_prov verify`. The API has no authentication and listens on 127.0.0.1 by default. For live data, start it without fixtures:
+Runs are stored in the ledger and world store as usual (`.helios/`, or `HELIOS_DATABASE_URL` and `HELIOS_PAYLOAD_DIR`).
+- **Saved results:** the API also saves each finished run's result as JSON in `api-runs/` next to the payload directory (or in `--runs-dir`). `GET /inquiry/{run_id}` and run links therefore still work after a restart. Only finished runs are saved.
+- **Access:** the API has no authentication and listens on 127.0.0.1 by default.
+
+For live data, start it without fixtures:
 
 ```bash
 uv run python -m helios_api
@@ -194,6 +198,7 @@ uv run python -m helios_api
 | `ANTHROPIC_API_KEY` | Needed only for `--model claude-…` |
 | `OPENALEX_API_KEY` | Optional: your own OpenAlex allowance. Without a key, searches share a small daily allowance. |
 | `HELIOS_GRANT_SECRET` | Key for signing tool grants (default: random per process) |
+| `HELIOS_API_RUNS_DIR` | Where the web API saves finished runs (default: `api-runs/` next to the payload directory) |
 
 ## Docker Compose
 
@@ -211,11 +216,25 @@ docker compose -f deploy/compose/docker-compose.yml run --rm inquiry "Compare th
 docker compose -f deploy/compose/docker-compose.yml --profile test run --rm tests
 ```
 
-The `web` service serves the web UI and API at http://127.0.0.1:8000 with live data; it has not been run in Docker yet:
+The `web` service serves the web UI and API at http://127.0.0.1:8000 with live data:
 
 ```bash
 docker compose -f deploy/compose/docker-compose.yml up --build web
 ```
+
+Add the offline override to run the stack from the recorded NASA POWER and OpenAlex responses, with no outbound internet:
+
+```bash
+docker compose -f deploy/compose/docker-compose.yml -f deploy/compose/docker-compose.offline.yml up --build web
+```
+
+CI checks the stack offline on every push with `deploy/compose/smoke-test.sh`. The script:
+1. builds the image;
+2. runs the test suite in it against PostgreSQL;
+3. runs a place lookup and an inquiry over HTTP MCP;
+4. runs an inquiry through the web API, verifies its provenance, and reads it back after a restart.
+
+The live NASA POWER and OpenAlex path has not been run in Docker.
 
 Optional settings go in `deploy/compose/.env` (copy `.env.example`).
 
@@ -237,6 +256,8 @@ make lint
 make demo
 ```
 
+Two tests need a live PostgreSQL and are skipped otherwise; with Docker installed, `bash deploy/compose/smoke-test.sh` checks the Compose stack. [CONTRIBUTING.md](CONTRIBUTING.md) shows how to run both.
+
 The repository is a uv workspace: `packages/*` and `servers/*` are its members, and `uv.lock` pins every dependency.
 
 | Path | What it is |
@@ -254,13 +275,13 @@ The repository is a uv workspace: `packages/*` and `servers/*` are its members, 
 | `servers/geo`, `servers/climate`, `servers/scholarly` | First-party MCP servers |
 | `locales/` | Locale profiles and assets |
 | `web/` | Web UI: plain HTML, CSS and JavaScript |
-| `deploy/compose` | Dockerfile and Compose stack |
+| `deploy/compose` | Dockerfile, Compose stack, offline override and smoke test |
 
 ## Roadmap
 
 The long-term direction comes from [DESIGN.md](DESIGN.md). [STATUS.md](STATUS.md) tracks in detail what is implemented and its known limitations. Items under *Current status* are released. Everything after that is planned and not yet started. None of it has a date, and the later stages depend on contributors and partners.
 
-### Current status (v0.2.1)
+### Current status (v0.3.0)
 
 Released and covered by the test suite:
 - a hash-chained provenance ledger, a payload store, and audit CLIs;
@@ -273,10 +294,12 @@ Released and covered by the test suite:
 - a keyword research planner and the inquiry path;
 - a citation verifier, a template-based debate with refinement, and rule-based verdicts;
 - Thai briefs (`th-TH`) with sentence-level invariant checks;
-- a minimal web UI and HTTP API (`make web`).
+- a small web UI and HTTP API (`make web`), with plain error messages and saved results that survive a restart;
+- CI on Python 3.12 and 3.13, plus the PostgreSQL tests and an offline end-to-end check of the Docker Compose stack;
+- a contributing guide, a guide to writing MCP servers, issue templates and a changelog.
 
 Not yet verified:
-- **Docker:** the Compose stack, including the `web` service, has not been run end to end.
+- **Live data in Docker:** CI runs the Compose stack offline only; the live NASA POWER and OpenAlex path has not been run in Docker.
 - **Models:** the model-backed options have been tested only with scripted stand-ins.
 - **Thai wording:** it has not been reviewed by native speakers.
 
@@ -284,20 +307,11 @@ Not yet verified:
 
 Small, concrete work, mostly from the known limitations and from hands-on testing of the web UI:
 - **Web UI:**
-  - plain error messages, with no CLI flags or raw validation text;
-  - the page scrolls to the result, and the previous result clears when a new run starts;
-  - a health badge that keeps checking;
-  - readable names for uncovered topics instead of internal ids;
-  - DOIs as links;
-  - Ctrl/Cmd+Enter to submit;
-  - a hint that names the places the offline data covers.
-- **Run links after a restart:** look up finished runs in the ledger, so a run link still works after the API restarts.
-- **Docker and self-hosting:** run the Compose stack, including `web`, end to end and fix what breaks; run the PostgreSQL-backed tests in CI.
-- **Documentation and contributors:**
-  - a contributing guide;
-  - a guide to writing and registering a new MCP server;
-  - issue templates.
-- **Release hygiene:** package versions that match the release tags, and a changelog.
+  - copy buttons for the run id and the audit commands;
+  - the Thai option ticks itself when a question is written in Thai;
+  - Thai labels for the page itself.
+- **Live checks:** run the Compose stack once with live NASA POWER and OpenAlex data, and the model-backed options once against a live model, and record the results.
+- **Offline data:** recorded climate data for more of the gazetteer places, so offline demos cover more than Khon Kaen and Vientiane.
 
 ### Mid term
 
@@ -309,7 +323,7 @@ Larger parts of the design that are not built yet. Their scope may change as the
   - document ingestion;
   - a sandboxed `compute` server.
 
-  Also more recorded data for offline use: a larger gazetteer, and climate data beyond Khon Kaen and Vientiane.
+  Also a larger gazetteer than today's twelve sample places.
 - **Stronger debate:** the Evidence-Grounded Argumentation Protocol (EGAP) from DESIGN.md, with DF-QuAD argument scoring, several specialised critics and a judge. It replaces the current rule-based verdicts only if it measurably does better.
 - **Planning:**
   - a planner that composes tools from their capability descriptors, beyond today's keyword planner;
@@ -348,13 +362,16 @@ Some things are deliberately out of scope, for example tools that act on externa
 
 - **[DESIGN.md](DESIGN.md):** the full architecture.
 - **[STATUS.md](STATUS.md):** what is implemented, known limitations, and the roadmap.
+- **[CHANGELOG.md](CHANGELOG.md):** what changed in each release.
+- **[CONTRIBUTING.md](CONTRIBUTING.md):** how to set up, test and send changes.
 - **Guides:**
   - [foundation](docs/foundation.md);
   - [inquiries](docs/inquiries.md);
   - [citation checks and literature](docs/citations-and-literature.md);
   - [debate](docs/debate.md);
   - [refinement and verdicts](docs/refinement.md);
-  - [localization](docs/localization.md).
+  - [localization](docs/localization.md);
+  - [writing and registering an MCP server](docs/mcp-servers.md).
 - **[docs/adr](docs/adr):** architecture decision records.
 
 ## License
