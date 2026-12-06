@@ -25,3 +25,34 @@ jobs:
       - run: uv sync --locked
       - run: make lint
       - run: make test
+
+  postgres:
+    name: PostgreSQL ledger and world store
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: helios
+          POSTGRES_PASSWORD: helios-ci-only
+          POSTGRES_DB: helios
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U helios -d helios"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      HELIOS_TEST_DATABASE_URL: postgresql://helios:helios-ci-only@localhost:5432/helios
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.13"
+          enable-cache: true
+      # The postgres extras of helios-prov and helios-world add psycopg.
+      - run: uv sync --locked --all-packages --all-extras
+      # The PostgreSQL tests skip themselves without a database; here a skip is a failure.
+      # shell: bash adds pipefail, so a failing pytest still fails the step through tee.
+      - run: uv run --no-sync pytest packages/helios-prov packages/helios-world -rs | tee pytest.log
+        shell: bash
+      - run: "! grep -q SKIPPED pytest.log"
+
