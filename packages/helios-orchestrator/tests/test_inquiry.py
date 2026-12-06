@@ -23,11 +23,8 @@ from helios_world import WorldStore, build_world_server
 REPO = Path(__file__).resolve().parents[3]
 FIXTURES = REPO / "servers/climate/tests/fixtures"
 SCHOLARLY_FIXTURES = REPO / "servers/scholarly/tests/fixtures"
-SRC_DIRS = [REPO / p for p in ("packages/helios-core/src", "packages/helios-prov/src", "packages/helios-models/src",
-                               "packages/helios-gateway/src", "packages/helios-world/src",
-                               "packages/helios-verifier/src", "packages/helios-debate/src",
-                               "packages/helios-orchestrator/src", "servers/geo/src", "servers/climate/src",
-                               "servers/scholarly/src")]
+# Every workspace source directory, so the CLI child process also imports when nothing is installed (the Docker image).
+SRC_DIRS = sorted((*REPO.glob("packages/*/src"), *REPO.glob("servers/*/src")))
 LITERATURE_Q = "What does research say about drought adaptation by rice farmers in Khon Kaen?"
 
 

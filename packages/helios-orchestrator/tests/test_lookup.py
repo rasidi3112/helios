@@ -12,8 +12,8 @@ from helios_orchestrator import format_result, run_place_lookup
 from helios_prov import InMemoryLedger, InMemoryPayloadStore
 
 REPO = Path(__file__).resolve().parents[3]
-SRC_DIRS = [REPO / p for p in ("packages/helios-core/src", "packages/helios-prov/src", "packages/helios-models/src",
-                               "packages/helios-gateway/src", "packages/helios-orchestrator/src", "servers/geo/src")]
+# Every workspace source directory, so the CLI child process also imports when nothing is installed (the Docker image).
+SRC_DIRS = sorted((*REPO.glob("packages/*/src"), *REPO.glob("servers/*/src")))
 
 
 def setup(with_model: bool = False):
