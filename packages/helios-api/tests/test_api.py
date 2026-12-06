@@ -15,12 +15,16 @@ SRC_DIRS = sorted(str(p) for p in (*REPO.glob("packages/*/src"), *REPO.glob("ser
 
 
 @pytest.fixture
-def client(tmp_path, monkeypatch):
+def settings(tmp_path, monkeypatch):
     # The API runs the CLI in a child process; give it the sources like the CLI tests do.
     monkeypatch.setenv("PYTHONPATH", os.pathsep.join(SRC_DIRS))
-    settings = Settings(climate_fixtures=str(CLIMATE_FIXTURES), scholarly_fixtures=str(SCHOLARLY_FIXTURES),
-                        db=f"sqlite:///{tmp_path / 'helios.sqlite'}", payloads=str(tmp_path / "payloads"),
-                        web_dir=REPO / "web", timeout_s=120)
+    return Settings(climate_fixtures=str(CLIMATE_FIXTURES), scholarly_fixtures=str(SCHOLARLY_FIXTURES),
+                    db=f"sqlite:///{tmp_path / 'helios.sqlite'}", payloads=str(tmp_path / "payloads"),
+                    web_dir=REPO / "web", runs_dir=tmp_path / "api-runs", timeout_s=120)
+
+
+@pytest.fixture
+def client(settings):
     with TestClient(create_app(settings)) as c:
         yield c
 
@@ -40,6 +44,16 @@ def test_health_reports_offline_fixtures_and_locales(client):
     assert body["status"] == "ok" and body["service"] == "helios-api"
     assert body["offline_fixtures"] == {"climate": True, "scholarly": True}
     assert "th-TH" in body["locales"]
+    # The UI names these: every gazetteer place, and the ones with recorded climate data.
+    assert {"Khon Kaen", "Vientiane", "Bangkok"} <= set(body["places"])
+    assert body["offline_climate_places"] == ["Khon Kaen", "Vientiane"]
+
+
+def test_live_mode_reports_no_offline_climate_places(tmp_path):
+    with TestClient(create_app(Settings(web_dir=None))) as c:
+        body = c.get("/health").json()
+    assert body["offline_fixtures"] == {"climate": False, "scholarly": False}
+    assert body["offline_climate_places"] is None and "Khon Kaen" in body["places"]
 
 
 def test_an_offline_inquiry_with_debate_and_thai_brief(client):
@@ -100,7 +114,38 @@ def test_bad_requests_are_rejected_before_a_run_starts(client, body):
     assert client.post("/inquiry", json=body).status_code == 422
 
 
+@pytest.mark.parametrize(("body", "message"), [
+    ({"question": "   "}, "The question is too short: write at least 5 characters."),
+    ({}, "A question is required."),
+    ({"question": "When is the rainy season in Khon Kaen?", "debate": "loud"},
+     'debate must be true, false, "off", "material" or "all".'),
+    ({"question": "When is the rainy season in Khon Kaen?", "model": "x"},
+     "Unknown field 'model': send only question, debate and locale."),
+])
+def test_rejections_explain_the_problem_in_plain_words(client, body, message):
+    res = client.post("/inquiry", json=body)
+    assert res.status_code == 422 and res.json() == {"detail": message}
+
+
 def test_unknown_run_is_404(client):
+    res = client.get("/inquiry/run_01M8WX45RYSW4H98S515W9W1A2")
+    assert res.status_code == 404 and res.json()["detail"] == "No inquiry run_01M8WX45RYSW4H98S515W9W1A2 was found on this server."
+
+
+def test_a_finished_run_can_still_be_read_after_a_restart(settings):
+    with TestClient(create_app(settings)) as first:
+        run_id = first.post("/inquiry", json={"question": "When is the rainy season in Khon Kaen?"}).json()["run_id"]
+        before = wait(first, run_id)
+    assert (settings.runs_dir / f"{run_id}.json").is_file()
+    with TestClient(create_app(settings)) as second:  # a new app has nothing in memory
+        after = second.get(f"/inquiry/{run_id}")
+    assert after.status_code == 200 and after.json() == before
+
+
+def test_saved_runs_are_only_read_for_well_formed_run_ids(settings, client):
+    settings.runs_dir.mkdir(parents=True)
+    (settings.runs_dir / "secret.json").write_text("{}", encoding="utf-8")
+    assert client.get("/inquiry/secret").status_code == 404
     assert client.get("/inquiry/run_01M8WX45RYSW4H98S515W9W1A2").status_code == 404
 
 

@@ -2,14 +2,16 @@
 
 Each inquiry runs `python -m helios_orchestrator inquiry --json` in a child process: the same code path as the CLI,
 so the API adds no research logic of its own. It only turns the CLI's JSON into a smaller summary for the UI.
-Runs are queued and executed one at a time; their status lives in memory, while the ledger and world store keep
-the permanent record as usual.
+Runs are queued and executed one at a time. Their status lives in memory and, once a run has finished, also in a
+small JSON file per run (Settings.runs_dir), so a run link still works after a restart. The ledger and world store
+keep the permanent record as usual.
 """
 
 from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -21,16 +23,22 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from helios_climate import PowerClient
 from helios_core import new_id
+from helios_core.mcp_server import ToolError
+from helios_geo import Gazetteer
 from helios_l10n import available_locales
 
 __version__ = "0.1.0"
 DEFAULT_WEB_DIR = Path(os.environ.get("HELIOS_WEB_DIR") or Path(__file__).resolve().parents[4] / "web")
 DebateMode = Literal["off", "material", "all"]
+RUN_ID = re.compile(r"run_[0-9A-HJKMNP-TV-Z]{26}")
 
 
 @dataclass(frozen=True)
@@ -42,6 +50,7 @@ class Settings:
     db: str | None = None
     payloads: str | None = None
     web_dir: Path | None = DEFAULT_WEB_DIR
+    runs_dir: Path | None = None  # where finished runs are saved as <run_id>.json; None keeps them in memory only
     timeout_s: float = 300.0
     max_pending: int = 20
     max_kept: int = 200
@@ -152,6 +161,62 @@ def summarize(data: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+FIELD_HINTS = {
+    "string_too_short": "The question is too short: write at least {min_length} characters.",
+    "string_too_long": "The question is too long: write at most {max_length} characters.",
+    "missing": "A question is required.",
+}
+
+
+def plain_errors(errors: list[dict[str, Any]]) -> str:
+    """One readable sentence per invalid field, instead of Pydantic's raw messages."""
+    messages: dict[str, str] = {}
+    for err in errors:
+        loc = list(err.get("loc") or ["body"])
+        field_name = str(loc[1] if loc[0] == "body" and len(loc) > 1 else loc[-1])  # ("body", "debate", "bool") -> debate
+        kind, ctx = err.get("type", ""), err.get("ctx") or {}
+        if field_name in messages:
+            continue
+        if kind == "json_invalid":
+            text = "The request body is not valid JSON."
+        elif field_name == "body":
+            text = 'The request body must be a JSON object such as {"question": "..."}.'
+        elif kind == "extra_forbidden":
+            text = f"Unknown field {field_name!r}: send only question, debate and locale."
+        elif field_name == "debate":
+            text = 'debate must be true, false, "off", "material" or "all".'
+        elif field_name == "locale":
+            text = str(err.get("msg", "")).removeprefix("Value error, ")
+            text = text[:1].upper() + text[1:] + ("" if text.endswith(".") else ".")
+        elif field_name == "question" and kind in FIELD_HINTS:
+            text = FIELD_HINTS[kind].format(**ctx)
+        elif field_name == "question" and kind == "string_type":
+            text = "The question must be text."
+        else:
+            text = f"{field_name}: {err.get('msg', 'invalid value')}."
+        messages[field_name] = text
+    return " ".join(messages.values()) or "The request is not valid."
+
+
+def known_places(settings: Settings) -> tuple[list[str], list[str] | None]:
+    """Names in the gazetteer, and in offline mode the ones the climate fixtures hold a recorded response for."""
+    try:
+        areas = Gazetteer.load().areas
+    except Exception:  # noqa: BLE001 - /health must answer even if the gazetteer cannot be read
+        return [], None
+    names = [a["name"] for a in areas]
+    if not settings.climate_fixtures:
+        return names, None
+    power, recorded = PowerClient(fixtures_dir=settings.climate_fixtures), []
+    for area in areas:
+        try:
+            power.climatology(area["point"]["lat"], area["point"]["lon"])  # reads a fixture file; never the network
+        except (ToolError, KeyError, ValueError):
+            continue
+        recorded.append(area["name"])
+    return names, recorded
+
+
 class Runner:
     def __init__(self, settings: Settings):
         self.settings = settings
@@ -173,9 +238,36 @@ class Runner:
         self.pool.submit(self._run, job)
         return job
 
-    def get(self, run_id: str) -> Job | None:
+    def get(self, run_id: str) -> dict[str, Any] | None:
+        """The run's current view: from memory, else from its saved file (a run finished before a restart)."""
         with self.lock:
-            return self.jobs.get(run_id)
+            job = self.jobs.get(run_id)
+        if job is not None:
+            return job.view()
+        path = self._path(run_id)
+        if path is None or not path.is_file():
+            return None
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+
+    def _path(self, run_id: str) -> Path | None:
+        if self.settings.runs_dir is None or not RUN_ID.fullmatch(run_id):
+            return None
+        return Path(self.settings.runs_dir) / f"{run_id}.json"
+
+    def _save(self, job: Job) -> None:
+        path = self._path(job.run_id)
+        if path is None:
+            return
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_name(f".{path.name}.tmp")
+            tmp.write_text(json.dumps(job.view(), ensure_ascii=False), encoding="utf-8")
+            os.replace(tmp, path)
+        except OSError:
+            pass  # the run stays readable from memory until the next restart
 
     def _run(self, job: Job) -> None:
         job.status, job.started_at = "running", _now()
@@ -195,6 +287,7 @@ class Runner:
                 tail = (proc.stderr or proc.stdout).strip().splitlines()[-5:]
                 job.error = "\n".join(tail) or f"the orchestrator exited with code {proc.returncode} and no output"
         job.status, job.finished_at = ("completed" if job.result is not None else "failed"), _now()
+        self._save(job)
 
     def close(self) -> None:
         self.pool.shutdown(wait=False, cancel_futures=True)
@@ -211,13 +304,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app = FastAPI(title="Helios Collective API", version=__version__, lifespan=lifespan)
     app.state.runner = runner
+    places, climate_places = known_places(settings)
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(_: Request, exc: RequestValidationError) -> JSONResponse:
+        return JSONResponse(status_code=422, content={"detail": plain_errors(list(exc.errors()))})
 
     @app.get("/health")
     def health() -> dict[str, Any]:
         return {"status": "ok", "service": "helios-api", "version": __version__,
                 "offline_fixtures": {"climate": bool(settings.climate_fixtures),
                                      "scholarly": bool(settings.scholarly_fixtures)},
-                "locales": [code for code in available_locales() if code != "en"]}
+                "locales": [code for code in available_locales() if code != "en"],
+                # Places the gazetteer can resolve, and (offline only) those with recorded climate data.
+                "places": places, "offline_climate_places": climate_places}
 
     @app.post("/inquiry", status_code=202)
     def post_inquiry(request: InquiryRequest) -> dict[str, Any]:
@@ -225,11 +325,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get("/inquiry/{run_id}")
     def get_inquiry(run_id: str) -> dict[str, Any]:
-        job = runner.get(run_id)
-        if job is None:
-            raise HTTPException(status_code=404, detail=f"no inquiry {run_id!r} on this server (status is kept in "
-                                                        "memory until the server restarts)")
-        return job.view()
+        view = runner.get(run_id)
+        if view is None:
+            raise HTTPException(status_code=404, detail=f"No inquiry {run_id} was found on this server.")
+        return view
 
     if settings.web_dir is not None and settings.web_dir.is_dir():
         app.mount("/", StaticFiles(directory=settings.web_dir, html=True), name="web")

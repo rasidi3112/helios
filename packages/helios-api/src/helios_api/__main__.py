@@ -26,13 +26,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--payloads", default=None, help="payload directory (default: the CLI's, "
                                                          "$HELIOS_PAYLOAD_DIR or .helios/payloads)")
     parser.add_argument("--web-dir", type=Path, default=DEFAULT_WEB_DIR, help="static UI directory (default: web/)")
+    parser.add_argument("--runs-dir", type=Path, default=ENV.get("HELIOS_API_RUNS_DIR"),
+                        help="where finished runs are saved, so run links work after a restart (default: "
+                             "$HELIOS_API_RUNS_DIR, else api-runs/ next to the payload directory)")
     parser.add_argument("--timeout", type=float, default=300.0, help="seconds one inquiry may take (default: 300)")
     args = parser.parse_args(argv)
 
     import uvicorn
 
+    payload_dir = Path(args.payloads or ENV.get("HELIOS_PAYLOAD_DIR") or ".helios/payloads")
+    runs_dir = Path(args.runs_dir) if args.runs_dir else payload_dir.parent / "api-runs"
     settings = Settings(climate_fixtures=args.climate_fixtures, scholarly_fixtures=args.scholarly_fixtures,
-                        db=args.db, payloads=args.payloads, web_dir=args.web_dir, timeout_s=args.timeout)
+                        db=args.db, payloads=args.payloads, web_dir=args.web_dir, runs_dir=runs_dir,
+                        timeout_s=args.timeout)
     if not args.web_dir.is_dir():
         print(f"note: {args.web_dir} not found; serving the API only", file=sys.stderr)
     uvicorn.run(create_app(settings), host=args.host, port=args.port)

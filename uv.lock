@@ -148,7 +148,9 @@ version = "0.1.0"
 source = { editable = "packages/helios-api" }
 dependencies = [
     { name = "fastapi" },
+    { name = "helios-climate" },
     { name = "helios-core" },
+    { name = "helios-geo" },
     { name = "helios-l10n" },
     { name = "helios-orchestrator" },
     { name = "httpx" },
@@ -158,7 +160,9 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.115" },
+    { name = "helios-climate", editable = "servers/climate" },
     { name = "helios-core", editable = "packages/helios-core" },
+    { name = "helios-geo", editable = "servers/geo" },
     { name = "helios-l10n", editable = "packages/helios-l10n" },
     { name = "helios-orchestrator", editable = "packages/helios-orchestrator" },
     { name = "httpx", specifier = ">=0.27" },
