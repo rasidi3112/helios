@@ -90,7 +90,7 @@ def test_an_offline_inquiry_with_debate_and_thai_brief(client, settings):
 
 def test_a_place_without_recorded_climate_data_is_partly_answered_not_complete(tmp_path, monkeypatch):
     # The recorded set covers the whole gazetteer. Drop Bangkok's file so this still checks a gap.
-    monkeypatch.setenv("PYTHONPATH", os.pathsepapi.pySRC_DIRS))
+    monkeypatch.setenv("PYTHONPATH", os.pathsep.join(SRC_DIRS))
     climate = tmp_path / "climate"
     shutil.copytree(CLIMATE_FIXTURES, climate)
     bangkok = climate / "climatology_13.7563_100.5018.json"
