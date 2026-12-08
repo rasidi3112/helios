@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 import threading
@@ -35,7 +36,7 @@ from helios_core.mcp_server import ToolError
 from helios_geo import Gazetteer
 from helios_l10n import available_locales
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 DEFAULT_WEB_DIR = Path(os.environ.get("HELIOS_WEB_DIR") or Path(__file__).resolve().parents[4] / "web")
 DebateMode = Literal["off", "material", "all"]
 RUN_ID = re.compile(r"run_[0-9A-HJKMNP-TV-Z]{26}")
@@ -117,7 +118,39 @@ def command(settings: Settings, job: Job) -> list[str]:
     return [*cmd, "--", job.question]
 
 
-def summarize(data: dict[str, Any]) -> dict[str, Any]:
+def _stores(settings: Settings) -> tuple[str, str, str]:
+    """Ledger URL, world-store URL and payload directory the CLI used for this API process.
+
+    These match `helios_orchestrator`'s own defaults: an explicit API setting wins, otherwise the
+    same environment variables, otherwise `.helios/`. The world store follows `HELIOS_WORLD_DB_URL`
+    when that is set, and otherwise the ledger URL, which is what `--world-db` does.
+    """
+    db = settings.db or os.environ.get("HELIOS_DATABASE_URL", "sqlite:///.helios/ledger.sqlite")
+    payloads = settings.payloads or os.environ.get("HELIOS_PAYLOAD_DIR", ".helios/payloads")
+    world_db = os.environ.get("HELIOS_WORLD_DB_URL") or db
+    return db, world_db, payloads
+
+
+def audit_commands(data: dict[str, Any], settings: Settings) -> list[str]:
+    """Shell commands that audit this run, the same ones the CLI prints, with the stores it wrote to."""
+    run_id = data.get("run_id")
+    if not isinstance(run_id, str) or not run_id:
+        return []
+    db, world_db, payloads = _stores(settings)
+    commands = ["python -m helios_prov verify "
+                + " ".join((shlex.quote(run_id), "--db", shlex.quote(db), "--payloads", shlex.quote(payloads)))]
+    world, branch, head = data.get("world"), data.get("branch"), data.get("head_commit")
+    if isinstance(world, str) and world and isinstance(branch, str) and branch:
+        commands.append("python -m helios_world --db " + shlex.quote(world_db)
+                        + f" verify {shlex.quote(world)} --ref {shlex.quote(branch)}")
+    if isinstance(world, str) and world and isinstance(head, str) and head:
+        hex12 = head.split(":", 1)[-1][:12]
+        commands.append("python -m helios_world --db " + shlex.quote(world_db)
+                        + f" show {shlex.quote(world)} --ref {shlex.quote(hex12)}")
+    return commands
+
+
+def summarize(data: dict[str, Any], settings: Settings | None = None) -> dict[str, Any]:
     """The parts of the CLI's InquiryResult JSON that the UI shows."""
     deliverables = data.get("deliverables") or {}
     locale = data.get("locale")
@@ -158,6 +191,8 @@ def summarize(data: dict[str, Any]) -> dict[str, Any]:
         "planner": data.get("planner"),
         "gaps": data.get("gaps") or [],
         "errors": data.get("errors") or [],
+        # Commands a person can paste to check this run. Empty when the CLI returned no run id.
+        "audit": audit_commands(data, settings or Settings()),
     }
 
 
@@ -282,7 +317,7 @@ class Runner:
         else:
             job.exit_code = proc.returncode
             try:
-                job.result = summarize(json.loads(proc.stdout))
+                job.result = summarize(json.loads(proc.stdout), self.settings)
             except (ValueError, AttributeError):
                 tail = (proc.stderr or proc.stdout).strip().splitlines()[-5:]
                 job.error = "\n".join(tail) or f"the orchestrator exited with code {proc.returncode} and no output"

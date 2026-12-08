@@ -17,11 +17,11 @@ The test suite has **219 tests**. Two of them need a live PostgreSQL (`HELIOS_TE
 
 ## Known limitations
 
-- **Docker Compose is checked offline only.** CI builds the image and runs the stack, the web service included, from the recorded responses. The live NASA POWER and OpenAlex path has not been run in Docker.
-- **Model paths are tested with stand-ins only.** Every model-backed option is covered by tests with scripted models, not live calls: the model-written brief, the citation second opinion, the model debater and model translation.
-- **The Thai wording needs review** by native-speaking practitioners before real use. Corrections go in `locales/th-TH/`.
+- **Docker Compose is checked offline in CI.** CI builds the image and runs the stack, the web service included, from the recorded responses. A live NASA POWER and OpenAlex inquiry has been run once in Compose, on 8 December 2026; see [live checks](docs/live-checks.md). That run is not part of CI.
+- **Model paths are tested with stand-ins only.** Every model-backed option is covered by tests with scripted models, not live calls: the model-written brief, the citation second opinion, the model debater and model translation. A live-model check on 8 December 2026 did not run, because no model API key was available.
+- **The Thai wording needs review** by native-speaking practitioners before real use. Corrections to briefs go in `locales/th-TH/`. The page labels added in v0.4.0 are in `web/app.js`.
 - **Live data is metered.** OpenAlex searches without a key share a small daily allowance and can be rate-limited (HTTP 429); the run then records a gap. The tests use recorded responses only.
-- **The fixture data is small.** The gazetteer is a hand-entered sample of twelve places with approximate boundaries, and recorded climate data covers Khon Kaen and Vientiane.
+- **The fixture data is small.** The gazetteer is a hand-entered sample of twelve places with approximate boundaries. Recorded climate data covers all twelve. The boundaries are still approximate, and the scholarly fixtures still cover only the Khon Kaen and Vientiane literature examples.
 - **The checks are mechanical.** The citation verifier and the localization checker test presence: numbers, quotes, months, ids, hedge words. A number that also appears elsewhere in a source still passes, and a subtly reworded condition is not caught.
 - **Templates are coupled.** The debate rules and Thai sentence templates are written against the inquiry's claim templates. If an English template changes, the matching rule stops applying or the Thai sentence stays in English; the tests catch this.
 

@@ -22,6 +22,20 @@ def call(server, tool, args):
     return server.handle(request(1, "tools/call", {**META, "name": tool, "arguments": args}))["result"]
 
 
+def test_every_gazetteer_place_has_recorded_climatology():
+    from helios_climate.server import parse_climatology
+    from helios_geo import Gazetteer
+
+    client = PowerClient(fixtures_dir=FIXTURES)
+    areas = Gazetteer.load().areas
+    assert len(areas) == 12
+    for area in areas:
+        data, origin = client.climatology(area["point"]["lat"], area["point"]["lon"])
+        parsed = parse_climatology(data, origin)
+        assert parsed["origin"] == "fixture" and len(parsed["months"]) == 12
+        assert parsed["period"] and parsed["annual"]["precip_mm_day"] != -999
+
+
 def test_monthly_climatology_from_recorded_power_data():
     server = recorded_server()
     tools = {t["name"]: t for t in server.handle(request(1, "tools/list", META))["result"]["tools"]}

@@ -85,7 +85,7 @@ All of these are in ADR-004; the main ones:
 | Climate values | For each area's representative point, not areal averages |
 | Event types | New: `branch.forked`, `deliverable.rendered` |
 | Gateway policy | Now `read-only-v2`, which adds resource-URI prefixes to grants |
-| Data | Fixture gazetteer; recorded real NASA POWER responses for Khon Kaen and Vientiane serve as offline test data |
+| Data | Fixture gazetteer; recorded real NASA POWER responses for every sample place serve as offline test data |
 
 ## Out of scope (by design)
 

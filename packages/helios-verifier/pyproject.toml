@@ -1,6 +1,6 @@
 [project]
 name = "helios-verifier"
-version = "0.3.0"
+version = "0.4.0"
 description = "Citation Verifier: checks that a claim's cited evidence supports its statement"
 requires-python = ">=3.12"
 dependencies = ["helios-core", "helios-prov", "helios-world", "helios-models", "jsonschema>=4.21"]

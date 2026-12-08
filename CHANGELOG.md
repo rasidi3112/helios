@@ -4,6 +4,23 @@ Notable changes to Helios Collective. The format follows [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-08
+
+### Added
+
+- **Web UI:**
+  - a copy button on the run id and on each audit command for that run;
+  - the Thai locale option ticks itself when the question is written in Thai;
+  - Thai labels for the page, with an EN / ไทย switch. Writing Thai, ticking Thai locale, or opening a Thai run switches the page to Thai;
+  - an example question in Thai.
+- **HTTP API:** a finished result includes `audit`, the `helios_prov verify` and `helios_world` commands for that run, with the ledger and payload paths the run used.
+- **Offline climate data:** recorded NASA POWER climatology for every place in the sample gazetteer. Previously only Khon Kaen and Vientiane had a recorded response. The ten new files were recorded on 2026-12-08 from the same POWER Climatology API (v2.10.2).
+- **Live check:** [docs/live-checks.md](docs/live-checks.md) records one Compose inquiry that called live NASA POWER and OpenAlex on 8 December 2026. The model-backed options were not run; no model API key was available.
+
+### Changed
+
+- In offline mode, when recorded climate data covers every known place, the page says so instead of listing them as the only covered places.
+
 ## [0.3.0] - 2026-12-07
 
 ### Added
@@ -85,7 +102,8 @@ First public release.
 - **Localization:** Thai briefs (`th-TH`) with sentence-level invariant checks.
 - **Packaging:** a Dockerfile and Compose stack, untested in this release.
 
-[Unreleased]: https://github.com/rasidi3112/helios/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/rasidi3112/helios/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/rasidi3112/helios/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/rasidi3112/helios/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/rasidi3112/helios/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/rasidi3112/helios/compare/v0.1.0...v0.2.0
