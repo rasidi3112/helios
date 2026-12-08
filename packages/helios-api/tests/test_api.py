@@ -1,4 +1,5 @@
 import os
+import shutil
 import time
 import tomllib
 from pathlib import Path
@@ -7,7 +8,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 from helios_api import Settings, __version__, create_app
-from helios_api.app import Job, command
+from helios_api.app import Job, audit_commands, command
+from helios_geo import Gazetteer
 
 REPO = Path(__file__).resolve().parents[3]
 CLIMATE_FIXTURES = REPO / "servers/climate/tests/fixtures"
@@ -46,8 +48,9 @@ def test_health_reports_offline_fixtures_and_locales(client):
     assert body["offline_fixtures"] == {"climate": True, "scholarly": True}
     assert "th-TH" in body["locales"]
     # The UI names these: every gazetteer place, and the ones with recorded climate data.
-    assert {"Khon Kaen", "Vientiane", "Bangkok"} <= set(body["places"])
-    assert body["offline_climate_places"] == ["Khon Kaen", "Vientiane"]
+    names = [area["name"] for area in Gazetteer.load().areas]
+    assert body["places"] == names
+    assert body["offline_climate_places"] == names
 
 
 def test_live_mode_reports_no_offline_climate_places(tmp_path):
@@ -57,7 +60,7 @@ def test_live_mode_reports_no_offline_climate_places(tmp_path):
     assert body["offline_climate_places"] is None and "Khon Kaen" in body["places"]
 
 
-def test_an_offline_inquiry_with_debate_and_thai_brief(client):
+def test_an_offline_inquiry_with_debate_and_thai_brief(client, settings):
     posted = client.post("/inquiry", json={"question": "When is the rainy season in Khon Kaen?", "debate": True,
                                            "locale": "th-TH"})
     assert posted.status_code == 202
@@ -77,12 +80,28 @@ def test_an_offline_inquiry_with_debate_and_thai_brief(client):
     assert r["provenance"]["verified"] is True and r["provenance"]["events"] > 0
     assert r["provenance"]["branch"] == f"runs/{run_id}"
     assert r["complete"] is True and r["questions"]["answered"] == r["questions"]["total"] == 3
+    head = r["provenance"]["head_commit"].split(":", 1)[1][:12]
+    assert r["audit"] == [
+        f"python -m helios_prov verify {run_id} --db {settings.db} --payloads {settings.payloads}",
+        f"python -m helios_world --db {settings.db} verify helios-demo --ref runs/{run_id}",
+        f"python -m helios_world --db {settings.db} show helios-demo --ref {head}",
+    ]
 
 
-def test_a_place_without_recorded_climate_data_is_partly_answered_not_complete(client):
-    # Bangkok is in the gazetteer, but the offline fixtures hold no NASA POWER response for it.
-    run_id = client.post("/inquiry", json={"question": "When is the rainy season in Bangkok?"}).json()["run_id"]
-    r = wait(client, run_id)["result"]
+def test_a_place_without_recorded_climate_data_is_partly_answered_not_complete(tmp_path, monkeypatch):
+    # The recorded set covers the whole gazetteer. Drop Bangkok's file so this still checks a gap.
+    monkeypatch.setenv("PYTHONPATH", os.pathsep.join(SRC_DIRS))
+    climate = tmp_path / "climate"
+    shutil.copytree(CLIMATE_FIXTURES, climate)
+    bangkok = climate / "climatology_13.7563_100.5018.json"
+    assert bangkok.is_file()
+    bangkok.unlink()
+    settings = Settings(climate_fixtures=str(climate), scholarly_fixtures=str(SCHOLARLY_FIXTURES),
+                        db=f"sqlite:///{tmp_path / 'helios.sqlite'}", payloads=str(tmp_path / "payloads"),
+                        web_dir=None, runs_dir=tmp_path / "api-runs", timeout_s=120)
+    with TestClient(create_app(settings)) as client:
+        run_id = client.post("/inquiry", json={"question": "When is the rainy season in Bangkok?"}).json()["run_id"]
+        r = wait(client, run_id)["result"]
     assert r["outcome"] == "completed" and r["ok"] is True  # the run itself finished and verifies
     assert r["complete"] is False
     statuses = {q["id"]: q["status"] for q in r["questions"]["items"]}
@@ -98,11 +117,27 @@ def test_without_options_there_is_no_debate_and_no_localized_brief(client):
     assert r["debate"]["verdicts"]["not_debated"] == r["claims"]["total"]
 
 
-def test_a_question_without_a_known_place_is_reported_not_crashed(client):
+def test_a_question_without_a_known_place_is_reported_not_crashed(client, settings):
     run_id = client.post("/inquiry", json={"question": "When is the rainy season on Atlantis?"}).json()["run_id"]
     job = wait(client, run_id)
     assert job["status"] == "completed" and job["exit_code"] == 2
     assert job["result"]["outcome"] == "no_places" and job["result"]["ok"] is False
+    assert job["result"]["audit"] == [
+        f"python -m helios_prov verify {run_id} --db {settings.db} --payloads {settings.payloads}",
+    ]
+
+
+def test_audit_commands_quote_store_paths():
+    data = {"run_id": "run_01M8WX45RYSW4H98S515W9W1A2", "world": "helios-demo",
+            "branch": "runs/run_01M8WX45RYSW4H98S515W9W1A2", "head_commit": "sha256:abcdef1234567890"}
+    settings = Settings(db="sqlite:////tmp/my ledger.sqlite", payloads="/tmp/my payloads")
+    prov, verify, show = audit_commands(data, settings)
+    assert prov == ("python -m helios_prov verify run_01M8WX45RYSW4H98S515W9W1A2 "
+                    "--db 'sqlite:////tmp/my ledger.sqlite' --payloads '/tmp/my payloads'")
+    assert verify == ("python -m helios_world --db 'sqlite:////tmp/my ledger.sqlite' "
+                      "verify helios-demo --ref runs/run_01M8WX45RYSW4H98S515W9W1A2")
+    assert show == ("python -m helios_world --db 'sqlite:////tmp/my ledger.sqlite' "
+                    "show helios-demo --ref abcdef123456")
 
 
 @pytest.mark.parametrize("body", [
@@ -153,7 +188,11 @@ def test_saved_runs_are_only_read_for_well_formed_run_ids(settings, client):
 def test_the_web_ui_is_served(client):
     page = client.get("/")
     assert page.status_code == 200 and "Helios Collective" in page.text
-    assert client.get("/app.js").status_code == 200 and client.get("/style.css").status_code == 200
+    assert 'id="lang-th"' in page.text and 'data-i18n="thaiOption"' in page.text
+    script = client.get("/app.js")
+    assert script.status_code == 200 and r"[\u0E00-\u0E7F]" in script.text
+    assert "navigator.clipboard" in script.text and "ภาษาไทย" in script.text
+    assert client.get("/style.css").status_code == 200
 
 
 def test_the_question_cannot_be_read_as_a_cli_option():

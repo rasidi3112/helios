@@ -169,14 +169,14 @@ A small web page and HTTP API for inquiries. It runs offline from the recorded r
 make web
 ```
 
-Then open http://127.0.0.1:8000, type a question, tick **Enable debate** or **Thai locale** if you want them, and press **Run inquiry**. The page shows whether every research question was answered, the brief (English, and Thai when asked), the places, the claims with their verification and debate verdicts, and whether the provenance chain verified.
+Then open http://127.0.0.1:8000, type a question, tick **Enable debate** or **Thai locale** if you want them, and press **Run inquiry**. A question written in Thai ticks **Thai locale** itself, and the page labels switch to Thai (the **EN** / **ไทย** switch does the same). The page shows whether every research question was answered, the brief (English, and Thai when asked), the places, the claims with their verification and debate verdicts, and whether the provenance chain verified. Copy buttons sit on the run id and on the audit commands for that run.
 
 The API (`packages/helios-api`) runs each inquiry as `python -m helios_orchestrator inquiry --json`, the same path as the CLI, one at a time:
 
 | Endpoint | What it does |
 |---|---|
 | `POST /inquiry` | Starts a run. Body: `{"question": "…", "debate": true, "locale": "th-TH"}`; `debate` and `locale` are optional. Returns `202` with the `run_id`. |
-| `GET /inquiry/{run_id}` | Status (`queued`, `running`, `completed`, `failed`) and, when done, the brief, which research questions were answered, the claims summary, debate verdicts and provenance check. |
+| `GET /inquiry/{run_id}` | Status (`queued`, `running`, `completed`, `failed`) and, when done, the brief, which research questions were answered, the claims summary, debate verdicts, the provenance check, and `audit` (the commands that check that run). |
 | `GET /health` | Liveness, whether offline fixtures are on, the available locales, the places Helios knows, and (offline) the places with recorded climate data. |
 
 Runs are stored in the ledger and world store as usual (`.helios/`, or `HELIOS_DATABASE_URL` and `HELIOS_PAYLOAD_DIR`).
@@ -281,7 +281,7 @@ The repository is a uv workspace: `packages/*` and `servers/*` are its members, 
 
 The long-term direction comes from [DESIGN.md](DESIGN.md). [STATUS.md](STATUS.md) tracks in detail what is implemented and its known limitations. Items under *Current status* are released. Everything after that is planned and not yet started. None of it has a date, and the later stages depend on contributors and partners.
 
-### Current status (v0.3.0)
+### Current status (v0.4.0)
 
 Released and covered by the test suite:
 - a hash-chained provenance ledger, a payload store, and audit CLIs;
@@ -294,24 +294,20 @@ Released and covered by the test suite:
 - a keyword research planner and the inquiry path;
 - a citation verifier, a template-based debate with refinement, and rule-based verdicts;
 - Thai briefs (`th-TH`) with sentence-level invariant checks;
-- a small web UI and HTTP API (`make web`), with plain error messages and saved results that survive a restart;
+- a small web UI and HTTP API (`make web`), with plain error messages, saved results that survive a restart, copy buttons for the run id and the audit commands, a Thai locale option that ticks itself when the question is written in Thai, and Thai labels for the page;
+- recorded NASA POWER climatology for every place in the sample gazetteer, so offline demos are not limited to Khon Kaen and Vientiane;
 - CI on Python 3.12 and 3.13, plus the PostgreSQL tests and an offline end-to-end check of the Docker Compose stack;
+- one live Compose inquiry against NASA POWER and OpenAlex, recorded in [docs/live-checks.md](docs/live-checks.md) (CI itself still runs the stack offline);
 - a contributing guide, a guide to writing MCP servers, issue templates and a changelog.
 
 Not yet verified:
-- **Live data in Docker:** CI runs the Compose stack offline only; the live NASA POWER and OpenAlex path has not been run in Docker.
-- **Models:** the model-backed options have been tested only with scripted stand-ins.
-- **Thai wording:** it has not been reviewed by native speakers.
+- **Models:** the model-backed options have been tested only with scripted stand-ins. A live check on 8 December 2026 did not run, because no model API key was available. See [docs/live-checks.md](docs/live-checks.md).
+- **Thai wording:** it has not been reviewed by native speakers. That includes the new page labels in `web/app.js`.
 
 ### Near term (next releases)
 
 Small, concrete work, mostly from the known limitations and from hands-on testing of the web UI:
-- **Web UI:**
-  - copy buttons for the run id and the audit commands;
-  - the Thai option ticks itself when a question is written in Thai;
-  - Thai labels for the page itself.
-- **Live checks:** run the Compose stack once with live NASA POWER and OpenAlex data, and the model-backed options once against a live model, and record the results.
-- **Offline data:** recorded climate data for more of the gazetteer places, so offline demos cover more than Khon Kaen and Vientiane.
+- **Live model check:** run the model-backed options once against a live model, and record the result next to the Compose check in [docs/live-checks.md](docs/live-checks.md).
 
 ### Mid term
 
@@ -371,7 +367,8 @@ Some things are deliberately out of scope, for example tools that act on externa
   - [debate](docs/debate.md);
   - [refinement and verdicts](docs/refinement.md);
   - [localization](docs/localization.md);
-  - [writing and registering an MCP server](docs/mcp-servers.md).
+  - [writing and registering an MCP server](docs/mcp-servers.md);
+  - [live checks](docs/live-checks.md).
 - **[docs/adr](docs/adr):** architecture decision records.
 
 ## License

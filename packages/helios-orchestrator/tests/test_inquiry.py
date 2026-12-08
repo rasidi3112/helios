@@ -42,13 +42,13 @@ class CitingAdapter:
                              usage=TokenUsage(input_tokens=800, output_tokens=120), raw={"text": text})
 
 
-def setup(adapter=None, scholarly=False):
+def setup(adapter=None, scholarly=False, climate_fixtures=FIXTURES):
     ledger, payloads = InMemoryLedger(), InMemoryPayloadStore()
     store = WorldStore.sqlite(":memory:", ledger=ledger, payloads=payloads)
     gateway = McpGateway(ledger=ledger, payloads=payloads, signer=GrantSigner(b"i" * 32))
     gateway.add_server(ServerConfig(alias="geo", transport="inprocess", handler=build_geo_server().handle))
     gateway.add_server(ServerConfig(alias="climate", transport="inprocess",
-                                    handler=build_climate_server(PowerClient(fixtures_dir=FIXTURES)).handle))
+                                    handler=build_climate_server(PowerClient(fixtures_dir=climate_fixtures)).handle))
     if scholarly:
         openalex = OpenAlexClient(fixtures_dir=SCHOLARLY_FIXTURES if scholarly is True else scholarly)
         gateway.add_server(ServerConfig(alias="scholarly", transport="inprocess",
@@ -141,8 +141,12 @@ def test_unknown_places_stop_before_the_world_is_touched():
     assert not ctx["world_store"].has_world("helios-demo")
 
 
-def test_tool_failures_become_recorded_gaps():
-    ctx = setup()
+def test_tool_failures_become_recorded_gaps(tmp_path):
+    # The recorded set covers Bangkok. Remove that one file so a missing response is still a gap.
+    climate = tmp_path / "climate"
+    shutil.copytree(FIXTURES, climate)
+    (climate / "climatology_13.7563_100.5018.json").unlink()
+    ctx = setup(climate_fixtures=climate)
     r = run_inquiry(InquirySpec(question="What is the climate like?", geography=["Bangkok"]), **ctx)
     assert r.status == "completed" and r.chain_ok and r.world_ok
     assert [(o.kind, o.status) for o in r.questions] == [("location", "answered"), ("climate_normals", "failed")]

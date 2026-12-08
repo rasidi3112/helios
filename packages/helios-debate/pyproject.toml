@@ -1,6 +1,6 @@
 [project]
 name = "helios-debate"
-version = "0.3.0"
+version = "0.4.0"
 description = "Debate engine: template proponent and critic, citation-checked arguments, rule-based verdicts"
 requires-python = ">=3.12"
 dependencies = ["helios-core", "helios-prov", "helios-models", "helios-world", "helios-verifier", "helios-climate",

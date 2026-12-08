@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 
 [manifest]
@@ -144,7 +144,7 @@ wheels = [
 
 [[package]]
 name = "helios-api"
-version = "0.3.0"
+version = "0.4.0"
 source = { editable = "packages/helios-api" }
 dependencies = [
     { name = "fastapi" },
@@ -171,7 +171,7 @@ requires-dist = [
 
 [[package]]
 name = "helios-climate"
-version = "0.3.0"
+version = "0.4.0"
 source = { editable = "servers/climate" }
 dependencies = [
     { name = "helios-core" },
@@ -188,7 +188,7 @@ requires-dist = [
 
 [[package]]
 name = "helios-collective"
-version = "0.3.0"
+version = "0.4.0"
 source = { virtual = "." }
 dependencies = [
     { name = "helios-api" },
@@ -233,7 +233,7 @@ dev = [{ name = "pytest", specifier = ">=8" }]
 
 [[package]]
 name = "helios-core"
-version = "0.3.0"
+version = "0.4.0"
 source = { editable = "packages/helios-core" }
 dependencies = [
     { name = "jsonschema" },
@@ -244,7 +244,7 @@ requires-dist = [{ name = "jsonschema", specifier = ">=4.21" }]
 
 [[package]]
 name = "helios-debate"
-version = "0.3.0"
+version = "0.4.0"
 source = { editable = "packages/helios-debate" }
 dependencies = [
     { name = "helios-climate" },
@@ -269,7 +269,7 @@ requires-dist = [
 
 [[package]]
 name = "helios-gateway"
-version = "0.3.0"
+version = "0.4.0"
 source = { editable = "packages/helios-gateway" }
 dependencies = [
     { name = "helios-core" },
@@ -290,7 +290,7 @@ requires-dist = [
 
 [[package]]
 name = "helios-geo"
-version = "0.3.0"
+version = "0.4.0"
 source = { editable = "servers/geo" }
 dependencies = [
     { name = "helios-core" },
@@ -305,7 +305,7 @@ requires-dist = [
 
 [[package]]
 name = "helios-l10n"
-version = "0.3.0"
+version = "0.4.0"
 source = { editable = "packages/helios-l10n" }
 dependencies = [
     { name = "helios-core" },
@@ -326,7 +326,7 @@ requires-dist = [
 
 [[package]]
 name = "helios-models"
-version = "0.3.0"
+version = "0.4.0"
 source = { editable = "packages/helios-models" }
 dependencies = [
     { name = "anthropic" },
@@ -347,7 +347,7 @@ requires-dist = [
 
 [[package]]
 name = "helios-orchestrator"
-version = "0.3.0"
+version = "0.4.0"
 source = { editable = "packages/helios-orchestrator" }
 dependencies = [
     { name = "helios-climate" },
@@ -380,7 +380,7 @@ requires-dist = [
 
 [[package]]
 name = "helios-prov"
-version = "0.3.0"
+version = "0.4.0"
 source = { editable = "packages/helios-prov" }
 dependencies = [
     { name = "helios-core" },
@@ -402,7 +402,7 @@ provides-extras = ["postgres"]
 
 [[package]]
 name = "helios-scholarly"
-version = "0.3.0"
+version = "0.4.0"
 source = { editable = "servers/scholarly" }
 dependencies = [
     { name = "helios-core" },
@@ -419,7 +419,7 @@ requires-dist = [
 
 [[package]]
 name = "helios-verifier"
-version = "0.3.0"
+version = "0.4.0"
 source = { editable = "packages/helios-verifier" }
 dependencies = [
     { name = "helios-core" },
@@ -440,7 +440,7 @@ requires-dist = [
 
 [[package]]
 name = "helios-world"
-version = "0.3.0"
+version = "0.4.0"
 source = { editable = "packages/helios-world" }
 dependencies = [
     { name = "helios-core" },
