@@ -1,6 +1,6 @@
 [project]
 name = "helios-collective"
-version = "0.5.0"
+version = "0.6.0"
 description = "Helios Collective monorepo"
 requires-python = ">=3.12"
 dependencies = [
