@@ -16,6 +16,7 @@ members = [
     "helios-orchestrator",
     "helios-prov",
     "helios-scholarly",
+    "helios-stats",
     "helios-verifier",
     "helios-world",
 ]
@@ -202,6 +203,7 @@ dependencies = [
     { name = "helios-orchestrator" },
     { name = "helios-prov" },
     { name = "helios-scholarly" },
+    { name = "helios-stats" },
     { name = "helios-verifier" },
     { name = "helios-world" },
 ]
@@ -224,6 +226,7 @@ requires-dist = [
     { name = "helios-orchestrator", editable = "packages/helios-orchestrator" },
     { name = "helios-prov", editable = "packages/helios-prov" },
     { name = "helios-scholarly", editable = "servers/scholarly" },
+    { name = "helios-stats", editable = "servers/stats" },
     { name = "helios-verifier", editable = "packages/helios-verifier" },
     { name = "helios-world", editable = "packages/helios-world" },
 ]
@@ -359,6 +362,7 @@ dependencies = [
     { name = "helios-models" },
     { name = "helios-prov" },
     { name = "helios-scholarly" },
+    { name = "helios-stats" },
     { name = "helios-verifier" },
     { name = "helios-world" },
 ]
@@ -374,6 +378,7 @@ requires-dist = [
     { name = "helios-models", editable = "packages/helios-models" },
     { name = "helios-prov", editable = "packages/helios-prov" },
     { name = "helios-scholarly", editable = "servers/scholarly" },
+    { name = "helios-stats", editable = "servers/stats" },
     { name = "helios-verifier", editable = "packages/helios-verifier" },
     { name = "helios-world", editable = "packages/helios-world" },
 ]
@@ -404,6 +409,23 @@ provides-extras = ["postgres"]
 name = "helios-scholarly"
 version = "0.4.0"
 source = { editable = "servers/scholarly" }
+dependencies = [
+    { name = "helios-core" },
+    { name = "httpx" },
+    { name = "jsonschema" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "helios-core", editable = "packages/helios-core" },
+    { name = "httpx", specifier = ">=0.27" },
+    { name = "jsonschema", specifier = ">=4.21" },
+]
+
+[[package]]
+name = "helios-stats"
+version = "0.4.0"
+source = { editable = "servers/stats" }
 dependencies = [
     { name = "helios-core" },
     { name = "httpx" },

@@ -4,7 +4,7 @@ version = "0.4.0"
 description = "Orchestrator: place lookup and inquiries, fully recorded in provenance"
 requires-python = ">=3.12"
 dependencies = ["helios-core", "helios-prov", "helios-models", "helios-gateway", "helios-world", "helios-verifier", "helios-debate", "helios-l10n",
-                "helios-geo", "helios-climate", "helios-scholarly"]
+                "helios-geo", "helios-climate", "helios-scholarly", "helios-stats"]
 
 [build-system]
 requires = ["hatchling>=1.25"]
@@ -25,3 +25,4 @@ helios-l10n = { workspace = true }
 helios-geo = { workspace = true }
 helios-climate = { workspace = true }
 helios-scholarly = { workspace = true }
+helios-stats = { workspace = true }

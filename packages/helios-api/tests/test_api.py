@@ -14,6 +14,7 @@ from helios_geo import Gazetteer
 REPO = Path(__file__).resolve().parents[3]
 CLIMATE_FIXTURES = REPO / "servers/climate/tests/fixtures"
 SCHOLARLY_FIXTURES = REPO / "servers/scholarly/tests/fixtures"
+STATS_FIXTURES = REPO / "servers/stats/tests/fixtures"
 SRC_DIRS = sorted(str(p) for p in (*REPO.glob("packages/*/src"), *REPO.glob("servers/*/src")))
 
 
@@ -22,6 +23,7 @@ def settings(tmp_path, monkeypatch):
     # The API runs the CLI in a child process; give it the sources like the CLI tests do.
     monkeypatch.setenv("PYTHONPATH", os.pathsep.join(SRC_DIRS))
     return Settings(climate_fixtures=str(CLIMATE_FIXTURES), scholarly_fixtures=str(SCHOLARLY_FIXTURES),
+                    stats_fixtures=str(STATS_FIXTURES),
                     db=f"sqlite:///{tmp_path / 'helios.sqlite'}", payloads=str(tmp_path / "payloads"),
                     web_dir=REPO / "web", runs_dir=tmp_path / "api-runs", timeout_s=120)
 
@@ -45,7 +47,7 @@ def wait(client, run_id, timeout=120):
 def test_health_reports_offline_fixtures_and_locales(client):
     body = client.get("/health").json()
     assert body["status"] == "ok" and body["service"] == "helios-api"
-    assert body["offline_fixtures"] == {"climate": True, "scholarly": True}
+    assert body["offline_fixtures"] == {"climate": True, "scholarly": True, "stats": True}
     assert "th-TH" in body["locales"]
     # The UI names these: every gazetteer place, and the ones with recorded climate data.
     names = [area["name"] for area in Gazetteer.load().areas]
@@ -56,7 +58,7 @@ def test_health_reports_offline_fixtures_and_locales(client):
 def test_live_mode_reports_no_offline_climate_places(tmp_path):
     with TestClient(create_app(Settings(web_dir=None))) as c:
         body = c.get("/health").json()
-    assert body["offline_fixtures"] == {"climate": False, "scholarly": False}
+    assert body["offline_fixtures"] == {"climate": False, "scholarly": False, "stats": False}
     assert body["offline_climate_places"] is None and "Khon Kaen" in body["places"]
 
 
@@ -97,6 +99,7 @@ def test_a_place_without_recorded_climate_data_is_partly_answered_not_complete(t
     assert bangkok.is_file()
     bangkok.unlink()
     settings = Settings(climate_fixtures=str(climate), scholarly_fixtures=str(SCHOLARLY_FIXTURES),
+                        stats_fixtures=str(STATS_FIXTURES),
                         db=f"sqlite:///{tmp_path / 'helios.sqlite'}", payloads=str(tmp_path / "payloads"),
                         web_dir=None, runs_dir=tmp_path / "api-runs", timeout_s=120)
     with TestClient(create_app(settings)) as client:
@@ -192,6 +195,7 @@ def test_the_web_ui_is_served(client):
     script = client.get("/app.js")
     assert script.status_code == 200 and r"[\u0E00-\u0E7F]" in script.text
     assert "navigator.clipboard" in script.text and "ภาษาไทย" in script.text
+    assert "offline_fixtures.stats" in script.text and "What is the population of Khon Kaen?" in page.text
     assert client.get("/style.css").status_code == 200
 
 
@@ -201,10 +205,13 @@ def test_the_question_cannot_be_read_as_a_cli_option():
     cmd = command(Settings(), job)
     assert cmd[-2:] == ["--", "--model claude-opus-5-5 Khon Kaen"]
     assert "--debate=off" in cmd and "--locale=en" in cmd
+    offline = command(Settings(stats_fixtures="/tmp/stats"), job)
+    assert offline[offline.index("--stats-fixtures") + 1] == "/tmp/stats"
+    assert "--stats-fixtures" not in cmd
 
 
 def test_every_package_carries_the_release_version():
     # Release tags are v<version>; the root project and every workspace package share that one version.
     files = [REPO / "pyproject.toml", *REPO.glob("packages/*/pyproject.toml"), *REPO.glob("servers/*/pyproject.toml")]
     versions = {f.parent.name: tomllib.loads(f.read_text(encoding="utf-8"))["project"]["version"] for f in files}
-    assert len(versions) == 14 and set(versions.values()) == {__version__}, versions
+    assert len(versions) == 15 and set(versions.values()) == {__version__}, versions

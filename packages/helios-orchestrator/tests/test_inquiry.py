@@ -23,6 +23,7 @@ from helios_world import WorldStore, build_world_server
 REPO = Path(__file__).resolve().parents[3]
 FIXTURES = REPO / "servers/climate/tests/fixtures"
 SCHOLARLY_FIXTURES = REPO / "servers/scholarly/tests/fixtures"
+STATS_FIXTURES = REPO / "servers/stats/tests/fixtures"
 # Every workspace source directory, so the CLI child process also imports when nothing is installed (the Docker image).
 SRC_DIRS = sorted((*REPO.glob("packages/*/src"), *REPO.glob("servers/*/src")))
 LITERATURE_Q = "What does research say about drought adaptation by rice farmers in Khon Kaen?"
@@ -292,7 +293,8 @@ def test_literature_without_a_scholarly_server_is_a_recorded_gap():
 
 
 def test_cli_inquiry_and_audits(tmp_path):
-    env = {**os.environ, "PYTHONPATH": os.pathsep.join(map(str, SRC_DIRS))}
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(map(str, SRC_DIRS)),
+          "HELIOS_STATS_FIXTURES": str(STATS_FIXTURES)}
     db, pdir = f"sqlite:///{tmp_path / 'helios.sqlite'}", str(tmp_path / "payloads")
     run = subprocess.run(
         [sys.executable, "-m", "helios_orchestrator", "inquiry", "When is the rainy season in Khon Kaen?",
@@ -303,6 +305,7 @@ def test_cli_inquiry_and_audits(tmp_path):
     assert run.returncode == 0, run.stderr
     result = json.loads(run.stdout)
     assert result["status"] == "completed" and len(result["claims"]) == 4
+    assert not any(str(g.get("topic", "")).startswith("server:") for g in result["gaps"])
 
     def cli(*args):
         return subprocess.run([sys.executable, "-m", *args], capture_output=True, text=True, env=env, timeout=60)
@@ -316,7 +319,8 @@ def test_cli_inquiry_and_audits(tmp_path):
 
 
 def test_cli_literature_inquiry_offline(tmp_path):
-    env = {**os.environ, "PYTHONPATH": os.pathsep.join(map(str, SRC_DIRS))}
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(map(str, SRC_DIRS)),
+          "HELIOS_STATS_FIXTURES": str(STATS_FIXTURES)}
     db, pdir = f"sqlite:///{tmp_path / 'helios.sqlite'}", str(tmp_path / "payloads")
     run = subprocess.run(
         [sys.executable, "-m", "helios_orchestrator", "inquiry", LITERATURE_Q, "--climate-fixtures", str(FIXTURES),
@@ -333,7 +337,8 @@ def test_cli_literature_inquiry_offline(tmp_path):
 
 
 def test_cli_debate_offline(tmp_path):
-    env = {**os.environ, "PYTHONPATH": os.pathsep.join(map(str, SRC_DIRS))}
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(map(str, SRC_DIRS)),
+          "HELIOS_STATS_FIXTURES": str(STATS_FIXTURES)}
     db, pdir = f"sqlite:///{tmp_path / 'helios.sqlite'}", str(tmp_path / "payloads")
     run = subprocess.run(
         [sys.executable, "-m", "helios_orchestrator", "inquiry", "Compare the rainy seasons in Khon Kaen and Vientiane.",
@@ -363,7 +368,8 @@ def test_cli_debate_offline(tmp_path):
 
 
 def test_cli_debate_config_file_changes_the_thresholds(tmp_path):
-    env = {**os.environ, "PYTHONPATH": os.pathsep.join(map(str, SRC_DIRS))}
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(map(str, SRC_DIRS)),
+          "HELIOS_STATS_FIXTURES": str(STATS_FIXTURES)}
     config = tmp_path / "debate.toml"
     config.write_text("[debate]\nseason_band = 0.02  # only months within 2% of the cut-off count as fragile\n")
     db, pdir = f"sqlite:///{tmp_path / 'helios.sqlite'}", str(tmp_path / "payloads")
@@ -401,7 +407,8 @@ def test_a_thai_brief_comes_from_the_same_claims_and_leaves_the_world_alone():
 
 
 def test_cli_thai_brief_for_farmers_offline(tmp_path):
-    env = {**os.environ, "PYTHONPATH": os.pathsep.join(map(str, SRC_DIRS))}
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(map(str, SRC_DIRS)),
+          "HELIOS_STATS_FIXTURES": str(STATS_FIXTURES)}
     db, pdir = f"sqlite:///{tmp_path / 'helios.sqlite'}", str(tmp_path / "payloads")
     common = ["--climate-fixtures", str(FIXTURES), "--no-scholarly", "--db", db, "--payloads", pdir]
     run = subprocess.run(
@@ -427,8 +434,34 @@ def test_cli_thai_brief_for_farmers_offline(tmp_path):
     assert unknown.returncode == 2 and "unknown locale 'xx-XX'; available: en, th-TH" in unknown.stderr
 
 
+def test_a_population_question_cites_the_world_bank_country_total():
+    from helios_stats import WorldBankClient
+    from helios_stats import build_server as build_stats
+
+    ctx = setup()
+    ctx["gateway"].add_server(ServerConfig(
+        alias="stats", transport="inprocess",
+        handler=build_stats(WorldBankClient(fixtures_dir=STATS_FIXTURES)).handle))
+    r = run_inquiry(InquirySpec(question="What is the population of Khon Kaen?"), locale="th-TH", debate="material", **ctx)
+    assert r.ok, r.errors
+    pop = next(o for o in r.questions if o.kind == "population")
+    assert pop.status == "answered" and pop.id == "RQ3"
+    statement = "The recorded population of Thailand, the country of Khon Kaen, was 71,619,863 in 2025 (World Bank indicator SP.POP.TOTL)."
+    claim = next(c for c in r.claims if c["rq_id"] == pop.id)
+    assert claim["statement"] == statement and claim["verification"] == "verified" and claim["debate"] == "accepted"
+    assert r.verification["verified"] == len(r.claims)
+    assert r.verification["partial"] == r.verification["unsupported"] == r.verification["unverifiable"] == 0
+    brief = r.deliverables["context_brief"]
+    assert statement in brief and "CC BY 4.0" in brief and "not the population of an administrative area" in brief
+    thai = r.deliverables["context_brief@th-TH"]
+    assert "ประชากรที่บันทึกไว้ของไทย ซึ่งเป็นประเทศของขอนแก่น คือ 71,619,863 คน ในปี 2025" in thai
+    assert statement not in thai
+    assert r.localization["kept"] == 0 and r.localization["template"] == len(r.claims)
+
+
 def test_cli_rejects_a_malformed_run_id():
-    env = {**os.environ, "PYTHONPATH": os.pathsep.join(map(str, SRC_DIRS))}
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(map(str, SRC_DIRS)),
+          "HELIOS_STATS_FIXTURES": str(STATS_FIXTURES)}
     run = subprocess.run([sys.executable, "-m", "helios_orchestrator", "inquiry", "Rain in Khon Kaen?", "--run-id",
                           "run_1; rm -rf", "--db", "memory://"], capture_output=True, text=True, env=env, timeout=60)
     assert run.returncode == 2 and "--run-id must look like run_<26-char ULID>" in run.stderr

@@ -69,7 +69,7 @@ class BriefQuestion(_Frozen):
 
 
 class BriefSource(_Frozen):
-    kind: Literal["nasa_power", "openalex", "gazetteer", "computation", "other"]
+    kind: Literal["nasa_power", "openalex", "world_bank", "gazetteer", "computation", "other"]
     publisher: str
     attribution: str | None = None
 
@@ -331,6 +331,8 @@ def render_brief(doc: BriefDoc, locale: Locale, by_claim: dict[str, list[Segment
             lines.append("- " + L("phrases", "source_nasa", attribution=s.attribution or ""))
         elif s.kind == "openalex":
             lines.append("- " + L("phrases", "source_openalex"))
+        elif s.kind == "world_bank":
+            lines.append("- " + L("phrases", "source_world_bank", attribution=s.attribution or ""))
         elif s.kind == "gazetteer":
             lines.append("- " + L("phrases", "source_gazetteer", publisher=s.publisher))
         elif s.kind == "computation":

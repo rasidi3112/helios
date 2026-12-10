@@ -21,6 +21,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="serve recorded NASA POWER responses from this directory (offline)")
     parser.add_argument("--scholarly-fixtures", default=ENV.get("HELIOS_SCHOLARLY_FIXTURES"),
                         help="serve recorded OpenAlex responses from this directory (offline)")
+    parser.add_argument("--stats-fixtures", default=ENV.get("HELIOS_STATS_FIXTURES"),
+                        help="serve recorded World Bank responses from this directory (offline)")
     parser.add_argument("--db", default=None, help="ledger URL (default: the CLI's, $HELIOS_DATABASE_URL or "
                                                    "sqlite:///.helios/ledger.sqlite)")
     parser.add_argument("--payloads", default=None, help="payload directory (default: the CLI's, "
@@ -37,6 +39,7 @@ def main(argv: list[str] | None = None) -> int:
     payload_dir = Path(args.payloads or ENV.get("HELIOS_PAYLOAD_DIR") or ".helios/payloads")
     runs_dir = Path(args.runs_dir) if args.runs_dir else payload_dir.parent / "api-runs"
     settings = Settings(climate_fixtures=args.climate_fixtures, scholarly_fixtures=args.scholarly_fixtures,
+                        stats_fixtures=args.stats_fixtures,
                         db=args.db, payloads=args.payloads, web_dir=args.web_dir, runs_dir=runs_dir,
                         timeout_s=args.timeout)
     if not args.web_dir.is_dir():

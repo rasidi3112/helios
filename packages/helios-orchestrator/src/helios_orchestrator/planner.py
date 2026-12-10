@@ -24,6 +24,8 @@ TOPICS: dict[str, set[str]] = {
                    "publications", "published", "scholarly", "academic", "adaptation", "adapt", "adapting",
                    "strategy", "strategies", "practice", "practices", "resilience", "coping",
                    "งานวิจัย", "การศึกษา", "nghiên cứu", "penelitian", "investigación"},
+    "population": {"population", "populations", "inhabitants", "habitantes", "ประชากร", "ປະຊາກອນ",
+                   "dân số", "populasi", "penduduk", "población"},
 }
 GAP_TOPICS: dict[str, tuple[set[str], str]] = {
     "flooding": ({"flood", "floods", "flooding", "น้ำท่วม", "ນ້ຳຖ້ວມ", "lũ", "banjir", "inundación"},
@@ -76,6 +78,12 @@ def search_terms(question: str, places: list[ResolvedPlace]) -> str:
         if len(word) >= 3 and word not in SEARCH_STOPWORDS and word not in place_words and word not in terms:
             terms.append(word)
     return " ".join(terms[:MAX_TERMS])
+
+
+def _population_step(i: int, place: ResolvedPlace, rq_id: str) -> PlanStep:
+    return PlanStep(id=f"{rq_id}.s{i}", server="stats", tool="get_indicator",
+                    arguments={"country": place.country, "indicator": "SP.POP.TOTL"}, place=place.admin_area_id,
+                    produces=["stat:Indicator[population;unit=1]"])
 
 
 def _literature_step(i: int, place: ResolvedPlace, terms: str, rq_id: str) -> PlanStep:
@@ -146,5 +154,22 @@ def plan_inquiry(spec: InquirySpec, places: list[ResolvedPlace], *, servers: set
                 rationale="research or adaptation terms in the question; searched as: " + (terms or "(place names only)"),
                 places=ids, depends_on=["RQ1"], materiality="high",
                 steps=[_literature_step(i, p, terms, rq_id) for i, p in enumerate(places, 1)],
+            ))
+    if "population" in topics:
+        if servers is not None and "stats" not in servers:
+            gaps.append(CapabilityGapNote(topic="population", detail="the statistics server is not available"))
+        else:
+            countries = list(dict.fromkeys(COUNTRY_NAMES.get(p.country, p.country) for p in places))
+            country_text = " and ".join(countries)
+            if len(countries) == 1:
+                asked = f"What is the recorded total population of {country_text}, the country of {names}?"
+            else:
+                asked = f"What are the recorded total populations of {country_text}, the countries of {names}?"
+            rq_id = f"RQ{len(questions) + 1}"
+            questions.append(ResearchQuestion(
+                id=rq_id, kind="population", question=asked,
+                rationale="population terms in the question; the figure is the country total, not the administrative area",
+                places=ids, depends_on=["RQ1"], materiality="high",
+                steps=[_population_step(i, p, rq_id) for i, p in enumerate(places, 1)],
             ))
     return ResearchPlan(inquiry_id=spec.inquiry_id, planner=PLANNER, questions=questions, gaps=gaps, topics=topics)

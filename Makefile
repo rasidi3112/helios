@@ -1,5 +1,5 @@
-# Common commands. Demos run offline from recorded NASA POWER and OpenAlex responses; runs go to .helios/.
-FIXTURES = --climate-fixtures servers/climate/tests/fixtures --scholarly-fixtures servers/scholarly/tests/fixtures
+# Common commands. Demos run offline from recorded NASA POWER, OpenAlex and World Bank responses; runs go to .helios/.
+FIXTURES = --climate-fixtures servers/climate/tests/fixtures --scholarly-fixtures servers/scholarly/tests/fixtures --stats-fixtures servers/stats/tests/fixtures
 
 .PHONY: sync test lint demo demo-lookup demo-debate demo-thai web
 

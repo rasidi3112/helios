@@ -18,6 +18,10 @@ def render(sentence, locale=TH):
     return r
 
 
+POPULATION = ("The recorded population of Thailand, the country of Khon Kaen, was 71,619,863 in 2025 "
+              "(World Bank indicator SP.POP.TOTL).")
+
+
 def test_claim_sentences_render_in_thai_with_their_numbers_ids_and_titles_untouched():
     season = render(SEASON)
     assert season.template == "rainy_season"
@@ -32,6 +36,10 @@ def test_claim_sentences_render_in_thai_with_their_numbers_ids_and_titles_untouc
                     "ตีพิมพ์ใน Scientific Reports ได้รับการอ้างอิง 103 ครั้งตามข้อมูลของ OpenAlex "
                     "(doi:10.1038/s41598-021-88405-2)")
     assert "ตีพิมพ์ใน" not in render(WORK).text and "doi" not in render(WORK).text
+    population = render(POPULATION)
+    assert population.template == "population_country"
+    assert population.text == ("ประชากรที่บันทึกไว้ของไทย ซึ่งเป็นประเทศของขอนแก่น คือ 71,619,863 คน ในปี 2025 "
+                               "(ตัวชี้วัดธนาคารโลก SP.POP.TOTL)")
 
 
 def test_equivalents_are_added_alongside_never_instead():

@@ -57,6 +57,11 @@ en = '''^Rainy seasons compared: (?P<values>.+) \((?P<period>[A-Z][a-z]+ \d{4} -
 to = '''ฤดูฝนเมื่อเปรียบเทียบกัน: {values|items:season_values} ({period|period}, {source})'''
 
 [[sentence]]
+id = "population_country"
+en = '''^The recorded population of (?P<country>.+?), the country of (?P<place>.+?), was (?P<people>[\d,]+) in (?P<year>\d{4}) \(World Bank indicator (?P<indicator>SP\.POP\.TOTL)\)\.$'''
+to = '''ประชากรที่บันทึกไว้ของ{country|place} ซึ่งเป็นประเทศของ{place|place} คือ {people} คน ในปี {year} (ตัวชี้วัดธนาคารโลก {indicator})'''
+
+[[sentence]]
 id = "search_count"
 en = '''^A search of OpenAlex for “(?P<query>[^”]+)” matched (?P<n>[\d,]+) works?\.$'''
 to = '''การค้นหาใน OpenAlex ด้วยคำค้น “{query}” พบงานที่ตรงคำค้น {n} รายการ'''

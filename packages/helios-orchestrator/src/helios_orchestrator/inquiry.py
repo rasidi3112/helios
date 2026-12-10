@@ -10,7 +10,7 @@ from helios_core import new_id
 from helios_prov import utcnow
 
 DeliverableType = Literal["context_brief", "claims_table"]
-RQKind = Literal["location", "climate_normals", "rainfall_seasonality", "comparison", "literature"]
+RQKind = Literal["location", "climate_normals", "rainfall_seasonality", "comparison", "literature", "population"]
 
 
 class InquirySpec(BaseModel):

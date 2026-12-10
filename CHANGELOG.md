@@ -4,6 +4,16 @@ Notable changes to Helios Collective. The format follows [Keep a Changelog](http
 
 ## [Unreleased]
 
+### Added
+
+- **Statistics server** (`servers/stats`): World Bank indicator `SP.POP.TOTL`, the total population of a country. A question about population plans a step that cites it. The claim says the figure is the country total, not the population of the administrative area. Tests and offline demos use responses recorded on 2026-12-10 for the seven countries in the sample gazetteer. `--no-stats` leaves the question as a recorded gap.
+- **Web UI:** an example question for the population of Khon Kaen. The offline badge now also requires recorded statistics responses.
+- **Thai:** a sentence template for that population claim, and a source line for the World Bank. Neither has been reviewed by a native speaker.
+
+### Changed
+
+- The README no longer says the live NASA POWER and OpenAlex path has not been run in Docker. That run is recorded in [docs/live-checks.md](docs/live-checks.md).
+
 ## [0.4.0] - 2026-12-08
 
 ### Added
