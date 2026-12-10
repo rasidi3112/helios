@@ -4,6 +4,8 @@ Notable changes to Helios Collective. The format follows [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-10
+
 ### Added
 
 - **Statistics server** (`servers/stats`): World Bank indicator `SP.POP.TOTL`, the total population of a country. A question about population plans a step that cites it. The claim says the figure is the country total, not the population of the administrative area. Tests and offline demos use responses recorded on 2026-12-10 for the seven countries in the sample gazetteer. `--no-stats` leaves the question as a recorded gap.
@@ -112,7 +114,8 @@ First public release.
 - **Localization:** Thai briefs (`th-TH`) with sentence-level invariant checks.
 - **Packaging:** a Dockerfile and Compose stack, untested in this release.
 
-[Unreleased]: https://github.com/rasidi3112/helios/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/rasidi3112/helios/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/rasidi3112/helios/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/rasidi3112/helios/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/rasidi3112/helios/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/rasidi3112/helios/compare/v0.2.0...v0.2.1

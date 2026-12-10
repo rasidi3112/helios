@@ -283,28 +283,30 @@ The repository is a uv workspace: `packages/*` and `servers/*` are its members, 
 
 The long-term direction comes from [DESIGN.md](DESIGN.md). [STATUS.md](STATUS.md) tracks in detail what is implemented and its known limitations. Items under *Current status* are in the latest release. Later items are not released; where a first slice already exists, the item says so. None of it has a date, and the later stages depend on contributors and partners.
 
-### Current status (v0.4.0)
+### Current status (v0.5.0)
 
 Released and covered by the test suite:
 - a hash-chained provenance ledger, a payload store, and audit CLIs;
 - an MCP gateway with signed grants, descriptor pinning, schema validation and budgets;
-- three first-party MCP servers:
+- four first-party MCP servers:
   - geo;
   - climate (NASA POWER);
   - scholarly (OpenAlex);
+  - stats (World Bank indicator `SP.POP.TOTL`, the total population of a country, not of the administrative area);
 - a versioned world model served as `helios://` resources;
 - a keyword research planner and the inquiry path;
 - a citation verifier, a template-based debate with refinement, and rule-based verdicts;
 - Thai briefs (`th-TH`) with sentence-level invariant checks;
 - a small web UI and HTTP API (`make web`), with plain error messages, saved results that survive a restart, copy buttons for the run id and the audit commands, a Thai locale option that ticks itself when the question is written in Thai, and Thai labels for the page;
 - recorded NASA POWER climatology for every place in the sample gazetteer, so offline demos are not limited to Khon Kaen and Vientiane;
+- recorded World Bank total population for the seven countries in the sample gazetteer, saved on 10 December 2026;
 - CI on Python 3.12 and 3.13, plus the PostgreSQL tests and an offline end-to-end check of the Docker Compose stack;
 - one live Compose inquiry against NASA POWER and OpenAlex, recorded in [docs/live-checks.md](docs/live-checks.md) (CI itself still runs the stack offline);
 - a contributing guide, a guide to writing MCP servers, issue templates and a changelog.
 
 Not yet verified:
 - **Models:** the model-backed options have been tested only with scripted stand-ins. A live check on 8 December 2026 did not run, because no model API key was available. See [docs/live-checks.md](docs/live-checks.md).
-- **Thai wording:** it has not been reviewed by native speakers. That includes the new page labels in `web/app.js`.
+- **Thai wording:** it has not been reviewed by native speakers. That includes the page labels and the population sentence.
 
 ### Near term (next releases)
 
@@ -314,7 +316,7 @@ Small, concrete work, mostly from the known limitations and from hands-on testin
 ### Mid term
 
 Larger parts of the design that are not built yet. Their scope may change as they are built:
-- **More MCP servers**, from the list in DESIGN.md §5.2. A first slice exists and is not in a release yet: the `stats` server answers with the World Bank total population of a known place's country (`SP.POP.TOTL`), from recorded responses when fixtures are set. Still to build:
+- **More MCP servers**, from the list in DESIGN.md §5.2. v0.5.0 added the first slice, World Bank `SP.POP.TOTL`. Still to build:
   - further statistics (more World Bank indicators, FAOSTAT, UN SDG, SDMX);
   - knowledge graphs (Wikidata, AGROVOC);
   - open-data portals (CKAN);

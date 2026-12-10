@@ -1,6 +1,6 @@
 [project]
 name = "helios-l10n"
-version = "0.4.0"
+version = "0.5.0"
 description = "Localization engine: locale profiles, template generation in the target language, invariant checks"
 requires-python = ">=3.12"
 dependencies = ["helios-core", "helios-prov", "helios-models", "pydantic>=2.7", "jsonschema>=4.21"]

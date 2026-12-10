@@ -1,6 +1,6 @@
 [project]
 name = "helios-prov"
-version = "0.4.0"
+version = "0.5.0"
 description = "Provenance ledger v0: ProvEvent model, hash-chained append-only storage, payload store"
 requires-python = ">=3.12"
 dependencies = ["helios-core", "pydantic>=2.7"]

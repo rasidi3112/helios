@@ -1,6 +1,6 @@
 [project]
 name = "helios-models"
-version = "0.4.0"
+version = "0.5.0"
 description = "Model Router (Claude + OpenAI-compatible) and hierarchical Budget Ledger with provenance"
 requires-python = ">=3.12"
 dependencies = ["helios-core", "helios-prov", "pydantic>=2.7", "httpx>=0.27", "anthropic>=2.14"]
