@@ -4,6 +4,12 @@ Notable changes to Helios Collective. The format follows [Keep a Changelog](http
 
 ## [Unreleased]
 
+### Added
+
+- **Cereal yield:** the statistics server also serves World Bank indicator `AG.YLD.CREL.KG`. A question about yield cites the country's cereal yield in kilograms per hectare. The claim says the figure is for the whole country and not for one crop in the administrative area. Harvest and production quantities stay a recorded gap. Recorded responses for the seven gazetteer countries were saved on 2026-12-11.
+- **Web UI:** an example question for rice yields in Khon Kaen.
+- **Thai:** a sentence template for that cereal-yield claim. It has not been reviewed by a native speaker.
+
 ## [0.5.0] - 2026-12-10
 
 ### Added

@@ -15,6 +15,7 @@ from helios_models import BudgetLedger, ModelBinding, ModelRequest, ModelRouter
 from helios_orchestrator.claims import (
     MAX_WORK_CLAIMS,
     Finding,
+    cereal_yield_finding,
     climate_finding,
     comparison_finding,
     literature_finding,
@@ -44,7 +45,7 @@ ORCHESTRATOR = ActorRef(kind="system", id="inquiry-orchestrator", version="0.1.0
 SERVERS = ("geo", "climate", "world")
 OPTIONAL_SERVERS = ("scholarly", "stats")
 BUILDERS = {"location": location_finding, "climate_normals": climate_finding, "rainfall_seasonality": seasonality_finding,
-            "population": population_finding}
+            "population": population_finding, "cereal_yield": cereal_yield_finding}
 CLAIM_ID = re.compile(r"clm_[0-9A-HJKMNP-TV-Z]{26}")
 BRIEF_SYSTEM = (
     "Write a short brief (100-200 words) that answers the question using only the claims provided. End every "

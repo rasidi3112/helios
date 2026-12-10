@@ -12,8 +12,9 @@ from helios_core.mcp_server import ToolError
 API = "https://api.worldbank.org/v2/country/{iso3}/indicator/{indicator}"
 USER_AGENT = "helios-collective/0.5 (MCP stats server)"
 INDICATOR = "SP.POP.TOTL"
-ATTRIBUTION = ("Population, total (SP.POP.TOTL) from the World Bank World Development Indicators. "
-               "The figure is the country total, not the population of an administrative area. "
+CEREAL_YIELD = "AG.YLD.CREL.KG"
+ATTRIBUTION = ("Figures from the World Bank World Development Indicators. "
+               "Each figure is for the country, not for a province or other administrative area. "
                "Licensed under CC BY 4.0.")
 
 

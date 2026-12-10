@@ -18,6 +18,7 @@ rainfall_seasonality = "ฤดูฝนของ{places}อยู่ในช่
 comparison = "{places}ต่างกันอย่างไรในด้านปริมาณฝนและอุณหภูมิ"
 literature = "มีงานตีพิมพ์อะไรบ้างเกี่ยวกับ “{terms}” สำหรับ{places}"
 population = "ประชากรรวมที่บันทึกไว้ของประเทศที่{places}ตั้งอยู่มีจำนวนเท่าใด"
+cereal_yield = "ผลผลิตธัญพืชที่บันทึกไว้ของประเทศที่{places}ตั้งอยู่เป็นเท่าใด"
 literature_places_only = "มีงานตีพิมพ์อะไรบ้างเกี่ยวกับ{places}"
 
 [phrases]

@@ -89,6 +89,35 @@ def test_a_population_question_asks_for_the_country_total():
     assert "population" not in detect_topics("What does research say about drought adaptation by rice farmers in Khon Kaen?")
 
 
+def test_a_yield_question_asks_for_the_country_cereal_yield():
+    plan = plan_inquiry(spec("What are rice yields in Khon Kaen?"), [KHON_KAEN])
+    assert "cereal_yield" in plan.topics
+    question = next(q for q in plan.questions if q.kind == "cereal_yield")
+    assert question.materiality == "high" and "whole country" in question.rationale
+    assert question.steps[0].arguments == {"country": "THA", "indicator": "AG.YLD.CREL.KG"}
+    assert "crop_yields" not in [g.topic for g in plan.gaps]
+    both = plan_inquiry(spec("Compare rice yields in Khon Kaen and Vientiane."), [KHON_KAEN, VIENTIANE])
+    steps = next(q for q in both.questions if q.kind == "cereal_yield").steps
+    assert [s.arguments["country"] for s in steps] == ["THA", "LAO"]
+    flooded = plan_inquiry(spec("How often does flooding hurt rice yields in Khon Kaen?"), [KHON_KAEN])
+    assert [g.topic for g in flooded.gaps] == ["flooding"]
+    mixed = plan_inquiry(spec("Compare rice yields and production in Khon Kaen."), [KHON_KAEN])
+    assert any(q.kind == "cereal_yield" for q in mixed.questions)
+    assert [g.detail for g in mixed.gaps if g.topic == "crop_yields"] == [
+        "harvest and production quantities are not served; cereal yield is only kilograms per hectare for the whole country"]
+    assert "cereal_yield" in detect_topics("năng suất lúa ở Cần Thơ")
+    assert "cereal_yield" not in detect_topics("What is rice production in Khon Kaen?")
+
+
+def test_production_stays_a_gap_when_the_question_is_not_about_yield():
+    plan = plan_inquiry(spec("What is rice production in Khon Kaen?"), [KHON_KAEN])
+    assert "cereal_yield" not in [q.kind for q in plan.questions]
+    assert [g.topic for g in plan.gaps] == ["crop_yields"]
+    missing = plan_inquiry(spec("What are rice yields in Khon Kaen?"), [KHON_KAEN], servers={"geo", "climate"})
+    assert "cereal_yield" not in [q.kind for q in missing.questions]
+    assert [g.topic for g in missing.gaps] == ["crop_yields"]
+
+
 def test_population_is_a_gap_without_the_stats_server():
     plan = plan_inquiry(spec("What is the population of Khon Kaen?"), [KHON_KAEN], servers={"geo", "climate"})
     assert "population" not in [q.kind for q in plan.questions]

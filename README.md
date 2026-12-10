@@ -51,7 +51,7 @@ flowchart TD
   - **geo:** place resolution and bounding boxes over a fixture gazetteer;
   - **climate:** NASA POWER monthly climatology and rainfall seasonality;
   - **scholarly:** OpenAlex work search and lookup, with the actual cost of each call reported;
-  - **stats:** World Bank indicator `SP.POP.TOTL`, the total population of a country. A population question cites it as the country total, not the population of the administrative area.
+  - **stats:** World Bank indicators for a country, not for the administrative area. `SP.POP.TOTL` is total population. `AG.YLD.CREL.KG` is cereal yield in kilograms per hectare, not the yield of one crop.
 - **Versioned world model.** Claims and evidence live in event-sourced worlds with branches and commits, are served as `helios://` MCP resources, and are checked by `helios_world verify`.
 - **Citation verifier.** It checks every number, month, quote, DOI and area id in a claim against the stored source. A model can optionally give a second opinion.
 - **Debate.** A template proponent and critic argue over the claims that matter, and every argument is citation-checked. Each claim comes out `accepted`, `contested` or `needs_review`. A contested claim can be refined into a new version that states the conditions it was missing.
@@ -124,7 +124,7 @@ Helios then:
 | `--verify-with-model` | Ask the model for a second opinion on claims the citation rules can't fully verify |
 | `--json` | Machine-readable output |
 
-Questions about research or adaptation also search the literature, for example "What does research say about drought adaptation by rice farmers in Khon Kaen?". A question about population, for example "What is the population of Khon Kaen?", cites the World Bank total for the country. That figure is not the population of the province.
+Questions about research or adaptation also search the literature, for example "What does research say about drought adaptation by rice farmers in Khon Kaen?". A question about population, for example "What is the population of Khon Kaen?", cites the World Bank total for the country. That figure is not the population of the province. A question about yield, for example "What are rice yields in Khon Kaen?", cites the country's cereal yield in kilograms per hectare. That figure is not the rice yield of the province. A question about harvest or production is still recorded as not covered.
 
 ### Debate
 
@@ -316,7 +316,7 @@ Small, concrete work, mostly from the known limitations and from hands-on testin
 ### Mid term
 
 Larger parts of the design that are not built yet. Their scope may change as they are built:
-- **More MCP servers**, from the list in DESIGN.md §5.2. v0.5.0 added the first slice, World Bank `SP.POP.TOTL`. Still to build:
+- **More MCP servers**, from the list in DESIGN.md §5.2. v0.5.0 added World Bank population. Cereal yield (`AG.YLD.CREL.KG`) is the next slice and is not in a release yet. Still to build:
   - further statistics (more World Bank indicators, FAOSTAT, UN SDG, SDMX);
   - knowledge graphs (Wikidata, AGROVOC);
   - open-data portals (CKAN);
