@@ -7,20 +7,34 @@ from typing import Any
 
 from helios_core.mcp import HELIOS_SEMANTICS
 from helios_core.mcp_server import McpServer, Tool, ToolError, ToolInputError
-from helios_stats.worldbank import ATTRIBUTION, INDICATOR, WorldBankClient
+from helios_stats.worldbank import ATTRIBUTION, CEREAL_YIELD, INDICATOR, WorldBankClient
 
 SERVER_NAME = "io.github.helios-collective/stats"
 SERVER_VERSION = "0.1.0"
 SOURCE = "World Bank World Development Indicators"
 NOTE = "This is the total population of the country, not of a province or other administrative area."
-# The only series this server will call. search_indicators lists it; get_indicator refuses anything else,
+YIELD_NOTE = ("This is the cereal yield of the whole country, in kilograms per hectare. "
+              "It is not the yield of one crop, and not the yield of a province or other administrative area.")
+# The only series this server will call. search_indicators lists them; get_indicator refuses anything else,
 # so a plan cannot turn the server into an open proxy for the World Bank API.
-CATALOG = ({
-    "id": INDICATOR,
-    "name": "Population, total",
-    "source": SOURCE,
-    "description": "Total population of a country. Not the population of a province or other administrative area.",
-},)
+CATALOG = (
+    {
+        "id": INDICATOR,
+        "name": "Population, total",
+        "unit": "people",
+        "source": SOURCE,
+        "description": "Total population of a country. Not the population of a province or other administrative area.",
+        "note": NOTE,
+    },
+    {
+        "id": CEREAL_YIELD,
+        "name": "Cereal yield",
+        "unit": "kg per hectare",
+        "source": SOURCE,
+        "description": "Cereal yield of a country, in kilograms per hectare. Not the yield of one crop in a province.",
+        "note": YIELD_NOTE,
+    },
+)
 READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": True}
 LOCAL = {**READ_ONLY, "openWorldHint": False}
 COVERAGE = {"spatial": "countries with a World Bank series (this server asks by ISO 3166-1 alpha-3)",
@@ -72,6 +86,8 @@ def build_server(client: WorldBankClient | None = None) -> McpServer:
         parsed = parse_indicator(data, origin)
         if parsed["indicator"]["id"] != indicator:
             raise ToolError(f"World Bank returned {parsed['indicator']['id']}, not {indicator}")
+        parsed["unit"] = known[indicator]["unit"]
+        parsed["note"] = known[indicator]["note"]
         return parsed
 
     semantics = {"coverage": COVERAGE, "cost": {"usd_per_call": 0, "latency_p95_ms": 5000}, "data_license": "CC-BY-4.0"}
@@ -109,15 +125,16 @@ def build_server(client: WorldBankClient | None = None) -> McpServer:
             name="get_indicator",
             title="Latest country value of one indicator",
             description=("The most recent non-empty value of one indicator for a country, from the World Bank "
-                         "World Development Indicators API. The only indicator served so far is SP.POP.TOTL "
-                         "(total population of the country, not of a province)."),
+                         "World Development Indicators API. The indicators served are SP.POP.TOTL (total "
+                         "population of the country) and AG.YLD.CREL.KG (cereal yield of the country, in "
+                         "kilograms per hectare). Neither is a figure for a province."),
             input_schema={
                 "type": "object", "additionalProperties": False, "required": ["country", "indicator"],
                 "properties": {
                     "country": {"type": "string", "pattern": "^[A-Za-z]{3}$",
                                 "description": "ISO 3166-1 alpha-3 country code"},
                     "indicator": {"type": "string", "pattern": "^[A-Za-z0-9._]+$",
-                                  "description": "World Bank indicator id, currently only SP.POP.TOTL"},
+                                  "description": "World Bank indicator id: SP.POP.TOTL or AG.YLD.CREL.KG"},
                 },
             },
             output_schema={
@@ -131,7 +148,7 @@ def build_server(client: WorldBankClient | None = None) -> McpServer:
                                 "properties": {"id": {"type": "string"}, "name": {"type": "string"}}},
                     "year": {"type": "integer", "minimum": 1960, "maximum": 2100},
                     "value": {"type": "number"},
-                    "unit": {"const": "people"},
+                    "unit": {"enum": ["people", "kg per hectare"]},
                     "source": {"type": "string"},
                     "updated": {"type": ["string", "null"]},
                     "origin": {"enum": ["fixture", "cache", "live"]},
@@ -145,7 +162,7 @@ def build_server(client: WorldBankClient | None = None) -> McpServer:
             meta={HELIOS_SEMANTICS: {
                 "inputs": [{"param": "/properties/country", "type": "geo:Country"},
                            {"param": "/properties/indicator", "type": "stat:Indicator"}],
-                "outputs": [{"param": "", "type": "stat:Indicator[population;unit=1]"}],
+                "outputs": [{"param": "", "type": "stat:Indicator"}],
                 **semantics,
             }},
         ),

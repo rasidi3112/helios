@@ -26,6 +26,8 @@ TOPICS: dict[str, set[str]] = {
                    "งานวิจัย", "การศึกษา", "nghiên cứu", "penelitian", "investigación"},
     "population": {"population", "populations", "inhabitants", "habitantes", "ประชากร", "ປະຊາກອນ",
                    "dân số", "populasi", "penduduk", "población"},
+    "cereal_yield": {"yield", "yields", "ผลผลิตต่อไร่", "năng suất", "produktivitas", "hasil per hektar",
+                     "rendimiento"},
 }
 GAP_TOPICS: dict[str, tuple[set[str], str]] = {
     "flooding": ({"flood", "floods", "flooding", "น้ำท่วม", "ນ້ຳຖ້ວມ", "lũ", "banjir", "inundación"},
@@ -78,6 +80,12 @@ def search_terms(question: str, places: list[ResolvedPlace]) -> str:
         if len(word) >= 3 and word not in SEARCH_STOPWORDS and word not in place_words and word not in terms:
             terms.append(word)
     return " ".join(terms[:MAX_TERMS])
+
+
+def _cereal_step(i: int, place: ResolvedPlace, rq_id: str) -> PlanStep:
+    return PlanStep(id=f"{rq_id}.s{i}", server="stats", tool="get_indicator",
+                    arguments={"country": place.country, "indicator": "AG.YLD.CREL.KG"}, place=place.admin_area_id,
+                    produces=["stat:Indicator[cereal_yield;unit=kg/ha]"])
 
 
 def _population_step(i: int, place: ResolvedPlace, rq_id: str) -> PlanStep:
@@ -171,5 +179,28 @@ def plan_inquiry(spec: InquirySpec, places: list[ResolvedPlace], *, servers: set
                 rationale="population terms in the question; the figure is the country total, not the administrative area",
                 places=ids, depends_on=["RQ1"], materiality="high",
                 steps=[_population_step(i, p, rq_id) for i, p in enumerate(places, 1)],
+            ))
+    if "cereal_yield" in topics:
+        if servers is None or "stats" in servers:
+            if _terms_in(spec.question, {"harvest", "production"}):
+                detail = ("harvest and production quantities are not served; cereal yield is only kilograms "
+                          "per hectare for the whole country")
+                gaps = [CapabilityGapNote(topic="crop_yields", detail=detail) if g.topic == "crop_yields" else g
+                        for g in gaps]
+            else:
+                gaps = [g for g in gaps if g.topic != "crop_yields"]
+            countries = list(dict.fromkeys(COUNTRY_NAMES.get(p.country, p.country) for p in places))
+            country_text = " and ".join(countries)
+            if len(countries) == 1:
+                asked = f"What is the recorded cereal yield of {country_text}, the country of {names}?"
+            else:
+                asked = f"What are the recorded cereal yields of {country_text}, the countries of {names}?"
+            rq_id = f"RQ{len(questions) + 1}"
+            questions.append(ResearchQuestion(
+                id=rq_id, kind="cereal_yield", question=asked,
+                rationale=("yield terms in the question; the figure is cereal yield for the whole country, "
+                           "not one crop in the administrative area"),
+                places=ids, depends_on=["RQ1"], materiality="high",
+                steps=[_cereal_step(i, p, rq_id) for i, p in enumerate(places, 1)],
             ))
     return ResearchPlan(inquiry_id=spec.inquiry_id, planner=PLANNER, questions=questions, gaps=gaps, topics=topics)

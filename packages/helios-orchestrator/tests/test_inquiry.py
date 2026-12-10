@@ -452,10 +452,33 @@ def test_a_population_question_cites_the_world_bank_country_total():
     assert r.verification["verified"] == len(r.claims)
     assert r.verification["partial"] == r.verification["unsupported"] == r.verification["unverifiable"] == 0
     brief = r.deliverables["context_brief"]
-    assert statement in brief and "CC BY 4.0" in brief and "not the population of an administrative area" in brief
+    assert statement in brief and "CC BY 4.0" in brief and "not for a province or other administrative area" in brief
     thai = r.deliverables["context_brief@th-TH"]
     assert "ประชากรที่บันทึกไว้ของไทย ซึ่งเป็นประเทศของขอนแก่น คือ 71,619,863 คน ในปี 2025" in thai
     assert statement not in thai
+    assert r.localization["kept"] == 0 and r.localization["template"] == len(r.claims)
+
+
+def test_a_yield_question_cites_the_country_cereal_yield_not_the_province():
+    from helios_stats import WorldBankClient
+    from helios_stats import build_server as build_stats
+
+    ctx = setup()
+    ctx["gateway"].add_server(ServerConfig(
+        alias="stats", transport="inprocess",
+        handler=build_stats(WorldBankClient(fixtures_dir=STATS_FIXTURES)).handle))
+    r = run_inquiry(InquirySpec(question="What are rice yields in Khon Kaen?"), locale="th-TH", debate="material", **ctx)
+    assert r.ok, r.errors
+    asked = next(o for o in r.questions if o.kind == "cereal_yield")
+    assert asked.status == "answered"
+    statement = ("The recorded cereal yield of Thailand, the country of Khon Kaen, was 3,084.8 kg per hectare in 2024 "
+                 "(World Bank indicator AG.YLD.CREL.KG), for the whole country and not for one crop in the "
+                 "administrative area.")
+    claim = next(c for c in r.claims if c["rq_id"] == asked.id)
+    assert claim["statement"] == statement and claim["verification"] == "verified" and claim["debate"] == "accepted"
+    assert [g["topic"] for g in r.gaps] == []
+    thai = r.deliverables["context_brief@th-TH"]
+    assert "3,084.8" in thai and "2024" in thai and "ขอนแก่น" in thai and statement not in thai
     assert r.localization["kept"] == 0 and r.localization["template"] == len(r.claims)
 
 

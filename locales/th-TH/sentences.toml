@@ -62,6 +62,11 @@ en = '''^The recorded population of (?P<country>.+?), the country of (?P<place>.
 to = '''ประชากรที่บันทึกไว้ของ{country|place} ซึ่งเป็นประเทศของ{place|place} คือ {people} คน ในปี {year} (ตัวชี้วัดธนาคารโลก {indicator})'''
 
 [[sentence]]
+id = "cereal_yield_country"
+en = '''^The recorded cereal yield of (?P<country>.+?), the country of (?P<place>.+?), was (?P<amount>[\d,]+(?:\.\d+)?) kg per hectare in (?P<year>\d{4}) \(World Bank indicator (?P<indicator>AG\.YLD\.CREL\.KG)\), for the whole country and not for one crop in the administrative area\.$'''
+to = '''ผลผลิตธัญพืชที่บันทึกไว้ของ{country|place} ซึ่งเป็นประเทศของ{place|place} คือ {amount} กิโลกรัมต่อเฮกตาร์ในปี {year} (ตัวชี้วัดธนาคารโลก {indicator}) สำหรับทั้งประเทศ ไม่ใช่พืชชนิดเดียวในเขตการปกครอง'''
+
+[[sentence]]
 id = "search_count"
 en = '''^A search of OpenAlex for “(?P<query>[^”]+)” matched (?P<n>[\d,]+) works?\.$'''
 to = '''การค้นหาใน OpenAlex ด้วยคำค้น “{query}” พบงานที่ตรงคำค้น {n} รายการ'''

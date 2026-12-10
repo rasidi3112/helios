@@ -4,6 +4,14 @@ Notable changes to Helios Collective. The format follows [Keep a Changelog](http
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-11
+
+### Added
+
+- **Cereal yield:** the statistics server also serves World Bank indicator `AG.YLD.CREL.KG`. A question about yield cites the country's cereal yield in kilograms per hectare. The claim says the figure is for the whole country and not for one crop in the administrative area. Harvest and production quantities stay a recorded gap. Recorded responses for the seven gazetteer countries were saved on 2026-12-11.
+- **Web UI:** an example question for rice yields in Khon Kaen.
+- **Thai:** a sentence template for that cereal-yield claim. It has not been reviewed by a native speaker.
+
 ## [0.5.0] - 2026-12-10
 
 ### Added
@@ -114,7 +122,8 @@ First public release.
 - **Localization:** Thai briefs (`th-TH`) with sentence-level invariant checks.
 - **Packaging:** a Dockerfile and Compose stack, untested in this release.
 
-[Unreleased]: https://github.com/rasidi3112/helios/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/rasidi3112/helios/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/rasidi3112/helios/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/rasidi3112/helios/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/rasidi3112/helios/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/rasidi3112/helios/compare/v0.2.1...v0.3.0

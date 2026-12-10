@@ -20,6 +20,8 @@ def render(sentence, locale=TH):
 
 POPULATION = ("The recorded population of Thailand, the country of Khon Kaen, was 71,619,863 in 2025 "
               "(World Bank indicator SP.POP.TOTL).")
+CEREAL = ("The recorded cereal yield of Thailand, the country of Khon Kaen, was 3,084.8 kg per hectare in 2024 "
+          "(World Bank indicator AG.YLD.CREL.KG), for the whole country and not for one crop in the administrative area.")
 
 
 def test_claim_sentences_render_in_thai_with_their_numbers_ids_and_titles_untouched():
@@ -40,6 +42,10 @@ def test_claim_sentences_render_in_thai_with_their_numbers_ids_and_titles_untouc
     assert population.template == "population_country"
     assert population.text == ("ประชากรที่บันทึกไว้ของไทย ซึ่งเป็นประเทศของขอนแก่น คือ 71,619,863 คน ในปี 2025 "
                                "(ตัวชี้วัดธนาคารโลก SP.POP.TOTL)")
+    cereal = render(CEREAL)
+    assert cereal.template == "cereal_yield_country"
+    assert cereal.text == ("ผลผลิตธัญพืชที่บันทึกไว้ของไทย ซึ่งเป็นประเทศของขอนแก่น คือ 3,084.8 กิโลกรัมต่อเฮกตาร์ในปี 2024 "
+                           "(ตัวชี้วัดธนาคารโลก AG.YLD.CREL.KG) สำหรับทั้งประเทศ ไม่ใช่พืชชนิดเดียวในเขตการปกครอง")
 
 
 def test_equivalents_are_added_alongside_never_instead():

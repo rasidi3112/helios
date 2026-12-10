@@ -196,6 +196,7 @@ def test_the_web_ui_is_served(client):
     assert script.status_code == 200 and r"[\u0E00-\u0E7F]" in script.text
     assert "navigator.clipboard" in script.text and "ภาษาไทย" in script.text
     assert "offline_fixtures.stats" in script.text and "What is the population of Khon Kaen?" in page.text
+    assert "What are rice yields in Khon Kaen?" in page.text
     assert client.get("/style.css").status_code == 200
 
 

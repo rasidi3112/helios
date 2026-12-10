@@ -1,6 +1,6 @@
 [project]
 name = "helios-api"
-version = "0.5.0"
+version = "0.6.0"
 description = "Small HTTP API and web UI for inquiries; each run goes through `python -m helios_orchestrator inquiry`"
 requires-python = ">=3.12"
 dependencies = ["helios-core", "helios-orchestrator", "helios-l10n", "helios-geo", "helios-climate",

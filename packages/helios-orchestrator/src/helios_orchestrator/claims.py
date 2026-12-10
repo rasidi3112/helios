@@ -135,6 +135,41 @@ def population_finding(place: ResolvedPlace, result: ToolResult, *, rq_id: str, 
     return Finding([ev], [claim])
 
 
+def _one_decimal_or_whole(value: int | float) -> str:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"not a number: {value!r}")
+    if isinstance(value, float) and not value.is_integer():
+        rounded = round(value, 1)
+        if abs(rounded - value) > 1e-6:
+            raise ValueError(f"value {value!r} is not a whole number or one decimal place")
+        whole, frac = f"{rounded:.1f}".split(".")
+        return f"{int(whole):,}.{frac}"
+    return f"{int(value):,}"
+
+
+def cereal_yield_finding(place: ResolvedPlace, result: ToolResult, *, rq_id: str, author: str) -> Finding:
+    s = result.structured
+    amount = _one_decimal_or_whole(s["value"])
+    year = int(s["year"])
+    country = COUNTRY_NAMES.get(place.country) or s["country"]["name"]
+    indicator = s["indicator"]["id"]
+    scope = Scope(areas=[place.admin_area_id], period=str(year), notes=s.get("note"))
+    ev = EvidenceItem(
+        id=new_id("ev"), source=_source(result, f"World Bank {indicator} for {country}", WORLD_BANK),
+        excerpt=(f"{indicator} {country} ({s['country']['id']}): {s['value']} kg per hectare in {year}. "
+                 f"{s.get('note', '')}").strip(),
+        design="official_statistics", context=scope, license=s.get("license") or "CC-BY-4.0", extracted_by=author,
+    )
+    claim = Claim(
+        id=new_id("clm"), kind="descriptive", rq_id=rq_id, created_by=author, evidence=[ev.id], scope=scope,
+        subject=[place.admin_area_id, f"wb:{indicator}"],
+        statement=(f"The recorded cereal yield of {country}, the country of {place.name}, was {amount} kg per hectare "
+                   f"in {year} (World Bank indicator {indicator}), for the whole country and not for one crop in the "
+                   f"administrative area."),
+    )
+    return Finding([ev], [claim])
+
+
 def comparison_finding(places: list[ResolvedPlace], normals: dict[str, tuple[str, dict[str, Any]]],
                        seasons: dict[str, tuple[str, dict[str, Any]]], *, rq_id: str, author: str) -> Finding:
     claims: list[Claim] = []
