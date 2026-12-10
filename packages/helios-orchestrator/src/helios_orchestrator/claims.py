@@ -7,6 +7,7 @@ from typing import Any
 from helios_core import new_id
 from helios_gateway import ToolResult
 from helios_orchestrator.inquiry import ResolvedPlace
+from helios_orchestrator.planner import COUNTRY_NAMES
 from helios_world import Claim, EvidenceItem, Scope, SourceRef
 
 MONTH_NAMES = {"JAN": "January", "FEB": "February", "MAR": "March", "APR": "April", "MAY": "May", "JUN": "June",
@@ -14,6 +15,7 @@ MONTH_NAMES = {"JAN": "January", "FEB": "February", "MAR": "March", "APR": "Apri
 NASA = "NASA LaRC POWER Project"
 SOURCE = "NASA POWER/MERRA-2"
 OPENALEX = "OpenAlex"
+WORLD_BANK = "World Bank"
 MAX_WORK_CLAIMS = 3
 QUOTE_MARKS = re.compile(r"[\"“”]")
 
@@ -105,6 +107,31 @@ def seasonality_finding(place: ResolvedPlace, result: ToolResult, *, rq_id: str,
                      f"year's rain; {tail} ({s['period']}, {SOURCE}).")
     claim = Claim(id=new_id("clm"), kind="descriptive", rq_id=rq_id, created_by=author, evidence=[ev.id], scope=scope,
                   subject=[place.admin_area_id, "helios:rainy_season"], statement=statement)
+    return Finding([ev], [claim])
+
+
+def population_finding(place: ResolvedPlace, result: ToolResult, *, rq_id: str, author: str) -> Finding:
+    s = result.structured
+    people = s["value"]
+    whole = isinstance(people, int) or (isinstance(people, float) and people.is_integer())
+    if isinstance(people, bool) or not whole:
+        raise ValueError(f"population value is not a whole number: {people!r}")
+    people = int(people)
+    year = int(s["year"])
+    country = COUNTRY_NAMES.get(place.country) or s["country"]["name"]
+    indicator = s["indicator"]["id"]
+    scope = Scope(areas=[place.admin_area_id], period=str(year), notes=s.get("note"))
+    ev = EvidenceItem(
+        id=new_id("ev"), source=_source(result, f"World Bank {indicator} for {country}", WORLD_BANK),
+        excerpt=(f"{indicator} {country} ({s['country']['id']}): {people} people in {year}. {s.get('note', '')}").strip(),
+        design="official_statistics", context=scope, license=s.get("license") or "CC-BY-4.0", extracted_by=author,
+    )
+    claim = Claim(
+        id=new_id("clm"), kind="descriptive", rq_id=rq_id, created_by=author, evidence=[ev.id], scope=scope,
+        subject=[place.admin_area_id, f"wb:{indicator}"],
+        statement=(f"The recorded population of {country}, the country of {place.name}, was {people:,} in {year} "
+                   f"(World Bank indicator {indicator})."),
+    )
     return Finding([ev], [claim])
 
 

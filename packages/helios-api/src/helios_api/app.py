@@ -36,7 +36,7 @@ from helios_core.mcp_server import ToolError
 from helios_geo import Gazetteer
 from helios_l10n import available_locales
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 DEFAULT_WEB_DIR = Path(os.environ.get("HELIOS_WEB_DIR") or Path(__file__).resolve().parents[4] / "web")
 DebateMode = Literal["off", "material", "all"]
 RUN_ID = re.compile(r"run_[0-9A-HJKMNP-TV-Z]{26}")
@@ -48,6 +48,7 @@ class Settings:
 
     climate_fixtures: str | None = None
     scholarly_fixtures: str | None = None
+    stats_fixtures: str | None = None
     db: str | None = None
     payloads: str | None = None
     web_dir: Path | None = DEFAULT_WEB_DIR
@@ -112,6 +113,7 @@ def command(settings: Settings, job: Job) -> list[str]:
            f"--debate={job.debate}", f"--locale={job.locale or 'en'}"]
     for flag, value in (("--climate-fixtures", settings.climate_fixtures),
                         ("--scholarly-fixtures", settings.scholarly_fixtures),
+                        ("--stats-fixtures", settings.stats_fixtures),
                         ("--db", settings.db), ("--payloads", settings.payloads)):
         if value:
             cmd += [flag, value]
@@ -349,7 +351,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def health() -> dict[str, Any]:
         return {"status": "ok", "service": "helios-api", "version": __version__,
                 "offline_fixtures": {"climate": bool(settings.climate_fixtures),
-                                     "scholarly": bool(settings.scholarly_fixtures)},
+                                     "scholarly": bool(settings.scholarly_fixtures),
+                                     "stats": bool(settings.stats_fixtures)},
                 "locales": [code for code in available_locales() if code != "en"],
                 # Places the gazetteer can resolve, and (offline only) those with recorded climate data.
                 "places": places, "offline_climate_places": climate_places}

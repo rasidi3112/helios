@@ -1,6 +1,6 @@
 [project]
 name = "helios-collective"
-version = "0.4.0"
+version = "0.5.0"
 description = "Helios Collective monorepo"
 requires-python = ">=3.12"
 dependencies = [
@@ -16,6 +16,7 @@ dependencies = [
     "helios-geo",
     "helios-climate",
     "helios-scholarly",
+    "helios-stats",
     "helios-api",
 ]
 
@@ -41,6 +42,7 @@ helios-orchestrator = { workspace = true }
 helios-geo = { workspace = true }
 helios-climate = { workspace = true }
 helios-scholarly = { workspace = true }
+helios-stats = { workspace = true }
 helios-api = { workspace = true }
 
 [tool.pytest.ini_options]
@@ -58,6 +60,7 @@ pythonpath = [
     "servers/geo/src",
     "servers/climate/src",
     "servers/scholarly/src",
+    "servers/stats/src",
     "packages/helios-api/src",
 ]
 testpaths = ["packages", "servers"]

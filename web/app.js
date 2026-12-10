@@ -21,12 +21,14 @@ const GAP_LABELS = {
   en: {
     "tool:monthly_climatology": "Climate normals",
     "tool:rainfall_seasonality": "Rainfall seasonality",
+    "tool:get_indicator": "Population",
     "tool:search_works": "Literature search",
     "tool:get_work": "Literature lookup",
     "tool:resolve_place": "Place lookup",
     "tool:find_places": "Place lookup",
     "tool:admin_to_bbox": "Place boundaries",
     literature: "Literature",
+    population: "Population",
     flooding: "Flood hazard",
     crop_yields: "Crop yields",
     markets: "Market prices",
@@ -35,12 +37,14 @@ const GAP_LABELS = {
   th: {
     "tool:monthly_climatology": "ค่าภูมิอากาศเฉลี่ย",
     "tool:rainfall_seasonality": "ฤดูกาลของฝน",
+    "tool:get_indicator": "ประชากร",
     "tool:search_works": "ค้นหางานวิจัย",
     "tool:get_work": "เปิดงานวิจัย",
     "tool:resolve_place": "ค้นหาพื้นที่",
     "tool:find_places": "ค้นหาพื้นที่",
     "tool:admin_to_bbox": "ขอบเขตพื้นที่",
     literature: "งานวิจัย",
+    population: "ประชากร",
     flooding: "ภัยน้ำท่วม",
     crop_yields: "ผลผลิตพืช",
     markets: "ราคาตลาด",
@@ -61,13 +65,14 @@ const STRINGS = {
     modeOffline: "offline fixtures",
     modeLive: "live or mixed data",
     askTitle: "Ask a question",
-    askHint: "Ask about a place: its rainy season, rainfall and temperature normals, or research on a topic there. Every step is recorded in the provenance ledger.",
+    askHint: "Ask about a place: its rainy season, rainfall and temperature normals, its country's population, or research on a topic there. Every step is recorded in the provenance ledger.",
     questionLabel: "Question",
     questionPlaceholder: "When is the rainy season in Khon Kaen?",
     examples: "Example questions",
     chipRain: "Rainy season in Khon Kaen",
     chipCompare: "Khon Kaen vs Vientiane",
     chipResearch: "Research on drought adaptation",
+    chipPopulation: "Population of Khon Kaen",
     chipThai: "Ask in Thai",
     debate: "Enable debate",
     thaiOption: "Thai locale (th-TH)",
@@ -164,13 +169,14 @@ const STRINGS = {
     modeOffline: "ข้อมูลที่บันทึกไว้",
     modeLive: "ข้อมูลสดหรือผสม",
     askTitle: "ถามคำถาม",
-    askHint: "ถามเกี่ยวกับพื้นที่ เช่น ฤดูฝน ปริมาณฝนและอุณหภูมิเฉลี่ย หรืองานวิจัยในหัวข้อนั้น ทุกขั้นตอนถูกบันทึกในบัญชีที่มา",
+    askHint: "ถามเกี่ยวกับพื้นที่ เช่น ฤดูฝน ปริมาณฝนและอุณหภูมิเฉลี่ย ประชากรของประเทศนั้น หรืองานวิจัยในหัวข้อนั้น ทุกขั้นตอนถูกบันทึกในบัญชีที่มา",
     questionLabel: "คำถาม",
     questionPlaceholder: "ฤดูฝนของขอนแก่นอยู่ช่วงใด",
     examples: "คำถามตัวอย่าง",
     chipRain: "ฤดูฝนที่ขอนแก่น",
     chipCompare: "ขอนแก่นเทียบกับเวียงจันทน์",
     chipResearch: "งานวิจัยเรื่องการปรับตัวต่อภัยแล้ง",
+    chipPopulation: "ประชากรของขอนแก่น",
     chipThai: "ถามเป็นภาษาไทย",
     debate: "เปิดการโต้แย้ง",
     thaiOption: "ภาษาไทย (th-TH)",
@@ -762,7 +768,7 @@ function paintHealth() {
     el.className = "pill bad";
     return;
   }
-  const offline = health.offline_fixtures.climate && health.offline_fixtures.scholarly;
+  const offline = health.offline_fixtures.climate && health.offline_fixtures.scholarly && health.offline_fixtures.stats;
   el.textContent = fill(t("healthOk"), { status: health.status, mode: offline ? t("modeOffline") : t("modeLive") });
   el.className = "pill ok";
 }

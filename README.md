@@ -50,7 +50,8 @@ flowchart TD
 - **Tool servers:**
   - **geo:** place resolution and bounding boxes over a fixture gazetteer;
   - **climate:** NASA POWER monthly climatology and rainfall seasonality;
-  - **scholarly:** OpenAlex work search and lookup, with the actual cost of each call reported.
+  - **scholarly:** OpenAlex work search and lookup, with the actual cost of each call reported;
+  - **stats:** World Bank indicator `SP.POP.TOTL`, the total population of a country. A population question cites it as the country total, not the population of the administrative area.
 - **Versioned world model.** Claims and evidence live in event-sourced worlds with branches and commits, are served as `helios://` MCP resources, and are checked by `helios_world verify`.
 - **Citation verifier.** It checks every number, month, quote, DOI and area id in a claim against the stored source. A model can optionally give a second opinion.
 - **Debate.** A template proponent and critic argue over the claims that matter, and every argument is citation-checked. Each claim comes out `accepted`, `contested` or `needs_review`. A contested claim can be refined into a new version that states the conditions it was missing.
@@ -68,18 +69,18 @@ uv sync
 uv run pytest
 ```
 
-These commands run offline, using recorded NASA POWER and OpenAlex responses:
+These commands run offline, using recorded NASA POWER, OpenAlex and World Bank responses:
 
 ```bash
 uv run python -m helios_orchestrator "Khon Kaen"
 ```
 
 ```bash
-uv run python -m helios_orchestrator inquiry "Compare the rainy seasons in Khon Kaen and Vientiane." --debate --climate-fixtures servers/climate/tests/fixtures --scholarly-fixtures servers/scholarly/tests/fixtures
+uv run python -m helios_orchestrator inquiry "Compare the rainy seasons in Khon Kaen and Vientiane." --debate --climate-fixtures servers/climate/tests/fixtures --scholarly-fixtures servers/scholarly/tests/fixtures --stats-fixtures servers/stats/tests/fixtures
 ```
 
 ```bash
-uv run python -m helios_orchestrator inquiry "When is the rainy season in Khon Kaen?" --debate --locale th-TH --audience farmer --climate-fixtures servers/climate/tests/fixtures --scholarly-fixtures servers/scholarly/tests/fixtures
+uv run python -m helios_orchestrator inquiry "When is the rainy season in Khon Kaen?" --debate --locale th-TH --audience farmer --climate-fixtures servers/climate/tests/fixtures --scholarly-fixtures servers/scholarly/tests/fixtures --stats-fixtures servers/stats/tests/fixtures
 ```
 
 They are, in order:
@@ -107,7 +108,7 @@ uv run python -m helios_orchestrator inquiry "When is the rainy season in Khon K
 
 Helios then:
 1. finds the places in the question and forks a run branch of the `helios-demo` world;
-2. plans research questions and calls the geo, climate and scholarly servers;
+2. plans research questions and calls the geo, climate, scholarly and statistics servers;
 3. commits each finding as cited claims;
 4. checks every citation;
 5. prints a brief in which every claim carries its id and verdict.
@@ -116,13 +117,14 @@ Helios then:
 |---|---|
 | `--place "Can Tho"` | Study an explicit place (repeatable, up to 3) |
 | `--deliverable context_brief --deliverable claims_table` | Produce the brief, the claims table, or both |
-| `--climate-fixtures DIR`, `--scholarly-fixtures DIR` | Use recorded responses instead of the live APIs |
+| `--climate-fixtures DIR`, `--scholarly-fixtures DIR`, `--stats-fixtures DIR` | Use recorded responses instead of the live APIs |
 | `--no-scholarly` | Skip the literature server; literature questions are recorded as not covered |
+| `--no-stats` | Skip the statistics server; population questions are recorded as not covered |
 | `--model claude-opus-5-5` | Have a model write the brief, accepted only if every claim id it cites exists |
 | `--verify-with-model` | Ask the model for a second opinion on claims the citation rules can't fully verify |
 | `--json` | Machine-readable output |
 
-Questions about research or adaptation also search the literature, for example "What does research say about drought adaptation by rice farmers in Khon Kaen?".
+Questions about research or adaptation also search the literature, for example "What does research say about drought adaptation by rice farmers in Khon Kaen?". A question about population, for example "What is the population of Khon Kaen?", cites the World Bank total for the country. That figure is not the population of the province.
 
 ### Debate
 
@@ -234,7 +236,7 @@ CI checks the stack offline on every push with `deploy/compose/smoke-test.sh`. T
 3. runs a place lookup and an inquiry over HTTP MCP;
 4. runs an inquiry through the web API, verifies its provenance, and reads it back after a restart.
 
-The live NASA POWER and OpenAlex path has not been run in Docker.
+A live NASA POWER and OpenAlex inquiry has been run once in Compose; see [docs/live-checks.md](docs/live-checks.md). CI still runs the stack offline. The statistics server is started inside the inquiry process. In the offline override it reads the recorded World Bank responses, so a population question does not call the API.
 
 Optional settings go in `deploy/compose/.env` (copy `.env.example`).
 
@@ -272,37 +274,39 @@ The repository is a uv workspace: `packages/*` and `servers/*` are its members, 
 | `packages/helios-l10n` | Localization engine |
 | `packages/helios-orchestrator` | Place lookup, research planner, inquiry path, CLI |
 | `packages/helios-api` | HTTP API for inquiries (FastAPI); serves the web UI |
-| `servers/geo`, `servers/climate`, `servers/scholarly` | First-party MCP servers |
+| `servers/geo`, `servers/climate`, `servers/scholarly`, `servers/stats` | First-party MCP servers |
 | `locales/` | Locale profiles and assets |
 | `web/` | Web UI: plain HTML, CSS and JavaScript |
 | `deploy/compose` | Dockerfile, Compose stack, offline override and smoke test |
 
 ## Roadmap
 
-The long-term direction comes from [DESIGN.md](DESIGN.md). [STATUS.md](STATUS.md) tracks in detail what is implemented and its known limitations. Items under *Current status* are released. Everything after that is planned and not yet started. None of it has a date, and the later stages depend on contributors and partners.
+The long-term direction comes from [DESIGN.md](DESIGN.md). [STATUS.md](STATUS.md) tracks in detail what is implemented and its known limitations. Items under *Current status* are in the latest release. Later items are not released; where a first slice already exists, the item says so. None of it has a date, and the later stages depend on contributors and partners.
 
-### Current status (v0.4.0)
+### Current status (v0.5.0)
 
 Released and covered by the test suite:
 - a hash-chained provenance ledger, a payload store, and audit CLIs;
 - an MCP gateway with signed grants, descriptor pinning, schema validation and budgets;
-- three first-party MCP servers:
+- four first-party MCP servers:
   - geo;
   - climate (NASA POWER);
   - scholarly (OpenAlex);
+  - stats (World Bank indicator `SP.POP.TOTL`, the total population of a country, not of the administrative area);
 - a versioned world model served as `helios://` resources;
 - a keyword research planner and the inquiry path;
 - a citation verifier, a template-based debate with refinement, and rule-based verdicts;
 - Thai briefs (`th-TH`) with sentence-level invariant checks;
 - a small web UI and HTTP API (`make web`), with plain error messages, saved results that survive a restart, copy buttons for the run id and the audit commands, a Thai locale option that ticks itself when the question is written in Thai, and Thai labels for the page;
 - recorded NASA POWER climatology for every place in the sample gazetteer, so offline demos are not limited to Khon Kaen and Vientiane;
+- recorded World Bank total population for the seven countries in the sample gazetteer, saved on 10 December 2026;
 - CI on Python 3.12 and 3.13, plus the PostgreSQL tests and an offline end-to-end check of the Docker Compose stack;
 - one live Compose inquiry against NASA POWER and OpenAlex, recorded in [docs/live-checks.md](docs/live-checks.md) (CI itself still runs the stack offline);
 - a contributing guide, a guide to writing MCP servers, issue templates and a changelog.
 
 Not yet verified:
 - **Models:** the model-backed options have been tested only with scripted stand-ins. A live check on 8 December 2026 did not run, because no model API key was available. See [docs/live-checks.md](docs/live-checks.md).
-- **Thai wording:** it has not been reviewed by native speakers. That includes the new page labels in `web/app.js`.
+- **Thai wording:** it has not been reviewed by native speakers. That includes the page labels and the population sentence.
 
 ### Near term (next releases)
 
@@ -312,8 +316,8 @@ Small, concrete work, mostly from the known limitations and from hands-on testin
 ### Mid term
 
 Larger parts of the design that are not built yet. Their scope may change as they are built:
-- **More MCP servers**, from the list in DESIGN.md §5.2:
-  - statistics (World Bank, FAOSTAT);
+- **More MCP servers**, from the list in DESIGN.md §5.2. v0.5.0 added the first slice, World Bank `SP.POP.TOTL`. Still to build:
+  - further statistics (more World Bank indicators, FAOSTAT, UN SDG, SDMX);
   - knowledge graphs (Wikidata, AGROVOC);
   - open-data portals (CKAN);
   - document ingestion;
@@ -375,4 +379,4 @@ Some things are deliberately out of scope, for example tools that act on externa
 
 Helios Collective is licensed under the [Apache License 2.0](LICENSE).
 
-Recorded data used by the tests and offline demos comes from NASA POWER and OpenAlex and keeps their terms. See [servers/climate/tests/fixtures/README.md](servers/climate/tests/fixtures/README.md) and [servers/scholarly/tests/fixtures/README.md](servers/scholarly/tests/fixtures/README.md).
+Recorded data used by the tests and offline demos comes from NASA POWER, OpenAlex and the World Bank and keeps their terms. See [servers/climate/tests/fixtures/README.md](servers/climate/tests/fixtures/README.md), [servers/scholarly/tests/fixtures/README.md](servers/scholarly/tests/fixtures/README.md) and [servers/stats/tests/fixtures/README.md](servers/stats/tests/fixtures/README.md).

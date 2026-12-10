@@ -19,6 +19,7 @@ from helios_orchestrator.claims import (
     comparison_finding,
     literature_finding,
     location_finding,
+    population_finding,
     seasonality_finding,
 )
 from helios_orchestrator.inquiry import CapabilityGapNote, InquirySpec, PlanStep, ResearchPlan, ResolvedPlace
@@ -41,8 +42,9 @@ from helios_world import AddClaim, AddEvidence, Patch, WorldMeta, WorldStore, cl
 
 ORCHESTRATOR = ActorRef(kind="system", id="inquiry-orchestrator", version="0.1.0")
 SERVERS = ("geo", "climate", "world")
-OPTIONAL_SERVERS = ("scholarly",)
-BUILDERS = {"location": location_finding, "climate_normals": climate_finding, "rainfall_seasonality": seasonality_finding}
+OPTIONAL_SERVERS = ("scholarly", "stats")
+BUILDERS = {"location": location_finding, "climate_normals": climate_finding, "rainfall_seasonality": seasonality_finding,
+            "population": population_finding}
 CLAIM_ID = re.compile(r"clm_[0-9A-HJKMNP-TV-Z]{26}")
 BRIEF_SYSTEM = (
     "Write a short brief (100-200 words) that answers the question using only the claims provided. End every "
@@ -407,6 +409,10 @@ def _sources(world_store: WorldStore, world: str, head: str) -> list[str]:
 
             lines.append(f"{OPENALEX_ATTRIBUTION} Search matches are by text: a matching work may not be about "
                          "the place, and the claims state only what each bibliographic record says.")
+        elif publisher == "World Bank":
+            from helios_stats import ATTRIBUTION as WORLDBANK_ATTRIBUTION
+
+            lines.append(WORLDBANK_ATTRIBUTION)
         else:
             lines.append(publisher)
     return lines
@@ -510,6 +516,10 @@ def _brief_doc(spec: InquirySpec, run_id: str, plan: ResearchPlan, places: list[
             sources.append(BriefSource(kind="nasa_power", publisher=publisher, attribution=ATTRIBUTION))
         elif publisher == "OpenAlex":
             sources.append(BriefSource(kind="openalex", publisher=publisher))
+        elif publisher == "World Bank":
+            from helios_stats import ATTRIBUTION as WORLDBANK_ATTRIBUTION
+
+            sources.append(BriefSource(kind="world_bank", publisher=publisher, attribution=WORLDBANK_ATTRIBUTION))
         elif publisher.startswith("helios-gazetteer"):
             sources.append(BriefSource(kind="gazetteer", publisher=publisher))
         elif publisher.startswith("helios-debate/"):

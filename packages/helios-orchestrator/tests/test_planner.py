@@ -73,6 +73,28 @@ def test_search_terms_drop_question_words_and_place_names():
     assert search_terms("งานวิจัยเกี่ยวกับขอนแก่น", [KHON_KAEN]) == ""
 
 
+def test_a_population_question_asks_for_the_country_total():
+    plan = plan_inquiry(spec("What is the population of Khon Kaen?"), [KHON_KAEN])
+    assert "population" in plan.topics
+    assert [q.kind for q in plan.questions] == ["location", "climate_normals", "population"]
+    step = plan.questions[2].steps[0]
+    assert (step.server, step.tool, step.arguments) == ("stats", "get_indicator",
+                                                        {"country": "THA", "indicator": "SP.POP.TOTL"})
+    assert plan.questions[2].materiality == "high"
+    assert "country total" in plan.questions[2].rationale
+    assert "population" in detect_topics("ประชากรของขอนแก่น")
+    assert "population" in detect_topics("dân số của Cần Thơ là bao nhiêu?")
+    assert "population" in detect_topics("berapa populasi Yogyakarta?")
+    assert "population" in detect_topics("¿Cuál es la población de Cusco?")
+    assert "population" not in detect_topics("What does research say about drought adaptation by rice farmers in Khon Kaen?")
+
+
+def test_population_is_a_gap_without_the_stats_server():
+    plan = plan_inquiry(spec("What is the population of Khon Kaen?"), [KHON_KAEN], servers={"geo", "climate"})
+    assert "population" not in [q.kind for q in plan.questions]
+    assert [g.topic for g in plan.gaps] == ["population"]
+
+
 def test_literature_is_a_gap_when_no_scholarly_server_is_up():
     plan = plan_inquiry(spec("What adaptation strategies do farmers in Khon Kaen use?"), [KHON_KAEN],
                         servers={"geo", "climate", "world"})

@@ -14,6 +14,14 @@
 "Yogyakarta" = "ยอกยาการ์ตา"
 "Nairobi" = "ไนโรบี"
 "Cusco" = "กุสโก"
+# English country names, so a country total can be named in Thai. Keyed separately from the ISO codes below.
+"Thailand" = "ไทย"
+"Laos" = "ลาว"
+"Cambodia" = "กัมพูชา"
+"Vietnam" = "เวียดนาม"
+"Indonesia" = "อินโดนีเซีย"
+"Kenya" = "เคนยา"
+"Peru" = "เปรู"
 
 [countries]   # ISO 3166-1 alpha-3, as the gazetteer records them
 THA = "ไทย"

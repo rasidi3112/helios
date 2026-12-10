@@ -1,6 +1,6 @@
 # Writing and registering an MCP server
 
-This guide shows how to add a first-party MCP server, using `servers/geo` as the model. The other two servers, `servers/climate` and `servers/scholarly`, follow the same pattern and add a live API, a cache and recorded responses.
+This guide shows how to add a first-party MCP server, using `servers/geo` as the model. `servers/climate`, `servers/scholarly` and `servers/stats` follow the same pattern and add a live API, a cache and recorded responses. `stats` is the smaller of the three: it serves one World Bank indicator, `SP.POP.TOTL`.
 
 ## What a Helios server is
 

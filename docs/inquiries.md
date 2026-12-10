@@ -29,6 +29,7 @@ How this simplifies DESIGN.md, and why, is recorded in [ADR-004](adr/ADR-004-wor
   - rainfall seasonality;
   - a comparison, when there are two or more places.
 - Topics no tool covers (floods, yields, markets, soils, literature) become capability-gap notes. Literature is covered by the scholarly server (see [citations-and-literature.md](citations-and-literature.md)).
+- A population question (English, Thai, Lao, Vietnamese, Indonesian or Spanish) adds one more research question. It calls `stats.get_indicator` for World Bank `SP.POP.TOTL` and the claim states the country total, not the population of the administrative area. Without the statistics server, that question is a capability gap.
 - Deterministic: the same inquiry gives the same plan
 
 ### Additional MCP server (`servers/climate`)

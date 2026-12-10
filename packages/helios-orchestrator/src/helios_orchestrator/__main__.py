@@ -81,11 +81,12 @@ def inquiry_main(argv: list[str]) -> int:
     from helios_debate import DebateConfig
     from helios_orchestrator.inquiry import InquirySpec
     from helios_scholarly import stdio_command as scholarly_stdio
+    from helios_stats import stdio_command as stats_stdio
     from helios_orchestrator.inquiry_run import format_inquiry, run_inquiry
     from helios_world import build_world_server, open_world_store
 
     parser = argparse.ArgumentParser(prog="python -m helios_orchestrator inquiry",
-                                     description="Answer a structured inquiry with geo, climate and scholarly tools, "
+                                     description="Answer a structured inquiry with geo, climate, scholarly and statistics tools, "
                                                  "recording claims in the world model and every step in provenance.")
     parser.add_argument("question", help='e.g. "When is the rainy season in Khon Kaen?"')
     parser.add_argument("--place", action="append", default=[], help="place to study (repeatable, up to 3); "
@@ -105,6 +106,12 @@ def inquiry_main(argv: list[str]) -> int:
                         help="serve recorded OpenAlex responses from this directory (offline)")
     parser.add_argument("--no-scholarly", action="store_true",
                         help="do not start the scholarly server (literature questions become capability gaps)")
+    parser.add_argument("--stats-url", default=ENV.get("HELIOS_STATS_URL"),
+                        help="statistics server Streamable HTTP endpoint (default: start it over stdio)")
+    parser.add_argument("--stats-fixtures", default=ENV.get("HELIOS_STATS_FIXTURES"),
+                        help="serve recorded World Bank responses from this directory (offline)")
+    parser.add_argument("--no-stats", action="store_true",
+                        help="do not start the statistics server (population questions become capability gaps)")
     parser.add_argument("--debate", nargs="?", const="material", default=ENV.get("HELIOS_DEBATE", "off"),
                         choices=["off", "material", "all"],
                         help="challenge claims in a limited debate (put it after the question): 'material', the "
@@ -149,6 +156,11 @@ def inquiry_main(argv: list[str]) -> int:
     elif not args.no_scholarly:
         command, env = scholarly_stdio(fixtures_dir=args.scholarly_fixtures)
         gateway.add_server(ServerConfig(alias="scholarly", transport="stdio", command=command, env=env, timeout_s=60))
+    if args.stats_url:
+        gateway.add_server(ServerConfig(alias="stats", transport="http", url=args.stats_url, timeout_s=60))
+    elif not args.no_stats:
+        command, env = stats_stdio(fixtures_dir=args.stats_fixtures)
+        gateway.add_server(ServerConfig(alias="stats", transport="stdio", command=command, env=env, timeout_s=60))
     gateway.add_server(ServerConfig(alias="world", transport="inprocess", handler=build_world_server(world_store).handle))
     budget = BudgetLedger(ledger, tenant_id=args.tenant)
     router, binding = _router(args, ledger, payloads, budget)
